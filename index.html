@@ -2373,6 +2373,9 @@ const MXL = [
     items:[['SOCIAL POST','1080 × 1350 · LinkedIn und Instagram · Text pro Kanal','Format'],['NEWSLETTER','640 px · MJML · als Entwurf ins Newsletter-Tool','Format'],['LANDINGPAGE UND HERSTELLER-SEITE','WordPress-Entwurf auf megasoft.de · feste Vorlage','Format'],['SIGNATUR-BANNER','1200 × 240, angezeigt mit 600 × 120','Format'],['PRÄSENTATION','16:9 aus den Master-Folien · .pptx mit Notizen','Format'],['FLYER','A4 · PDF, Download oder Druck mit Beschnitt','Format']] },
   { id:'tabu', n:7, kat:'Leitplanken', t:'Was tabu ist', d:'Was jedes Stück bestehen muss, bevor es jemand sieht.', st:'Stark', pct:95, need:'Eine Regel ist noch offen: Brauchen Preise und Rabatte immer ein Enddatum?', act:'Regel bestätigen', into:['Alles'],
     items:[['NIE-WÖRTER','«billig» · «revolutionär»','Input · Fragen'],['ZAHLEN','Nur mit Quelle. Ohne Quelle markiert Eadem «Beispielwerte».','Regel'],['MENSCHEN','Keine erfundenen Personen, keine erfundenen Kundenzitate, keine Stockfotos.','Regel'],['LOGOS','Kein fremdes Logo ohne Leitfaden. Weihnachtslogo nur 1. bis 31. Dezember.','Regel'],['PREISE','Nur mit Quelle und Enddatum, nie als Superlativ.','Input · Regel'],['RECHT','Abmeldelink und Impressum im Newsletter, Einwilligung in Formularen, Kleingedrucktes bei Aktionen.','Regel']] } ];
+const MX_ORDER = ['sagen','aussehen','menschen','wer','partner','formate','tabu'];
+function mxOrder(a){ a.sort((x, y) => MX_ORDER.indexOf(x.id) - MX_ORDER.indexOf(y.id)); a.forEach((l, i) => { l.n = i + 1; }); return a; }
+mxOrder(MXL);
 P.mx = { open:null, tab:'marke', share:false, q:'', exp:{}, mode:'lesen', inc:Object.fromEntries(MXL.map(l => [l.id, true])), ends:'90', partners:[], ans:null, sug:{}, copied:false };
 const mxPct = () => Math.round(MX().reduce((s, l) => s + l.pct, 0) / MX().length);
 const stCls = s => s === 'Stark' ? 'strong' : s === 'Gut' ? 'good' : 'need';
@@ -2772,7 +2775,7 @@ function homeVT(){ const a = AP(), mine = a.waiting.filter(w => w.from === 'Vert
 function mxGeneric(){ const l3 = B().layer3 || { t:'Was uns ausmacht', kat:'Eigenheiten', d:'Was nur diese Firma hat.' }, base = { st:'Braucht euch', pct:0, need:'Kommt aus dem Input: Website, Unterlagen und ein paar Fragen.', act:'Input starten', into:B().channels.map(c => c[1]), items:[] };
   return [['sagen',1,'Grundlage','Was wir sagen','Wer die Firma ist und wie sie klingt.'],['wer',2,'Zielgruppen','Mit wem wir sprechen','Wen sie erreichen will und wie.'],['partner',3,l3.kat,l3.t,l3.d],['menschen',4,'Menschen','Wer für uns spricht','Die Gesichter der Firma.'],['aussehen',5,'Gestaltung','Wie wir aussehen','Logo, Farben, Schriften und Bildstil.'],['formate',6,'Formate','Wo es hingeht','Jedes Format mit Grösse und Regeln.'],['tabu',7,'Leitplanken','Was tabu ist','Was jedes Stück bestehen muss.']]
     .map(x => Object.assign({}, base, { id:x[0], n:x[1], kat:x[2], t:x[3], d:x[4] })); }
-const MX = () => (P.brand || 'megasoft') === 'megasoft' ? MXL : P.brand === 'eadem' ? MXE : mxGeneric();
+const MX = () => (P.brand || 'megasoft') === 'megasoft' ? MXL : P.brand === 'eadem' ? MXE : mxOrder(mxGeneric());
 /* Fokus megasoft: andere Firmen bleiben als Konfiguration im Code, sind aber nicht sichtbar */
 for (const k of Object.keys(BRANDS)) if (k !== 'megasoft') delete BRANDS[k];
 /* ================= Eadem als eigene Marke: dieselbe Matrix, dieselben sieben Fragen ================= */
@@ -2798,6 +2801,7 @@ const MXE = [
     items:[['KEIN AI SLOP','Nie den Durchschnitt einer Website zurückgeben. Eadem trennt, was die Marke ist, von dem, wie sie es heute umsetzt.','Konzept · Lesen, Deuten, Gestalten'],['VERTRAULICH','Inhalte eines Kunden erscheinen nie bei einem anderen, auch nicht als Beispiel.','Leitplanke'],['ZAHLEN','Nur mit Quelle. Ohne Quelle steht «Beispielwerte».','Leitplanke'],['MENSCHEN','Keine erfundenen Personen, keine erfundenen Zitate, keine Stockfotos.','Leitplanke'],['ZUGANGSDATEN','Eadem tippt nie Passwörter ein. Verbindungen laufen über die offizielle Anmeldung des Dienstes.','Leitplanke'],['NIE-WÖRTER','«revolutionär» · «magisch» · «Game Changer»','Entwurf von Eadem · braucht euer OK']] } ];
 const MXE_CLAIMS = ['Ein Satz reicht.','Dieselbe Marke. In allem.','Aus einem Satz. In eurer Marke.'];
 P.mx.ansE = null; P.mx.claimI = 0;
+mxOrder(MXE);
 const mxAns = () => isE() ? P.mx.ansE : P.mx.ans;
 const mxVer = () => isE() ? 1 : S.version;
 const MXE_SUG = [['Swiss Design auch im Pitch-Deck: festes Raster, eine Aussage pro Folie','Aus der Gestaltung des Produkts','Eadem prüft'],['Demos immer mit echten Inhalten des Kunden zeigen','Alle megasoft-Beispiele stammen von megasoft.de','Braucht euer OK'],['«Stück» statt «Asset» oder «Content»','Feste Wörter im Produkt','Braucht euer OK']];
