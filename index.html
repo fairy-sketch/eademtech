@@ -781,6 +781,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .rows .r>.dksug{display:grid;grid-template-columns:repeat(3,124px);gap:8px}
 .rows .r>.dksug>*{justify-content:center;white-space:nowrap}
 .sugs2{align-items:stretch}
+.illh{margin-top:22px}.illh h3{font-size:16px;margin:0}
 .sug2{display:flex;flex-direction:column}
 .sug2>.sugt{flex:1;display:flex;flex-direction:column}
 .sug2>.sugt>:last-child{margin-top:auto;padding-top:12px}
@@ -1716,6 +1717,50 @@ const SUG = [
   { vi:0, day:1, when:'Di. 8. Dez. · 8:30', ch:['LinkedIn','Instagram'], from:'NinjaOne Partner-Kit', why:'Die Zahlen stammen von NinjaOne, mit Quelle.', res:{ LinkedIn:58, Instagram:22 } },
   { vi:1, day:3, when:'Do. 10. Dez. · 9:00', ch:['LinkedIn'], from:'Webinar-Aufzeichnung', why:'Das Webinar ist neu und noch kaum beworben.', note:'Nur LinkedIn: Auf Instagram lassen sich Links im Post nicht anklicken.', res:{ LinkedIn:31 } },
   { vi:2, day:8, when:'Di. 15. Dez. · 8:30', ch:['Instagram','LinkedIn'], from:'Webinar-Aufzeichnung, Minute 12', why:'Rudi spricht selbst, mit seinem Foto.', res:{ Instagram:52, LinkedIn:49 } } ];
+/* Vorbereitete Posts im Look der megasoft-Instagram-Grafiken: Navy, Logo oben, eine Illustration, Titel in Orange, gesperrte Unterzeile. Illustrationen eigene Zeichnungen. */
+const ILLO = {
+  key:`<svg viewBox="0 0 400 400" width="640" height="640" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="352" rx="130" ry="14" fill="#0E1640" opacity=".55"/>
+    <g transform="rotate(-32 200 200)"><circle cx="118" cy="200" r="72" fill="#F2B33D"/><circle cx="118" cy="200" r="72" fill="none" stroke="#D99520" stroke-width="10"/><circle cx="118" cy="200" r="28" fill="#1B2659"/>
+    <path d="M86 160a46 46 0 0 1 40-14" stroke="#FCE3A6" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <rect x="182" y="186" width="176" height="28" rx="8" fill="#F2B33D"/><rect x="182" y="186" width="176" height="9" rx="4" fill="#FCE3A6" opacity=".7"/>
+    <path d="M300 214h22v34h-22zM334 214h20v24h-20z" fill="#F2B33D"/><path d="M300 240h22v8h-22z" fill="#D99520"/></g>
+    <path d="M262 150c16 14 30 40 34 72" stroke="#E9E4D8" stroke-width="4" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+    <g transform="translate(18 62) rotate(14 300 210)"><path d="M262 168h76l20 22v70h-96z" fill="#E2533A"/><path d="M338 168l20 22h-20z" fill="#B83A26"/><circle cx="284" cy="186" r="7" fill="#1B2659"/>
+    <text x="310" y="246" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="54" fill="#fff">?</text></g>
+    <g fill="#F7D26B"><path d="M70 74l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/><path d="M332 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M350 300l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg>`,
+  pen:`<svg viewBox="0 0 400 400" width="640" height="640" xmlns="http://www.w3.org/2000/svg"><ellipse cx="200" cy="356" rx="140" ry="13" fill="#0E1640" opacity=".55"/>
+    <g transform="rotate(-6 190 210)"><rect x="70" y="70" width="230" height="280" rx="10" fill="#F4F1EA"/><rect x="70" y="70" width="230" height="280" rx="10" fill="none" stroke="#D9D3C4" stroke-width="3"/>
+    <g fill="#C9CEDF"><rect x="98" y="108" width="150" height="10" rx="5"/><rect x="98" y="132" width="174" height="10" rx="5"/><rect x="98" y="156" width="164" height="10" rx="5"/><rect x="98" y="180" width="120" height="10" rx="5"/><rect x="98" y="216" width="174" height="10" rx="5"/><rect x="98" y="240" width="140" height="10" rx="5"/></g>
+    <path d="M98 312h174" stroke="#8C93B0" stroke-width="3"/>
+    <path d="M104 300c14-30 24-30 22-6s14-24 26-18-2 22 12 16 18-20 30-12 6 16 20 10" stroke="#2747B8" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g transform="rotate(38 280 210)"><rect x="262" y="40" width="40" height="190" rx="18" fill="#E2533A"/><rect x="262" y="40" width="14" height="190" rx="7" fill="#F07A5F" opacity=".7"/>
+    <rect x="258" y="176" width="48" height="16" rx="4" fill="#F2B33D"/><path d="M266 230h32l-16 54z" fill="#E9E4D8"/><path d="M282 238v40" stroke="#8C93B0" stroke-width="3"/><circle cx="282" cy="246" r="4" fill="#8C93B0"/>
+    <rect x="296" y="56" width="10" height="70" rx="5" fill="#F2B33D"/></g>
+    <circle cx="322" cy="300" r="34" fill="#2747B8"/><path d="M306 300l11 11 21-23" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#F7D26B"><path d="M56 70l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M350 112l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg>`,
+  baubles:`<svg viewBox="0 0 400 400" width="640" height="640" xmlns="http://www.w3.org/2000/svg">
+    <path d="M30 30q170 40 340 0" stroke="#2E7D4F" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M30 30q170 40 340 0" stroke="#3FA066" stroke-width="6" fill="none" stroke-dasharray="4 14" stroke-linecap="round"/>
+    <path d="M140 50v86M268 46v136" stroke="#E9E4D8" stroke-width="3"/>
+    <g><rect x="124" y="132" width="32" height="20" rx="4" fill="#F2B33D"/><circle cx="140" cy="226" r="80" fill="#E2533A"/><path d="M60 226a80 80 0 0 0 160 0z" fill="#C93F28" opacity=".5"/>
+      <path d="M62 214h156M62 240h156" stroke="#fff" stroke-width="5" opacity=".9"/><g fill="#fff"><path d="M84 238l12-20 12 20zM118 238l12-20 12 20zM152 238l12-20 12 20zM186 238l12-20 12 20z"/></g>
+      <ellipse cx="108" cy="184" rx="20" ry="11" transform="rotate(-35 108 184)" fill="#fff" opacity=".35"/></g>
+    <g><rect x="252" y="178" width="32" height="20" rx="4" fill="#F2B33D"/><circle cx="268" cy="262" r="70" fill="#2747B8"/><path d="M198 262a70 70 0 0 0 140 0z" fill="#1B3596" opacity=".5"/>
+      <g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M268 236v52M245 249l46 26M291 249l-46 26"/><path d="M226 300v14M219 307h14M312 216v14M305 223h14"/></g>
+      <ellipse cx="240" cy="226" rx="17" ry="9" transform="rotate(-35 240 226)" fill="#fff" opacity=".35"/></g>
+    <g fill="#F7D26B"><path d="M60 330l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M352 330l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><path d="M330 100l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g></svg>` };
+const ILL = [
+  { vi:20, ill:'key', when:'Mi. 9. Dez. · 8:30', ch:['Instagram','LinkedIn'], label:'Identity Security Workshop', title:'Wer hat den Schlüssel?', sub:'Identity Security Workshop', foot:'60 Minuten live in Teams · Termin folgt',
+    cap:'Wer hat in Ihrem Unternehmen Zugriff worauf? Unser Identity Security Workshop zeigt es in 60 Minuten, live in Teams. Termin folgt, jetzt vormerken.\n\n#wirlebensoftware #IdentitySecurity #Workshop' },
+  { vi:21, ill:'pen', when:'Mo. 14. Dez. · 8:30', ch:['Instagram','LinkedIn'], label:'Docusign-Partnerschaft', title:'Unterschrieben. Ohne Papier.', sub:'Neu: offizieller Docusign Partner', foot:'Beratung und Lizenzen aus einer Hand',
+    cap:'Wir sind jetzt offizieller Docusign Partner. Verträge digital unterschreiben, rechtssicher nach eIDAS, mit Beratung und Lizenzen aus einer Hand.\n\n#wirlebensoftware #Docusign #DigitaleSignatur' },
+  { vi:22, ill:'baubles', when:'Fr. 18. Dez. · 9:00', ch:['Instagram','LinkedIn'], label:'Weihnachtsgruss', title:'Frohe Weihnachten', sub:'Danke für ein gemeinsames Jahr', foot:'Ihr Team von megasoft® IT',
+    cap:'Frohe Weihnachten und danke für Ihr Vertrauen in diesem Jahr. Wir freuen uns auf 2027 mit Ihnen.\n\n#wirlebensoftware #Weihnachten' } ];
+function illPost(s){ return `<div style="width:1080px;height:1350px;box-sizing:border-box;background:#1B2659;display:flex;flex-direction:column;align-items:center;padding:84px 90px 80px;font-family:${BODY};color:#fff;text-align:center">
+  <img decoding="sync" src="${LOGOS.logow || LOGOS.logo}" alt="megasoft" style="height:92px;display:block">
+  <div style="flex:1;display:flex;align-items:center;justify-content:center">${ILLO[s.ill]}</div>
+  <div style="font:700 78px/1.08 ${DISP};color:#F0673F;letter-spacing:-.5px;max-width:900px">${esc(s.title)}</div>
+  <div style="margin-top:30px;font:500 30px/1.3 ${BODY};letter-spacing:.22em;text-transform:uppercase;color:#E9E4D8">${esc(s.sub)}</div>
+  <div style="margin-top:34px;font:400 24px/1.3 ${BODY};color:#AEB6DA">${esc(s.foot)}</div></div>`; }
 const ICH = [
   'Eine Zahl, die Kunden in meinen Terminen immer wieder überrascht: 95 % weniger Zeit für manuelle Aufgaben, laut NinjaOne.\n\nWie das in verteilten Umgebungen klappt, zeige ich in unserem Webinar. Fragen gern direkt an mich.',
   'Ich habe ein Webinar zu Patch-Management aufgezeichnet. Darin zeige ich, wie Updates in dezentralen Umgebungen von selbst laufen.\n\nWer Updates nicht mehr von Hand anstossen will: Der Link steht im Kommentar.',
@@ -1788,7 +1833,7 @@ function mkView(){ const m = P.soc.mk, st = m.step, fin = SUG.find(s => s.vi ===
     <div style="display:flex;gap:8px;flex-wrap:wrap">${aprBtn('mkplan','Einplanen')}<button class="bo" data-sopen="${m.vi}">Mehr anpassen</button></div></div></div>`; }
 
 function capFor(vi, ch){ const o = P.channel; P.channel = ch; const t = caption(vi); P.channel = o; return t; }
-function feed(s, ch, capO){ const a = SOC.ch[ch], cap = capO || capFor(s.vi, ch).split('\n\n')[0], img = sc(renderPiece('social', s.vi), 1080), av = `<span class="fav"><img decoding="sync" src="${LOGOS.logo}" alt=""></span>`;
+function feed(s, ch, capO){ const a = SOC.ch[ch], cap = capO || (s.ill ? s.cap.split('\n\n')[0] : capFor(s.vi, ch).split('\n\n')[0]), img = sc(s.ill ? illPost(s) : renderPiece('social', s.vi), 1080), av = `<span class="fav"><img decoding="sync" src="${LOGOS.logo}" alt=""></span>`;
   return ch === 'LinkedIn' ? `<div class="feed li"><div class="fh">${av}<span><b>megasoft IT</b><small>${a.follow} Follower · geplant</small></span></div><p class="fc">${esc(cap)}</p><div class="fimg">${img}</div><div class="ff"><span>Gefällt mir</span><span>Kommentieren</span><span>Teilen</span></div></div>`
    : `<div class="feed ig"><div class="fh">${av}<span><b>megasoft.de</b></span></div><div class="fimg">${img}</div><div class="ff"><span>♡</span><span>Kommentieren</span></div><p class="fc"><b>megasoft.de</b> ${esc(cap)}</p></div>`; }
 V.social = () => { const z = P.soc; z.pv = z.pv || {};
@@ -1807,6 +1852,12 @@ V.social = () => { const z = P.soc; z.pv = z.pv || {};
     return `<div class="sug2"><div class="sugtabs">${s.ch.map(c => `<button data-spv="${s.vi}:${c}" aria-pressed="${c === ch}"><i class="${CHI[c]}"></i>${c}</button>`).join('')}</div>${feed(s, ch)}
      <div class="sugt"><span class="why">${esc(s.why)}</span><span class="lbl">${esc(s.when)}${s.note ? ' · ' + esc(s.note) : ''}</span>
      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><button class="bb sm" data-splan="${s.vi}">Einplanen</button><button class="bo sm" data-sopen="${s.vi}">Anpassen</button></div></div></div>`; };
+  const illOpen = ILL.filter(s => !z.plan[s.vi]);
+  const illCard = s => { const ch = z.pv[s.vi] && s.ch.includes(z.pv[s.vi]) ? z.pv[s.vi] : s.ch[0];
+    return `<div class="sug2"><div class="sugtabs">${s.ch.map(c => `<button data-spv="${s.vi}:${c}" aria-pressed="${c === ch}"><i class="${CHI[c]}"></i>${c}</button>`).join('')}</div>${feed(s, ch)}
+     <div class="sugt"><span class="why">${esc(s.label)}</span><span class="lbl">${esc(s.when)}</span>
+     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><button class="bb sm" data-iplan="${s.vi}">Einplanen</button></div></div></div>`; };
+  const illRow = illOpen.length ? `<div class="sech illh"><h3>Im Look eurer Instagram-Grafiken</h3><span class="lbl">Navy, eine Illustration, Titel in Orange</span></div><div class="sugs2">${illOpen.map(illCard).join('')}</div>` : '';
   const learnedRow = z.learned ? `<div class="ins new"><b>Neu gelernt: Das Zitat von Rudi lief auf beiden Kanälen weit über dem Schnitt.</b><span>Die nächsten Posts zeigen öfter Menschen von megasoft, auch auf LinkedIn.</span></div>` : '';
   const plan = Object.keys(z.plan).length ? `<section class="sec"><div class="sech"><h2>Euer Plan</h2><span class="lbl">geht automatisch raus</span></div>
     <div class="week">${DAYS.map((d,i) => { const dd = +d.match(/\d+/)[0], here = (z.cal || []).filter(e => e.d.getMonth() === 11 && e.d.getDate() === dd); return `<div class="${here.length ? 'has' : ''} ${i === 5 ? 'gap' : ''}"><span class="lbl">${d}</span>${here.map(e => `<div class="wthumb ${z.done[e.vi] ? 'dn' : ''}" title="${esc(e.title + ' · ' + e.t)}">${e.thumb}<span>${e.ch.map(c => `<i class="${CHI[c]}"></i>`).join('')}</span></div>`).join('')}</div>`; }).join('')}</div>
@@ -1819,8 +1870,9 @@ V.social = () => { const z = P.soc; z.pv = z.pv || {};
      <div class="rows" style="margin-top:10px">${SOC.posts.map(p => `<div class="r"><span class="t"><b>${esc(p[2])}</b><span>${esc(p[0])} · ${esc(p[1])} · ${esc(p[3])} · ${p[4]} ${p[1] === 'Instagram' ? 'Likes' : 'Reaktionen'}</span></span><span class="pl ${p[5] ? 'draft' : 'found'}">${p[5] ? esc(p[5]) : 'passt zur Marke'}</span></div>`).join('')}</div>
      <button class="bo sm" id="socread" style="margin-top:10px">Neu lesen</button></details></section>`;
   return `<div class="col" style="max-width:980px">${flashHtml()}${head}${make}
-   <section class="sec"><div class="sech"><h2>Für euch vorbereitet</h2><span class="lbl">${open.length ? (open.length === 1 ? 'ein Post' : open.length + ' Posts') + ' · fertig gestaltet und geprüft' : ''}</span></div>${learnedRow}
-    ${open.length ? `<div class="sugs2">${open.map(card).join('')}</div>` : `<div class="empty"><span class="lbl">Alles eingeplant. Die nächsten kommen, sobald etwas ansteht oder neues Material da ist.</span></div>`}
+   <section class="sec"><div class="sech"><h2>Für euch vorbereitet</h2><span class="lbl">${open.length + illOpen.length ? ((open.length + illOpen.length) === 1 ? 'ein Post' : (open.length + illOpen.length) + ' Posts') + ' · fertig gestaltet und geprüft' : ''}</span></div>${learnedRow}
+    ${open.length ? `<div class="sugs2">${open.map(card).join('')}</div>` : illOpen.length ? '' : `<div class="empty"><span class="lbl">Alles eingeplant. Die nächsten kommen, sobald etwas ansteht oder neues Material da ist.</span></div>`}
+    ${illRow}
     <div class="srcs"><span class="lbl">Gemacht aus</span>${SOC.sources.concat(z.extra).map(x => `<span class="pl found">${esc(x)}</span>`).join('')}${z.extra.length ? '' : '<button class="bo sm" id="socsrc">+ Material</button>'}</div></section>
    ${plan}${pub}${know}</div>`; };
 
@@ -3352,6 +3404,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button, [data-c
   if (b.dataset.inext){ P.inp.step = +b.dataset.inext; render(); window.scrollTo(0,0); return; }
   if (b.id === 'demofiles'){ P.inp.files = 8; P.soc.conn = true; render(); return; }
   if (b.id === 'socconn' || b.id === 'socread'){ socRead(); return; }
+  if (b.dataset.iplan){ const sg = ILL.find(x => x.vi === +b.dataset.iplan), w = socSchedule(sg.vi, P.soc.whenOv['vi' + sg.vi] || sg.when, 'Post · ' + sg.label, sg.ch, sc(illPost(sg), 1080)); flash('Eingeplant · ' + w); render(); return; }
   if (b.dataset.splan){ const sg = SUG[+b.dataset.splan], w = socSchedule(sg.vi, P.soc.whenOv['vi' + sg.vi] || sg.when, 'Post · ' + SOCT.ninja.label + ' · ' + VARS.social[sg.vi], sg.ch, sc(renderPiece('social', sg.vi), 1080)); flash('Eingeplant · ' + w); render(); return; }
   if (b.dataset.sopen){ socOpen(+b.dataset.sopen); return; }
   if (b.id === 'socweek'){ for (const sg of SUG) if (P.soc.plan[sg.vi]) P.soc.done[sg.vi] = true; P.soc.learned = !!P.soc.done[2] || Object.keys(P.soc.done).length > 1; flash('Eine Woche später · Ergebnisse sind da'); render(); window.scrollTo(0, 0); return; }
