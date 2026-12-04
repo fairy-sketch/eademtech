@@ -21,7 +21,7 @@ TABU: Nie «billig» oder «revolutionär». Keine Superlative. Keine erfundenen
 
 const LINKS = ['megasoft.de','megasoft.de/it-service/email-security','megasoft.de/magazin','megasoft.de/ninjaone','megasoft.de/magazin/identity-security-workshop','megasoft.de/magazin/penetrationstest-gewinnen'];
 
-const flyerCheck = o => { const H = o.head || {}, Pn = o.points || {}, L = o.list, F = o.fact, pts = Array.isArray(Pn.p) ? Pn.p.filter(x => Array.isArray(x) && x[0]).slice(0, 6) : [];
+const flyerCheck = o => { const H = o.head || {}, Pn = o.points || {}, L = o.list, F = o.fact, pts = pairs(Pn.p).slice(0, 6);
       if (!s(H.h, 70) || pts.length < 3) return null;
       return { label: s(o.label, 50) || 'Flyer', file: (s(o.file, 60) || 'Flyer').replace(/[^\w-]/g, '_'), chips: arr(o.chips, 5, 40),
         head: { l: s(H.l, 50), h: s(H.h, 70), s: s(H.s, 180) }, points: { l: s(Pn.l, 40), p: pts.slice(0, pts.length >= 6 ? 6 : 3).map(x => [s(x[0], 30), s(x[1], 100)]) },
@@ -31,14 +31,14 @@ const flyerCheck = o => { const H = o.head || {}, Pn = o.points || {}, L = o.lis
 
 const TASKS = {
   route: {
-    model: FAST, max: 120,
+    model: FAST, max: 300,
     sys: `Ordne eine Anfrage einem Kanal zu. Kanäle: social (Post für LinkedIn/Instagram), newsletter (Punkt für den Newsletter), campaign (Anlass mit eigener Seite und mehreren Stücken), signature (Banner unter E-Mails), deck (Präsentation), flyer (Flyer, Datenblatt, PDF), motion (Video, Erklärvideo, Teaser), website (Seite oder Beitrag auf megasoft.de). Wenn es wirklich unklar ist: null.
 Antworte nur mit JSON: {"channel":"social"|...|null}`,
     user: d => `Anfrage: «${d.text}»`,
     check: o => ({ channel: ['social','newsletter','campaign','signature','deck','flyer','motion','website'].includes(o.channel) ? o.channel : null })
   },
   nl: {
-    model: MODEL, max: 500,
+    model: MODEL, max: 1200,
     sys: `${MARKE}
 
 Aufgabe: Aus einer kurzen Notiz wird ein Abschnitt für den megasoft-Newsletter.
@@ -49,7 +49,7 @@ Antworte nur mit JSON: {"kick":"","title":"","text":"","short":"","cta":"","chip
     check: o => ({ kick: s(o.kick, 40), title: s(o.title, 70), text: s(o.text, 260), short: s(o.short, 130), cta: s(o.cta, 30), chips: arr(o.chips, 5, 40) })
   },
   social: {
-    model: MODEL, max: 900,
+    model: MODEL, max: 2000,
     sys: `${MARKE}
 
 Aufgabe: Aus einem Satz wird ein Post für LinkedIn und Instagram. Das Bild ist eine feste Vorlage, du füllst nur die Textfelder.
@@ -72,10 +72,10 @@ Felder:
 Antworte nur mit JSON mit genau diesen Feldern.`,
     user: d => `Satz: «${d.text}»`,
     check: o => ({ label: s(o.label, 40), chips: arr(o.chips, 5, 40), vi: [0,1,2].includes(o.vi) ? o.vi : 1, ckick: s(o.ckick, 40), num: s(o.num, 8) || 'Neu', s1: s(o.s1, 130), src: s(o.src, 70), ccta: s(o.ccta, 30), wkick: s(o.wkick, 40), wtitle: s(o.wtitle, 80), person: s(o.person, 40) || 'megasoft® IT', role: s(o.role, 70), quote: s(o.quote, 100),
-      hooks: Array.isArray(o.hooks) && o.hooks.length === 3 ? o.hooks.map(h => arr(h, 3, 80)) : null, cap: arr(o.cap, 3, 220) })
+      hooks: Array.isArray(o.hooks) && o.hooks.length === 3 && o.hooks.every(Array.isArray) ? o.hooks.map(h => arr(h, 3, 80)) : null, cap: arr(o.cap, 3, 220) })
   },
   sig: {
-    model: MODEL, max: 400,
+    model: MODEL, max: 1000,
     sys: `${MARKE}
 
 Aufgabe: Text für das Banner unter allen E-Mails des megasoft-Teams (1200 × 240, eine Zeile Text neben dem Logo).
@@ -85,7 +85,7 @@ Antworte nur mit JSON: {"opts":[["Text","Ton"],["Text","Ton"],["Text","Ton"]],"k
     check: o => ({ opts: Array.isArray(o.opts) ? o.opts.slice(0, 3).map(x => [s(x[0], 64), s(x[1], 30)]).filter(x => x[0]) : [], kicker: s(o.kicker, 40), chips: arr(o.chips, 5, 40) })
   },
   deck: {
-    model: MODEL, max: 700,
+    model: MODEL, max: 1500,
     sys: `${MARKE}
 
 Aufgabe: Eine Folie einer megasoft-Präsentation wird nach einer Anweisung geändert. Layout und Gestaltung bleiben fest, du änderst nur Texte.
@@ -96,11 +96,11 @@ Antworte nur mit JSON: {"l":"","h":"","s":"","items":[["",""]],"answer":""} (Fel
     user: d => `Folie: ${JSON.stringify(d.slide).slice(0, 2500)}\nAnweisung: «${d.text}»`,
     check: (o, d) => { const n = (d.slide && Array.isArray(d.slide.items)) ? d.slide.items.length : 0; const out = { answer: s(o.answer, 200) || 'Die Folie ist angepasst.' };
       for (const k of ['l','h','s']) if (typeof o[k] === 'string' && o[k].trim()) out[k] = s(o[k], k === 'h' ? 110 : 160);
-      if (Array.isArray(o.items) && o.items.length === n) out.items = o.items.map(x => [s(x[0], 70), s(x[1], 160)]);
+      const it = pairs(o.items); if (it.length === n && n) out.items = it.map(x => [s(x[0], 70), s(x[1], 160)]);
       return out; }
   },
   flyer: {
-    model: MODEL, max: 1400,
+    model: MODEL, max: 3000,
     sys: `${MARKE}
 
 Aufgabe: Ein einseitiger megasoft-Flyer (A4) aus einem Satz. Die Gestaltung ist eine feste Vorlage, du füllst nur die Texte.
@@ -120,7 +120,7 @@ Antworte nur mit JSON mit genau diesen Feldern.`,
     check: flyerCheck
   },
   flyer_edit: {
-    model: MODEL, max: 1400,
+    model: MODEL, max: 3000,
     sys: `${MARKE}
 
 Aufgabe: Ein bestehender megasoft-Flyer wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
@@ -132,7 +132,7 @@ Antworte nur mit JSON: der vollständige Flyer plus "answer".`,
     check: o => { const f = flyerCheck(o); return f ? Object.assign(f, { answer: s(o.answer, 200) || 'Der Flyer ist angepasst.' }) : null; }
   },
   deck_new: {
-    model: MODEL, max: 1300,
+    model: MODEL, max: 3000,
     sys: `${MARKE}
 
 Aufgabe: Eine megasoft-Präsentation (16:9, Master-Folien) aus einem Satz. Die Gestaltung ist fest, du füllst nur Texte.
@@ -153,7 +153,7 @@ Antworte nur mit JSON: {"title":"","sub":"","file":"","chips":[],"slides":[]}`,
       sl.forEach((x, i) => { if (!x || typeof x !== 'object') return;
         if (x.type === 'title') out.push({ type:'title', name:'Titel', l: s(x.l, 50), h: s(x.h, 70), s: s(x.s, 110), n: s(x.n, 200) });
         else if (x.type === 'agenda') { const p = arr(x.p, 5, 60); if (p.length >= 3) out.push({ type:'agenda', name:'Agenda', l:'Agenda', h: s(x.h, 60) || 'Worum es heute geht', p, n: s(x.n, 200) }); }
-        else if (x.type === 'points') { const p = Array.isArray(x.p) ? x.p.filter(y => Array.isArray(y) && y[0]).slice(0, 3).map(y => [s(y[0], 30), s(y[1], 100)]) : []; if (p.length === 3) out.push({ type:'points', name: s(x.name, 22) || 'Folie', l: s(x.l, 40), h: s(x.h, 70), p, n: s(x.n, 200) }); }
+        else if (x.type === 'points') { const p = pairs(x.p).slice(0, 3).map(y => [s(y[0], 30), s(y[1], 100)]); if (p.length === 3) out.push({ type:'points', name: s(x.name, 22) || 'Folie', l: s(x.l, 40), h: s(x.h, 70), p, n: s(x.n, 200) }); }
         else if (x.type === 'contact') out.push({ type:'contact', name:'Nächster Schritt', l: s(x.l, 40) || 'Nächster Schritt', s: s(x.s, 110), n: s(x.n, 200) }); });
       const t = out.filter(x => x.type === 'title'), c = out.filter(x => x.type === 'contact'), mid = out.filter(x => x.type === 'agenda' || x.type === 'points');
       if (!t.length || !c.length || mid.filter(x => x.type === 'points').length < 2) return null;
@@ -161,6 +161,8 @@ Antworte nur mit JSON: {"title":"","sub":"","file":"","chips":[],"slides":[]}`,
   }
 };
 
+function pair(x){ if (Array.isArray(x)) return x; if (x && typeof x === 'object'){ const v = Object.values(x).filter(y => typeof y === 'string'); return [x.t || x.title || x.titel || v[0] || '', x.p || x.d || x.text || x.desc || v[1] || '']; } return typeof x === 'string' ? [x, ''] : null; }
+function pairs(a){ return Array.isArray(a) ? a.map(pair).filter(x => x && x[0]) : []; }
 function s(v, n){ return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
 function arr(v, n, m){ return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()).slice(0, n).map(x => s(x, m)) : []; }
 
@@ -184,12 +186,12 @@ export default async (req) => {
   const T = TASKS[body && body.task], d = (body && body.data) || {};
   if (!T || typeof d.text !== 'string' || !d.text.trim() || d.text.length > 600) return json(400, { ok: false });
 
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.max > 1000 ? 30000 : 12000);
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.max > 2500 ? 30000 : 15000);
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctl.signal,
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: T.model, max_tokens: T.max, system: T.sys, messages: [{ role: 'user', content: T.user(d) }] })
+      body: JSON.stringify({ model: T.model, max_tokens: T.max, system: T.sys + '\n\nFormat: ein einziges kompaktes JSON-Objekt in einer Zeile, ohne Einrückung, ohne Codeblock, ohne Text davor oder danach. Listen von Punkten immer als Arrays ["Titel","Text"].', messages: [{ role: 'user', content: T.user(d) }] })
     });
     if (!r.ok) return json(502, { ok: false, error: 'upstream_' + r.status });
     const res = await r.json(), txt = (res.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
