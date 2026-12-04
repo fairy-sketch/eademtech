@@ -988,6 +988,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .nxbar{display:block;height:4px;border-radius:2px;background:rgba(12,29,107,.12);margin-top:6px;overflow:hidden}.nxbar i{display:block;height:100%;background:#0C1D6B;border-radius:2px}
 .tile.anl:has(.nxl){justify-content:flex-start}
 .seg2{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#ECEAE5;margin-top:4px;width:max-content}.seg2 button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer;color:var(--soft)}.seg2 button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.whenl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.whenrow{display:inline-flex;gap:6px}.whenrow input{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid #E3E0DA;background:#fff;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1557,6 +1558,7 @@ function weekItems(){ const z = P.pipe, base = z.date || PIPE.found.d, out = [];
     out.push({ d, ch:x.ch, t:x.short === 'Folien' ? 'Webinar, 13 Uhr' : x.short, sub:'Safeguard-Webinar', ok:!!z.done[k], go:'#plan', need:!z.date }); });
   const nl = nlInit(); out.push({ d:new Date(2026, 11, 8), ch:'newsletter', t:nl.month + '-Newsletter', sub:'Di. 9:00 Uhr', ok:!!nl.handed, okt:nl.handed ? ((nl.ship || {}).draft ? 'im Tool' : (nl.ship || {}).when === 'later' ? 'eingeplant' : 'verschickt') : '', pend:'Versand offen', go:'#k-newsletter' });
   out.push({ d:new Date(2026, 11, 9), ch:'signature', t:'Banner wechselt', sub:'macmon bis 17. Dez.', ok:true, okt:'läuft', go:'#k-signature' });
+  for (const e of (P.soc.cal || [])) out.push({ d:e.d, ch:'social', t:e.title.replace(/^Post · /, ''), sub:'Post · ' + e.t.replace(/^0/, '') + ' Uhr · ' + e.ch.join(' + '), ok:true, okt:'eingeplant', go:'#k-social' });
   return out; }
 function weekTile(){ const days = weekDays(), items = weekItems(), dn = ['So.','Mo.','Di.','Mi.','Do.','Fr.','Sa.'], ic = ch => `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="${CH_ICON[ch] || ''}"/></svg>`;
   const inWeek = items.filter(x => days.some(d => sameDay(d, x.d))), ready = inWeek.filter(x => x.ok).length, tent = !P.pipe.date;
@@ -1715,7 +1717,17 @@ const ICH = [
   'Ein Satz, den ich in fast jedem Termin sage: Updates sollten niemanden mehr Zeit kosten.\n\nWie das mit NinjaOne geht, erkläre ich im Webinar. Jederzeit abrufbar.' ];
 const AVG = { LinkedIn:24, Instagram:19 };
 const DAYS = ['Mo. 7.','Di. 8.','Mi. 9.','Do. 10.','Fr. 11.','Mo. 14.','Di. 15.','Mi. 16.','Do. 17.','Fr. 18.'], DAYIDX = { 1:1, 3:3, 8:6 };
-P.soc = { conn:false, reading:false, plan:{}, done:{}, learned:false, who:'firma', extra:[], f:'Alle' };
+P.soc = { conn:false, reading:false, plan:{}, done:{}, learned:false, who:'firma', extra:[], f:'Alle', cal:[], whenOv:{} };
+const WMON = ['Jan.','Feb.','März','Apr.','Mai','Juni','Juli','Aug.','Sep.','Okt.','Nov.','Dez.'], WDN = ['So.','Mo.','Di.','Mi.','Do.','Fr.','Sa.'];
+function socWhenParse(str){ const m = String(str || '').match(/(\d{1,2})\.\s*(Jan|Feb|März|Apr|Mai|Juni|Juli|Aug|Sep|Okt|Nov|Dez)[a-zä]*\.?(?:\s*(\d{4}))?.*?(\d{1,2}):(\d{2})/);
+  if (!m) return { d:new Date(PIPE_TODAY), t:'09:00' }; const mi = ['Jan','Feb','März','Apr','Mai','Juni','Juli','Aug','Sep','Okt','Nov','Dez'].indexOf(m[2]), y = m[3] ? +m[3] : (mi < 6 ? 2027 : 2026);
+  return { d:new Date(y, mi, +m[1]), t:m[4].padStart(2, '0') + ':' + m[5] }; }
+function socWhenFmt(d, t){ return WDN[d.getDay()] + ' ' + d.getDate() + '. ' + WMON[d.getMonth()] + ' · ' + String(t).replace(/^0(\d)/, '$1'); }
+function whenEditor(key, cur){ const w = socWhenParse(cur), iso = w.d.getFullYear() + '-' + String(w.d.getMonth() + 1).padStart(2, '0') + '-' + String(w.d.getDate()).padStart(2, '0');
+  return `<span class="whenrow"><input type="date" class="whend" data-wkey="${key}" value="${iso}" aria-label="Datum"><input type="time" class="whent" data-wkey="${key}" value="${w.t}" step="900" aria-label="Uhrzeit"></span>`; }
+function socSchedule(vi, when, title, chs, thumb){ const w = socWhenParse(when); P.soc.plan[vi] = when; P.soc.cal = P.soc.cal.filter(e => !(e.vi === vi && e.title === title)); P.soc.cal.push({ vi, when, d:w.d, t:w.t, title, ch:chs, thumb }); return when; }
+function socScheduleMk(){ const m = P.soc.mk; if (!m) return ''; const sg = SUG.find(x => x.vi === m.vi) || SUG[0], when = P.soc.whenOv.mk || sg.when, title = 'Post · ' + (socT().label || 'Social Media');
+  const r = socSchedule(m.vi, when, title, m.ch, sc(renderPiece('social', m.vi), 1080)); delete P.soc.whenOv.mk; P.soc.mk = null; return r; }
 const CHI = { LinkedIn:'in', Instagram:'ig' };
 const chTag = c => `<span class="cht ${CHI[c]}">${c}</span>`;
 function socRead(){ P.soc.reading = true; render(); const lis = [...document.querySelectorAll('#sread div')]; let i = 0;
@@ -1766,7 +1778,7 @@ function mkView(){ const m = P.soc.mk, st = m.step, fin = SUG.find(s => s.vi ===
    <div class="resr"><div class="rgrp"><span class="lbl">Einstieg</span>${HK()[m.vi].map((h,i) => `<button class="ropt" data-mkhook="${i}" aria-pressed="${m.hook === i}">${esc(h)}</button>`).join('')}</div>
     <div class="rgrp"><span class="lbl">Bild</span><div class="rimgs">${[0,1,2].map(v => `<button data-mkvi="${v}" aria-pressed="${m.vi === v}">${sc(renderPiece('social', v), 1080)}</button>`).join('')}</div></div>
     <span class="okline"><i>✓</i><span>Geprüft: Stimme, Farben, Logo 2026, Partner-Regel</span></span>
-    <span class="lbl">Vorschlag: ${esc(fin.when)} · ${m.ch.join(' und ')}</span>${life(lifeOf('mkplan', false), 'Geplant')}${aprNote('mkplan')}
+    <div class="whenl"><span class="lbl">Wann</span>${whenEditor('mk', P.soc.whenOv.mk || fin.when)}<span class="lbl">${m.ch.join(' und ')}</span></div>${life(lifeOf('mkplan', false), 'Geplant')}${aprNote('mkplan')}
     <div style="display:flex;gap:8px;flex-wrap:wrap">${aprBtn('mkplan','Einplanen')}<button class="bo" data-sopen="${m.vi}">Mehr anpassen</button></div></div></div>`; }
 
 function capFor(vi, ch){ const o = P.channel; P.channel = ch; const t = caption(vi); P.channel = o; return t; }
@@ -1791,7 +1803,7 @@ V.social = () => { const z = P.soc; z.pv = z.pv || {};
      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px"><button class="bb sm" data-splan="${s.vi}">Einplanen</button><button class="bo sm" data-sopen="${s.vi}">Anpassen</button></div></div></div>`; };
   const learnedRow = z.learned ? `<div class="ins new"><b>Neu gelernt: Das Zitat von Rudi lief auf beiden Kanälen weit über dem Schnitt.</b><span>Die nächsten Posts zeigen öfter Menschen von megasoft, auch auf LinkedIn.</span></div>` : '';
   const plan = Object.keys(z.plan).length ? `<section class="sec"><div class="sech"><h2>Euer Plan</h2><span class="lbl">geht automatisch raus</span></div>
-    <div class="week">${DAYS.map((d,i) => { const here = SUG.filter(s => z.plan[s.vi] && DAYIDX[s.day] === i); return `<div class="${here.length ? 'has' : ''} ${i === 5 ? 'gap' : ''}"><span class="lbl">${d}</span>${here.map(s => `<div class="wthumb ${z.done[s.vi] ? 'dn' : ''}">${sc(renderPiece('social', s.vi), 1080)}<span>${s.ch.map(c => `<i class="${CHI[c]}"></i>`).join('')}</span></div>`).join('')}</div>`; }).join('')}</div>
+    <div class="week">${DAYS.map((d,i) => { const dd = +d.match(/\d+/)[0], here = (z.cal || []).filter(e => e.d.getMonth() === 11 && e.d.getDate() === dd); return `<div class="${here.length ? 'has' : ''} ${i === 5 ? 'gap' : ''}"><span class="lbl">${d}</span>${here.map(e => `<div class="wthumb ${z.done[e.vi] ? 'dn' : ''}" title="${esc(e.title + ' · ' + e.t)}">${e.thumb}<span>${e.ch.map(c => `<i class="${CHI[c]}"></i>`).join('')}</span></div>`).join('')}</div>`; }).join('')}</div>
     ${planned.length ? '<button class="bo sm" id="socweek" style="align-self:flex-start">Eine Woche später ansehen (Demo)</button>' : ''}</section>` : '';
   const pub = done.length ? `<section class="sec"><div class="sech"><h2>Veröffentlicht</h2></div><div class="pubs">${done.map(s => `<div class="pubc"><div class="sthumb">${sc(renderPiece('social', s.vi), 1080)}</div><div class="sugt"><b>${esc(VARS.social[s.vi])}</b><span class="lbl">${Object.entries(s.res).map(([c,n]) => `${c} ${n}`).join(' · ')}</span><span class="pl rule" style="align-self:flex-start">über eurem Schnitt</span></div></div>`).join('')}</div></section>` : '';
   const know = `<section class="card2 know"><div class="sech"><h2>Was eure Kanäle zeigen</h2><span class="lbl">aus 48 Posts · Beispieldaten</span></div>
@@ -1816,7 +1828,7 @@ function socTools(){ const it = item('social'), vi = it.vi, s = SUG.find(x => x.
    ${P.soc.who === 'rudi' ? `<label style="display:flex;flex-direction:column;gap:6px"><span class="lbl">Text in der Ich-Form für Rudis LinkedIn-Profil · bleibt in megasofts Stimme, Rudi postet selbst</span><textarea class="zt" style="min-height:150px;font-size:14px;background:var(--paper)">${esc(ICH[vi])}</textarea></label><button class="bo sm" id="sendrudi" style="align-self:flex-start">Bild und Text an Rudi schicken</button>`
     : `<span class="lbl">Begleittext pro Kanal · in megasofts Stimme</span><div class="vs" style="align-self:flex-start">${chs.map(k => `<button data-ch="${k}" aria-pressed="${P.channel === k}">${k}</button>`).join('')}</div>
    <textarea class="zt" id="cap" style="min-height:150px;font-size:14px;background:var(--paper)">${esc(P.caps[P.channel + vi] ?? caption(vi))}</textarea>${s.note && P.socFrom != null ? `<span class="lbl">${esc(s.note)}</span>` : ''}`}
-   <div class="r" style="padding:10px 0 0"><span class="t"><b>Wann: ${esc(s.when)}</b><span>Dienstag- und Donnerstagmorgen laufen bei euch auf beiden Kanälen besser.</span></span></div></div>`; }
+   <div class="whenl" style="padding-top:10px"><span class="lbl">Wann</span>${whenEditor('vi' + vi, P.soc.whenOv['vi' + vi] || s.when)}</div></div>`; }
 
 /* ================= Newsletter: Sammeln → Verstehen → Zusammenstellen → Prüfen → Übergeben → Mehr daraus → Lernen ================= */
 const NLX = {
@@ -2767,7 +2779,7 @@ const APR_F = {
   dkdl:() => ({ kind:'Präsentation', title:'Präsentation · ' + (DECKS[P.dk.deck] ? DECKS[P.dk.deck].label : ''), go:'#k-deck' }),
   wswp:() => ({ kind:'Website', title:'Website · ' + (P.ws.kind === 'vendor' ? wsVend().name : 'Magazin-Beitrag'), go:'#k-website' }) };
 const APR_DONE = {
-  mkplan:s => { const sg = SUG.find(x => x.vi === s.vi); if (sg){ P.soc.plan[s.vi] = sg.when; if (P.soc.mk && P.soc.mk.vi === s.vi) P.soc.mk = null; } },
+  mkplan:s => { if (P.soc.mk && P.soc.mk.vi === s.vi) socScheduleMk(); else { const sg = SUG.find(x => x.vi === s.vi); if (sg) socSchedule(s.vi, sg.when, 'Post · ' + SOCT.ninja.label + ' · ' + VARS.social[s.vi], sg.ch, sc(renderPiece('social', s.vi), 1080)); } },
   nlhand:() => { P.nl.handed = true; }, sigok:s => { if (s.mk){ P.sig.own = s.mk; P.sig.mk = null; } },
   fldone:() => { P.fl.done = true; }, dkdl:() => { P.dk.dl = true; }, wswp:() => { P.ws.wp = true; } };
 const aprPending = id => undefined;
@@ -3320,7 +3332,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button, [data-c
   if (b.dataset.inext){ P.inp.step = +b.dataset.inext; render(); window.scrollTo(0,0); return; }
   if (b.id === 'demofiles'){ P.inp.files = 8; P.soc.conn = true; render(); return; }
   if (b.id === 'socconn' || b.id === 'socread'){ socRead(); return; }
-  if (b.dataset.splan){ const sg = SUG[+b.dataset.splan]; P.soc.plan[sg.vi] = sg.when; flash('Eingeplant · ' + sg.when); render(); return; }
+  if (b.dataset.splan){ const sg = SUG[+b.dataset.splan], w = socSchedule(sg.vi, P.soc.whenOv['vi' + sg.vi] || sg.when, 'Post · ' + SOCT.ninja.label + ' · ' + VARS.social[sg.vi], sg.ch, sc(renderPiece('social', sg.vi), 1080)); flash('Eingeplant · ' + w); render(); return; }
   if (b.dataset.sopen){ socOpen(+b.dataset.sopen); return; }
   if (b.id === 'socweek'){ for (const sg of SUG) if (P.soc.plan[sg.vi]) P.soc.done[sg.vi] = true; P.soc.learned = !!P.soc.done[2] || Object.keys(P.soc.done).length > 1; flash('Eine Woche später · Ergebnisse sind da'); render(); window.scrollTo(0, 0); return; }
   if (b.id === 'socsrc'){ P.soc.extra.push('Adobe Partner-Kit · 8 Dateien'); flash('Aus dem Material entstehen neue Vorschläge'); render(); return; }
@@ -3337,7 +3349,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button, [data-c
   if (b.dataset.mkpv){ P.soc.mk.pv = b.dataset.mkpv; mkSwap(); return; }
   if (b.dataset.mkhook){ P.soc.mk.hook = +b.dataset.mkhook; mkSwap(); return; }
   if (b.dataset.mkvi){ P.soc.mk.vi = +b.dataset.mkvi; mkSwap(); return; }
-  if (b.id === 'mkplan'){ const m = P.soc.mk, sg = SUG.find(s => s.vi === m.vi); P.soc.plan[m.vi] = sg.when; P.soc.mk = null; flash('Eingeplant · ' + sg.when); render(); return; }
+  if (b.id === 'mkplan'){ const w = socScheduleMk(); flash('Eingeplant · ' + w); render(); return; }
   if (b.id === 'mksend'){ P.soc.mk = null; flash('An Marketing geschickt · ihr seht hier, wenn es freigegeben ist'); render(); return; }
   if (b.dataset.sf){ P.soc.f = b.dataset.sf; render(); return; }
   if (b.dataset.sigwho){ P.sig.view = b.dataset.sigwho; render(); return; }
@@ -3512,7 +3524,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button, [data-c
   else if (b.dataset.open){ bd.open = b.dataset.open; render(); window.scrollTo(0, 0); }
   else if (b.dataset.back){ bd.open = null; render(); }
   else if (b.dataset.var){ const br = document.getElementById('brief'); if (br && bd) bd.brief = br.value; const [t, i] = b.dataset.var.split(':'); item(t).vi = +i; render(); }
-  else if (b.dataset.approve === 'social' && P.socFrom != null){ const vi = item('social').vi, sg = SUG.find(x => x.vi === vi); approve('social'); P.soc.plan[vi] = sg.when; P.socFrom = null; flash('Freigegeben und eingeplant · ' + sg.when); location.hash = 'k-social'; }
+  else if (b.dataset.approve === 'social' && P.socFrom != null){ const vi = item('social').vi, sg = SUG.find(x => x.vi === vi); approve('social'); const w = socSchedule(vi, P.soc.whenOv['vi' + vi] || sg.when, 'Post · ' + SOCT.ninja.label + ' · ' + VARS.social[vi], sg.ch, sc(renderPiece('social', vi), 1080)); P.socFrom = null; flash('Freigegeben und eingeplant · ' + w); location.hash = 'k-social'; }
   else if (b.dataset.approve){ const n = approve(b.dataset.approve); flash(n ? 'Freigegeben · ' + n + (n === 1 ? ' Änderung' : ' Änderungen') + ' gespeichert' : 'Freigegeben'); render(); }
   else if (b.dataset.learn !== undefined){ const p = P.proposals[+b.dataset.learn]; p.confirmed = true; S.rules.push({ id:p.id, type:p.type, from:p.wfrom, to:p.to, text:p.text }); for (const t in P.items) if (P.items[t].status !== 'Freigegeben') P.edits[t] = {}; S.version++; flash('Regel gilt ab jetzt in jedem neuen Stück · Matrix v' + S.version); render(); }
   else if (b.dataset.ans){ S.answers[b.dataset.ans] = b.dataset.v; S.version++; flash('Bestätigt · Matrix v' + S.version); const br = document.getElementById('brief'); if (br && bd) bd.brief = br.value; render(); }
@@ -3536,6 +3548,7 @@ app.addEventListener('input', e => { const t = e.target;
   if (t.dataset.ax){ const k = t.dataset.ax, [lo,hi] = band(basePick(), k); let v = +t.value; if (v < lo) v = lo; if (v > hi) v = hi; t.value = v; R()[k] = v; document.getElementById('kn-' + k).style.left = v + '%'; document.getElementById('ef-' + k).textContent = EFF[k](v); document.getElementById('prev').innerHTML = prevHtml(); fit(); } });
 document.getElementById('assel').addEventListener('change', e => { P.as = e.target.value; P.mx.pv = false; P.mx.open = null; P.mx.share = false; P.mx.tab = 'marke'; if (location.hash === '#start') render(true); else location.hash = 'start'; window.scrollTo(0,0); });
 document.getElementById('brandsel').addEventListener('change', e => { P.brand = e.target.value; P.as = 'mk'; P.mx.pv = false; P.mx.open = null; P.mx.share = false; P.mx.tab = 'marke'; P.flash = ''; location.hash = P.brand === 'eadem' ? 'wissen' : 'start'; render(); if (P.brand === 'eadem') flash('Eadem: unsere eigene Matrix. Dieselben sieben Fragen wie bei megasoft.'); });
+document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.wkey; if (!k) return; const row = e.target.closest('.whenrow'), dv = row.querySelector('.whend').value, tv = row.querySelector('.whent').value || '09:00'; if (!dv) return; const [y, mo, da] = dv.split('-').map(Number); P.soc.whenOv[k] = socWhenFmt(new Date(y, mo - 1, da), tv); });
 document.addEventListener('change', e => { if (e.target.id !== 'mxany') return;
   for (const file of e.target.files){ const n = file.name.toLowerCase();
     const k = /\bci\b|corporate|styleguide|brand|marke/.test(n.replace(/[_-]/g,' ')) ? 'ci' : /\.pptx?$|\.key$/.test(n) ? 'pptx' : /guide|leitfaden|logo.*\.pdf/.test(n) ? 'guide' : /\.pdf$/.test(n) ? 'pdf' : /\.(jpe?g|png|heic|webp|zip)$/.test(n) ? 'fotos' : null;
