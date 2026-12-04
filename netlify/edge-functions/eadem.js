@@ -193,8 +193,8 @@ export default async (req) => {
     });
     if (!r.ok) return json(502, { ok: false, error: 'upstream_' + r.status });
     const res = await r.json(), txt = (res.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
-    const m = txt.match(/\{[\s\S]*\}/); if (!m) return json(502, { ok: false, error: 'no_json' });
-    let o; try { o = JSON.parse(m[0]); } catch { return json(502, { ok: false, error: 'bad_json' }); }
+    const m = txt.match(/\{[\s\S]*\}/); if (!m) return json(502, { ok: false, error: 'no_json', stop: res.stop_reason, types: (res.content || []).map(c => c.type), head: txt.slice(0, 200) });
+    let o; try { o = JSON.parse(m[0]); } catch { return json(502, { ok: false, error: 'bad_json', stop: res.stop_reason, tail: txt.slice(-160) }); }
     const out = T.check(o, d); if (!out) return json(502, { ok: false, error: 'incomplete' });
     return json(200, { ok: true, out });
   } catch (e) {
