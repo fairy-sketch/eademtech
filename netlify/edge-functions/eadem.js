@@ -134,7 +134,7 @@ Antworte nur mit JSON: der vollständige Flyer plus "answer".`,
     check: o => { const f = flyerCheck(o); return f ? Object.assign(f, { answer: s(o.answer, 200) || 'Der Flyer ist angepasst.' }) : null; }
   },
   campaign: {
-    model: MODEL, max: 2500,
+    model: MODEL, max: 3000,
     sys: `${MARKE}
 
 Aufgabe: Eine Landingpage auf megasoft.de für einen Anlass (Aktion, Partnerschaft, Event, Produkt) aus einem Satz. Die Gestaltung ist fest, du füllst nur Texte.
@@ -158,7 +158,7 @@ Antworte nur mit JSON mit genau diesen Feldern.`,
     check: campaignCheck
   },
   campaign_edit: {
-    model: MODEL, max: 2500,
+    model: MODEL, max: 3000,
     sys: `${MARKE}
 
 Aufgabe: Eine bestehende megasoft-Landingpage wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
