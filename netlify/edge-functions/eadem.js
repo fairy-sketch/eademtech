@@ -169,6 +169,8 @@ function arr(v, n, m){ return Array.isArray(v) ? v.filter(x => typeof x === 'str
 const hits = new Map();
 function limited(ip){ const now = Date.now(), w = 60000, list = (hits.get(ip) || []).filter(t => now - t < w); list.push(now); hits.set(ip, list); return list.length > 20; }
 
+const FORMAT = '\n\nFormat: ein einziges kompaktes JSON-Objekt in einer Zeile, ohne Einrückung, ohne Codeblock, ohne Text davor oder danach. Listen von Punkten immer als Arrays ["Titel","Text"].';
+
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 export default async (req) => {
@@ -188,11 +190,13 @@ export default async (req) => {
 
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.max > 2500 ? 30000 : 15000);
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const ask = extra => fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctl.signal,
       headers: { 'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model: T.model, max_tokens: T.max, system: T.sys + '\n\nFormat: ein einziges kompaktes JSON-Objekt in einer Zeile, ohne Einrückung, ohne Codeblock, ohne Text davor oder danach. Listen von Punkten immer als Arrays ["Titel","Text"].', messages: [{ role: 'user', content: T.user(d) }] })
+      body: JSON.stringify(Object.assign({ model: T.model, max_tokens: T.max, system: T.sys + FORMAT, messages: [{ role: 'user', content: T.user(d) }] }, extra))
     });
+    let r = await ask({ thinking: { type: 'disabled' } });
+    if (r.status === 400) r = await ask({ max_tokens: T.max * 2 });
     if (!r.ok) return json(502, { ok: false, error: 'upstream_' + r.status });
     const res = await r.json(), txt = (res.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     const m = txt.match(/\{[\s\S]*\}/); if (!m) return json(502, { ok: false, error: 'no_json', stop: res.stop_reason, types: (res.content || []).map(c => c.type), head: txt.slice(0, 200) });
