@@ -197,7 +197,7 @@ body{background:var(--paper);-webkit-font-smoothing:antialiased}
 @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
 .shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
 .zs{display:flex;flex-direction:column;gap:28px;padding:24px 16px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;box-sizing:border-box;overflow-y:auto}
-.zbrand{display:flex;align-items:center;gap:9px;padding:0 4px}.zmark{display:inline-flex;align-items:center;gap:7px;flex:none}.zicon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:#1C1C1A;color:#fff;font:700 13px/1 Satoshi,sans-serif;letter-spacing:-.045em;padding-bottom:1px;box-sizing:border-box}
+.zbrand{display:flex;align-items:center;gap:9px;padding:0 4px}.zmark{display:inline-flex;align-items:center;gap:7px;flex:none}.zicon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#1C1C1A;color:#fff;font:700 15px/1 Satoshi,sans-serif;letter-spacing:-.045em;padding-bottom:1px;box-sizing:border-box}
 .zlogo{font-family:Satoshi,sans-serif;font-weight:700;font-size:19px;line-height:1;letter-spacing:-.045em;color:#1C1C1A}
 .zbrand .sep{width:1px;height:18px;background:#DAD7D1}
 .zbrand select{border:0;background:transparent;font:600 15px var(--sans);letter-spacing:-.3px;padding:0;min-height:0;cursor:pointer;max-width:130px}
@@ -983,7 +983,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 <body>
 <div class="shell">
 <aside class="zs" aria-label="Navigation">
-  <div class="zbrand"><span class="zmark"><span class="zicon">e_</span><span class="zlogo">eadem</span></span><span class="sep"></span><span id="bname" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">megasoft IT</span></div>
+  <div class="zbrand"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span><span class="sep"></span><span id="bname" style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">megasoft IT</span></div>
   <a class="newbtn" href="#neu" id="newbtn">+ Neu</a>
   <nav class="znav" id="nav" aria-label="Bereiche"></nav>
   <label class="bsw brandsw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1C1C1A" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3"/></svg><select aria-label="Firma" id="brandsel"></select></label>
@@ -2660,7 +2660,7 @@ function srcAdd(quiet){ const el = document.getElementById('insrc'); if (!el) re
 const readEnd = () => { const n = readSrc().length; return Math.max(0.3 + n * 0.55 + 0.5, 1.2 + 7 * 0.95 + 0.6); };
 function finishRead(){ if (location.hash !== '#input') return; finishDefaults(); store('eadem_skip', '1'); document.body.classList.remove('inp'); P.flash = 'megasoft ist eingelesen · Matrix v1 steht, ' + mxPct() + ' % genau'; location.hash = 'start'; }
 V.input = () => { const z = P.inp || (P.inp = { step:0 });
-  const head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark"><span class="zicon">e_</span><span class="zlogo">eadem</span></span></span></div>`;
+  const head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span></div>`;
   if (z.step !== 'read') return head + `<div class="inpm"><span class="lbl">Neue Marke</span><h1>Wer seid ihr?</h1><p class="sub">Fügt eure Website ein, dazu eure Kanäle, wenn ihr mögt. Daraus entsteht eure Marke.</p>
     <div class="omni ${P.srcs.length ? 'has' : ''}">${P.srcs.length ? `<div class="chips">${P.srcs.map((x,i) => `<span class="schip"><span class="ic">${srcIcon(x.kind, 16)}</span><span><small>${SRC_KIND[x.kind][0]}</small>${esc(x.label)}</span><button data-srcdel="${i}" aria-label="${esc(x.label)} entfernen">×</button></span>`).join('')}</div>` : ''}
      <div class="oline"><input id="insrc" autocomplete="off" spellcheck="false" placeholder="${P.srcs.length ? 'Weiteren Link einfügen, z. B. Instagram oder LinkedIn' : 'Link einfügen, z. B. eure Website'}" aria-label="Link einfügen"><button class="bo sm" id="srcadd">Hinzufügen</button></div>
