@@ -133,6 +133,43 @@ Antworte nur mit JSON: der vollständige Flyer plus "answer".`,
     user: d => `Flyer: ${JSON.stringify(d.flyer || {}).slice(0, 4000)}\nAnweisung: «${d.text}»`,
     check: o => { const f = flyerCheck(o); return f ? Object.assign(f, { answer: s(o.answer, 200) || 'Der Flyer ist angepasst.' }) : null; }
   },
+  campaign: {
+    model: MODEL, max: 2500,
+    sys: `${MARKE}
+
+Aufgabe: Eine Landingpage auf megasoft.de für einen Anlass (Aktion, Partnerschaft, Event, Produkt) aus einem Satz. Die Gestaltung ist fest, du füllst nur Texte.
+Felder:
+- title: Name des Anlasses, max. 40 Zeichen (z. B. "Veeam · Frühjahrs-Aktion")
+- label: Dachzeile über der Überschrift, max. 36 Zeichen (z. B. "Hersteller-Aktion")
+- chips: 4 bis 6 Stichworte, was verstanden wurde (Art, Hersteller oder Thema, Angebot, Frist, Zielgruppe)
+- leads: genau 3 Überschriften als ["Überschrift max. 60 Zeichen","was sie betont, max. 60 Zeichen"]
+- sub: Satz unter der Überschrift, max. 160 Zeichen
+- nlab: Zwischentitel für die drei Punkte, max. 30 Zeichen (z. B. "Was Sie davon haben" oder "Die Agenda")
+- nutzen: genau 3 Punkte als ["Titel max. 24 Zeichen","Text max. 110 Zeichen"]
+- offer: nur wenn im Satz ein Rabatt oder Preis steht: {"big":"15 %","t":"auf Veeam Backup","d":"Bedingungen in einem Satz, max. 140 Zeichen"}, sonst null
+- end: Frist, wenn im Satz genannt, z. B. "bis 31. Januar", sonst ""
+- goal: eins von "angebot","termin","rueckruf","anmelden" (anmelden nur bei Events)
+- slug: Adresse unter megasoft.de/magazin/, nur Kleinbuchstaben, Ziffern und Bindestriche, max. 50 Zeichen
+- sig: Satz für das Signatur-Banner, max. 70 Zeichen
+- nl: {"kick": Dachzeile max. 30 Zeichen, "text": max. 160 Zeichen, "short": max. 80 Zeichen, "cta": max. 20 Zeichen}
+Keine erfundenen Zahlen, Daten oder Rabatte: nur was im Satz oder in der Matrix steht.
+Antworte nur mit JSON mit genau diesen Feldern.`,
+    user: d => `Satz: «${d.text}»`,
+    check: campaignCheck
+  },
+  campaign_edit: {
+    model: MODEL, max: 2500,
+    sys: `${MARKE}
+
+Aufgabe: Eine bestehende megasoft-Landingpage wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
+Du bekommst die Seite als JSON: lead (die Überschrift), label, sub, nlab, nutzen, offer, end.
+Ändere nur, was die Anweisung verlangt, alles andere bleibt wörtlich gleich. Gleiche Längen: lead max. 60 Zeichen, sub max. 160, nutzen genau 3 Punkte ["Titel max. 24","Text max. 110"]. Keine erfundenen Zahlen.
+Dazu answer: ein Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt eine Frage.").
+Antworte nur mit JSON: {"lead":"","label":"","sub":"","nlab":"","nutzen":[],"offer":null,"end":"","answer":""}`,
+    user: d => `Seite: ${JSON.stringify(d.page || {}).slice(0, 3000)}\nAnweisung: «${d.text}»`,
+    check: o => { const n = pairs(o.nutzen).slice(0, 3).map(x => [s(x[0], 28), s(x[1], 130)]); if (!s(o.lead, 80)) return null;
+      return { lead: s(o.lead, 80), label: s(o.label, 40), sub: s(o.sub, 180), nlab: s(o.nlab, 34), nutzen: n.length === 3 ? n : null, offer: offerOf(o.offer), end: s(o.end, 30), answer: s(o.answer, 200) || 'Die Seite ist angepasst.' }; }
+  },
   deck_new: {
     model: MODEL, max: 3000,
     sys: `${MARKE}
@@ -163,6 +200,12 @@ Antworte nur mit JSON: {"title":"","sub":"","file":"","chips":[],"slides":[]}`,
   }
 };
 
+function offerOf(x){ return x && typeof x === 'object' && s(x.big, 10) ? { big: s(x.big, 10), t: s(x.t, 50), d: s(x.d, 160) } : null; }
+function campaignCheck(o){ const leads = pairs(o.leads).slice(0, 3).map(x => [s(x[0], 80), s(x[1], 80)]), n = pairs(o.nutzen).slice(0, 3).map(x => [s(x[0], 28), s(x[1], 130)]);
+  if (leads.length < 1 || n.length < 3 || !s(o.title, 50)) return null; while (leads.length < 3) leads.push(leads[0]);
+  const nl = o.nl && typeof o.nl === 'object' ? o.nl : {}, goal = ['angebot','termin','rueckruf','anmelden'].includes(o.goal) ? o.goal : 'termin';
+  return { title: s(o.title, 50), label: s(o.label, 40) || 'Anlass', chips: arr(o.chips, 6, 40), leads, sub: s(o.sub, 180), nlab: s(o.nlab, 34) || 'Was Sie davon haben', nutzen: n, offer: offerOf(o.offer), end: s(o.end, 30), goal,
+    slug: (s(o.slug, 60) || 'anlass').toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''), sig: s(o.sig, 80), nl: { kick: s(nl.kick, 34), text: s(nl.text, 180), short: s(nl.short, 90), cta: s(nl.cta, 24) || 'Mehr erfahren' } }; }
 function pair(x){ if (Array.isArray(x)) return x; if (x && typeof x === 'object'){ const v = Object.values(x).filter(y => typeof y === 'string'); return [x.t || x.title || x.titel || v[0] || '', x.p || x.d || x.text || x.desc || v[1] || '']; } return typeof x === 'string' ? [x, ''] : null; }
 function pairs(a){ return Array.isArray(a) ? a.map(pair).filter(x => x && x[0]) : []; }
 function s(v, n){ return typeof v === 'string' ? v.replace(/(\d\.?)\s*[–—]\s*(\d)/g, '$1 bis $2').replace(/\s+[–—]\s+/g, ': ').replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
