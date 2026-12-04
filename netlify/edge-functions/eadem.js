@@ -21,6 +21,14 @@ TABU: Nie «billig» oder «revolutionär». Keine Superlative. Keine erfundenen
 
 const LINKS = ['megasoft.de','megasoft.de/it-service/email-security','megasoft.de/magazin','megasoft.de/ninjaone','megasoft.de/magazin/identity-security-workshop','megasoft.de/magazin/penetrationstest-gewinnen'];
 
+const flyerCheck = o => { const H = o.head || {}, Pn = o.points || {}, L = o.list, F = o.fact, pts = Array.isArray(Pn.p) ? Pn.p.filter(x => Array.isArray(x) && x[0]).slice(0, 6) : [];
+      if (!s(H.h, 70) || pts.length < 3) return null;
+      return { label: s(o.label, 50) || 'Flyer', file: (s(o.file, 60) || 'Flyer').replace(/[^\w-]/g, '_'), chips: arr(o.chips, 5, 40),
+        head: { l: s(H.l, 50), h: s(H.h, 70), s: s(H.s, 180) }, points: { l: s(Pn.l, 40), p: pts.slice(0, pts.length >= 6 ? 6 : 3).map(x => [s(x[0], 30), s(x[1], 100)]) },
+        list: L && Array.isArray(L.p) && L.p.length >= 3 ? { l: s(L.l, 50), p: arr(L.p, 5, 60) } : null,
+        fact: F && s(F.big, 12) ? { big: s(F.big, 12), t: s(F.t, 170) } : null, small: s(o.small, 300) || null,
+        cta: { h: s((o.cta || {}).h, 34) || 'Kontakt aufnehmen' }, link: LINKS.includes(s(o.link, 80)) ? s(o.link, 80) : 'megasoft.de' }; };
+
 const TASKS = {
   route: {
     model: FAST, max: 120,
@@ -109,13 +117,19 @@ Felder:
 - link: eine dieser Adressen: ${LINKS.join(', ')}. Keine anderen.
 Antworte nur mit JSON mit genau diesen Feldern.`,
     user: d => `Satz: «${d.text}»`,
-    check: o => { const H = o.head || {}, Pn = o.points || {}, L = o.list, F = o.fact, pts = Array.isArray(Pn.p) ? Pn.p.filter(x => Array.isArray(x) && x[0]).slice(0, 6) : [];
-      if (!s(H.h, 70) || pts.length < 3) return null;
-      return { label: s(o.label, 50) || 'Flyer', file: (s(o.file, 60) || 'Flyer').replace(/[^\w-]/g, '_'), chips: arr(o.chips, 5, 40),
-        head: { l: s(H.l, 50), h: s(H.h, 70), s: s(H.s, 180) }, points: { l: s(Pn.l, 40), p: pts.slice(0, pts.length >= 6 ? 6 : 3).map(x => [s(x[0], 30), s(x[1], 100)]) },
-        list: L && Array.isArray(L.p) && L.p.length >= 3 ? { l: s(L.l, 50), p: arr(L.p, 5, 60) } : null,
-        fact: F && s(F.big, 12) ? { big: s(F.big, 12), t: s(F.t, 170) } : null, small: s(o.small, 300) || null,
-        cta: { h: s((o.cta || {}).h, 34) || 'Kontakt aufnehmen' }, link: LINKS.includes(s(o.link, 80)) ? s(o.link, 80) : 'megasoft.de' }; }
+    check: flyerCheck
+  },
+  flyer_edit: {
+    model: MODEL, max: 1400,
+    sys: `${MARKE}
+
+Aufgabe: Ein bestehender megasoft-Flyer wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
+Du bekommst den Flyer als JSON im selben Format, das du zurückgibst: label, file, chips, head {l,h,s}, points {l,p}, list {l,p} oder null, fact {big,t} oder null, small oder null, cta {h}, link.
+Ändere nur, was die Anweisung verlangt, alles andere bleibt wörtlich gleich. Gleiche Längenregeln: Überschrift max. 60 Zeichen, Punkte 3 oder 6, keine erfundenen Zahlen, link nur aus: ${LINKS.join(', ')}.
+Dazu answer: ein Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt kürzer.").
+Antworte nur mit JSON: der vollständige Flyer plus "answer".`,
+    user: d => `Flyer: ${JSON.stringify(d.flyer || {}).slice(0, 4000)}\nAnweisung: «${d.text}»`,
+    check: o => { const f = flyerCheck(o); return f ? Object.assign(f, { answer: s(o.answer, 200) || 'Der Flyer ist angepasst.' }) : null; }
   },
   deck_new: {
     model: MODEL, max: 1300,
