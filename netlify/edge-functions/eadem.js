@@ -1,10 +1,11 @@
-// Eadem Klick-Dummy: Claude für frei getippte Eingaben.
+// Eadem Klick-Dummy: Claude für frei getippte Eingaben (Netlify Edge Function, /api/eadem).
 // Der API-Schlüssel liegt nur in Netlify (Umgebungsvariable ANTHROPIC_API_KEY), nie im Code.
 // Die Seite schickt nur eine Aufgabe und Daten. Die Anweisungen an Claude stehen hier,
 // damit die Funktion nicht als offener Zugang zu Claude benutzt werden kann.
 
-const MODEL = process.env.EADEM_MODEL || 'claude-sonnet-5-5';
-const FAST = process.env.EADEM_MODEL_FAST || 'claude-haiku-5-5';
+const env = k => { try { return Netlify.env.get(k); } catch { return undefined; } };
+const MODEL = env('EADEM_MODEL') || 'claude-sonnet-5-5';
+const FAST = env('EADEM_MODEL_FAST') || 'claude-haiku-5-5';
 
 const MARKE = `Du schreibst für megasoft IT GmbH & Co. KG aus Monheim am Rhein. Grundlage ist die Marken-Matrix von megasoft.
 WER: Lotse durch den Software-Markt: Lizenzbeschaffung, Lizenzmanagement, IT-Sicherheit und IT-Service für grosse und mittelständische Unternehmen im DACH-Raum.
@@ -15,8 +16,10 @@ ANREDE: immer «Sie». Englisch nur in festen Claims. Deutsche Rechtschreibung m
 ZIELGRUPPEN: IT-Leitung, Einkauf, Geschäftsführung und CISOs, Mittelstand ohne eigenes Security-Team, Bestandskunden mit Rahmenvertrag.
 MENSCHEN: Rudi Plonka, IT-Security-Experte, Gesicht für Webinare und Termine. Vertrieb: vertrieb@megasoft.de, +49 2173 265 06 0.
 PARTNER: Microsoft Silver Partner, TeamViewer Gold Partner, Paessler Certified Gold Partner, CodeTwo Platinum Reseller, Veeam ProPartner Silver Reseller, NinjaOne, Docusign, i-doit, macmon, One Identity.
-AKTUELL: Webinar One Identity Safeguard, Do. 10. Dezember 2026, 13 bis 14 Uhr in Microsoft Teams, kostenlos. macmon NAC: 10 % für Neukunden bei Bestellung bis 17. Dezember. IT Health Check: Gewinnspiel um 1.000 € Zuschuss bis 31. Januar 2027. Identity Security Workshop: 60 Minuten live in Teams, Termin folgt. Active Roles: Aufzeichnung als Video on Demand.
+AKTUELL: Webinar One Identity Safeguard, Do. 10. Dezember 2026, 13 bis 14 Uhr in Microsoft Teams, kostenlos. macmon NAC: 10 % für Neukunden bei Bestellung bis 17. Dezember. IT Health Check: Gewinnspiel um 1.000 € Zuschuss bis 31. Januar 2027. Identity Security Workshop: 60 Minuten live in Teams, Termin folgt. Active Roles: Aufzeichnung als Video on Demand. Zwischen den Jahren eingeschränkt erreichbar, vom 24. Dezember bis 2. Januar.
 TABU: Nie «billig» oder «revolutionär». Keine Superlative. Keine erfundenen Zahlen, Preise, Daten, Personen oder Kundenzitate. Was nicht in der Eingabe oder hier steht, wird nicht behauptet. Preise nur mit Enddatum.`;
+
+const LINKS = ['megasoft.de','megasoft.de/it-service/email-security','megasoft.de/magazin','megasoft.de/ninjaone','megasoft.de/magazin/identity-security-workshop','megasoft.de/magazin/penetrationstest-gewinnen'];
 
 const TASKS = {
   route: {
@@ -87,6 +90,60 @@ Antworte nur mit JSON: {"l":"","h":"","s":"","items":[["",""]],"answer":""} (Fel
       for (const k of ['l','h','s']) if (typeof o[k] === 'string' && o[k].trim()) out[k] = s(o[k], k === 'h' ? 110 : 160);
       if (Array.isArray(o.items) && o.items.length === n) out.items = o.items.map(x => [s(x[0], 70), s(x[1], 160)]);
       return out; }
+  },
+  flyer: {
+    model: MODEL, max: 1400,
+    sys: `${MARKE}
+
+Aufgabe: Ein einseitiger megasoft-Flyer (A4) aus einem Satz. Die Gestaltung ist eine feste Vorlage, du füllst nur die Texte.
+Felder:
+- label: Name des Flyers, max. 40 Zeichen (z. B. "Flyer Weihnachten")
+- file: Dateiname ohne Endung, nur Buchstaben, Ziffern, Bindestrich und Unterstrich
+- chips: 3 bis 5 Stichworte, was verstanden wurde
+- head: { l: Dachzeile max. 40 Zeichen, h: Überschrift max. 60 Zeichen, s: Unterzeile max. 160 Zeichen }
+- points: { l: Zwischentitel max. 30 Zeichen, p: 3 oder 6 Punkte [Titel max. 24 Zeichen, Text max. 80 Zeichen] }
+- list: { l: Zwischentitel max. 40 Zeichen, p: 3 bis 5 kurze Punkte, max. 50 Zeichen } oder null
+- fact: { big: eine echte Zahl oder Datum aus Eingabe oder Matrix, max. 10 Zeichen, t: Satz dazu max. 150 Zeichen } oder null, wenn es keine echte Zahl gibt
+- small: Kleingedrucktes, nur bei Preisen, Rabatten oder Gewinnen, sonst null
+- cta: { h: Handlung max. 30 Zeichen }
+- link: eine dieser Adressen: ${LINKS.join(', ')}. Keine anderen.
+Antworte nur mit JSON mit genau diesen Feldern.`,
+    user: d => `Satz: «${d.text}»`,
+    check: o => { const H = o.head || {}, Pn = o.points || {}, L = o.list, F = o.fact, pts = Array.isArray(Pn.p) ? Pn.p.filter(x => Array.isArray(x) && x[0]).slice(0, 6) : [];
+      if (!s(H.h, 70) || pts.length < 3) return null;
+      return { label: s(o.label, 50) || 'Flyer', file: (s(o.file, 60) || 'Flyer').replace(/[^\w-]/g, '_'), chips: arr(o.chips, 5, 40),
+        head: { l: s(H.l, 50), h: s(H.h, 70), s: s(H.s, 180) }, points: { l: s(Pn.l, 40), p: pts.slice(0, pts.length >= 6 ? 6 : 3).map(x => [s(x[0], 30), s(x[1], 100)]) },
+        list: L && Array.isArray(L.p) && L.p.length >= 3 ? { l: s(L.l, 50), p: arr(L.p, 5, 60) } : null,
+        fact: F && s(F.big, 12) ? { big: s(F.big, 12), t: s(F.t, 170) } : null, small: s(o.small, 300) || null,
+        cta: { h: s((o.cta || {}).h, 34) || 'Kontakt aufnehmen' }, link: LINKS.includes(s(o.link, 80)) ? s(o.link, 80) : 'megasoft.de' }; }
+  },
+  deck_new: {
+    model: MODEL, max: 1300,
+    sys: `${MARKE}
+
+Aufgabe: Eine megasoft-Präsentation (16:9, Master-Folien) aus einem Satz. Die Gestaltung ist fest, du füllst nur Texte.
+Felder:
+- title: Name der Präsentation, max. 40 Zeichen
+- sub: Anlass in einer Zeile, max. 50 Zeichen
+- file: Dateiname ohne Endung, nur Buchstaben, Ziffern, Bindestrich und Unterstrich
+- chips: 3 bis 6 Stichworte, was verstanden wurde (Anlass, Thema, Publikum, Dauer, Folienzahl)
+- slides: 5 bis 7 Folien in dieser Form:
+  { "type":"title", "l": Dachzeile, "h": Titel max. 60 Zeichen, "s": Unterzeile max. 90 Zeichen, "n": Sprechernotiz }
+  { "type":"agenda", "name":"Agenda", "l":"Agenda", "h": Überschrift, "p": [3 bis 5 kurze Punkte], "n": Notiz }  (optional, nur ab 6 Folien)
+  { "type":"points", "name": Kurzname max. 18 Zeichen, "l": Dachzeile, "h": Überschrift max. 60 Zeichen, "p": [[Titel max. 24 Zeichen, Text max. 80 Zeichen], ... genau 3], "n": Notiz }  (2 bis 4 solche Folien)
+  { "type":"contact", "name":"Nächster Schritt", "l": Dachzeile, "s": ein Satz zum nächsten Schritt, "n": Notiz }  (immer die letzte)
+Eine Aussage pro Folie. Keine erfundenen Zahlen. Notizen: ein Satz, was man dazu sagt.
+Antworte nur mit JSON: {"title":"","sub":"","file":"","chips":[],"slides":[]}`,
+    user: d => `Satz: «${d.text}»`,
+    check: o => { const sl = Array.isArray(o.slides) ? o.slides : [], out = [];
+      sl.forEach((x, i) => { if (!x || typeof x !== 'object') return;
+        if (x.type === 'title') out.push({ type:'title', name:'Titel', l: s(x.l, 50), h: s(x.h, 70), s: s(x.s, 110), n: s(x.n, 200) });
+        else if (x.type === 'agenda') { const p = arr(x.p, 5, 60); if (p.length >= 3) out.push({ type:'agenda', name:'Agenda', l:'Agenda', h: s(x.h, 60) || 'Worum es heute geht', p, n: s(x.n, 200) }); }
+        else if (x.type === 'points') { const p = Array.isArray(x.p) ? x.p.filter(y => Array.isArray(y) && y[0]).slice(0, 3).map(y => [s(y[0], 30), s(y[1], 100)]) : []; if (p.length === 3) out.push({ type:'points', name: s(x.name, 22) || 'Folie', l: s(x.l, 40), h: s(x.h, 70), p, n: s(x.n, 200) }); }
+        else if (x.type === 'contact') out.push({ type:'contact', name:'Nächster Schritt', l: s(x.l, 40) || 'Nächster Schritt', s: s(x.s, 110), n: s(x.n, 200) }); });
+      const t = out.filter(x => x.type === 'title'), c = out.filter(x => x.type === 'contact'), mid = out.filter(x => x.type === 'agenda' || x.type === 'points');
+      if (!t.length || !c.length || mid.filter(x => x.type === 'points').length < 2) return null;
+      return { title: s(o.title, 50) || t[0].h, sub: s(o.sub, 60), file: (s(o.file, 60) || 'Praesentation').replace(/[^\w-]/g, '_'), chips: arr(o.chips, 6, 40), slides: [t[0]].concat(mid.slice(0, 5), [c[c.length - 1]]) }; }
   }
 };
 
@@ -100,7 +157,7 @@ const json = (status, body) => new Response(JSON.stringify(body), { status, head
 
 export default async (req) => {
   if (req.method !== 'POST') return json(405, { ok: false });
-  const key = process.env.ANTHROPIC_API_KEY;
+  const key = env('ANTHROPIC_API_KEY');
   if (!key) return json(503, { ok: false, error: 'no_key' });
 
   const self = new URL(req.url).host, origin = req.headers.get('origin');
@@ -113,7 +170,7 @@ export default async (req) => {
   const T = TASKS[body && body.task], d = (body && body.data) || {};
   if (!T || typeof d.text !== 'string' || !d.text.trim() || d.text.length > 600) return json(400, { ok: false });
 
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 9000);
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.max > 1000 ? 30000 : 12000);
   try {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ctl.signal,
@@ -124,8 +181,11 @@ export default async (req) => {
     const res = await r.json(), txt = (res.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
     const m = txt.match(/\{[\s\S]*\}/); if (!m) return json(502, { ok: false, error: 'no_json' });
     let o; try { o = JSON.parse(m[0]); } catch { return json(502, { ok: false, error: 'bad_json' }); }
-    return json(200, { ok: true, out: T.check(o, d) });
+    const out = T.check(o, d); if (!out) return json(502, { ok: false, error: 'incomplete' });
+    return json(200, { ok: true, out });
   } catch (e) {
     return json(504, { ok: false, error: 'timeout' });
   } finally { clearTimeout(tm); }
 };
+
+export const config = { path: '/api/eadem' };
