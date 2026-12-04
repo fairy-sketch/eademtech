@@ -12,6 +12,8 @@ WER: Lotse durch den Software-Markt: Lizenzbeschaffung, Lizenzmanagement, IT-Sic
 CLAIMS: «Your IT Procurement Partner!» · «Software. Solutions. Service.» · #wirlebensoftware
 ZAHLEN (nur diese verwenden): über 35 Jahre · mehr als 6.000 Kunden · über 900 Hersteller · TISAX®-zertifiziert.
 STIMME: Partner auf Augenhöhe: ruhig, verlässlich, langfristig. Ein Augenzwinkern ist erlaubt, sonst sachlich. Kurze Sätze, erst der Nutzen, dann die Technik.
+PERSONA (CI 2026): Ruhige Kompetenz. megasoft spricht wie ein erfahrener Berater im persönlichen Gespräch: ruhig, konkret, zugewandt. Klar (ein Gedanke pro Satz, Nutzen zuerst), zugewandt («wir» für megasoft), belastbar (Fakten, keine Übertreibung). Vertrauen statt Druck: Telefon und Termin immer in Reichweite, nie «Nur heute!».
+SCHREIBREGELN (CI 2026): Keine Gedankenstriche, stattdessen Punkt oder Doppelpunkt. Deutsch statt Denglisch, Englisch nur wo üblich (Cloud, Backup, Phishing). Fachbegriff erst nach dem Nutzen. Zahlen als Ziffern, Prozent mit Leerzeichen (10 %), Uhrzeiten als «13:00 Uhr». Neutrale Formulierungen («Mitarbeitende», «Team»), keine Gendersternchen. Höchstens eine Handlung pro Stück.
 ANREDE: immer «Sie». Englisch nur in festen Claims. Deutsche Rechtschreibung mit ß.
 ZIELGRUPPEN: IT-Leitung, Einkauf, Geschäftsführung und CISOs, Mittelstand ohne eigenes Security-Team, Bestandskunden mit Rahmenvertrag.
 MENSCHEN: Rudi Plonka, IT-Security-Experte, Gesicht für Webinare und Termine. Vertrieb: vertrieb@megasoft.de, +49 2173 265 06 0.
@@ -163,7 +165,7 @@ Antworte nur mit JSON: {"title":"","sub":"","file":"","chips":[],"slides":[]}`,
 
 function pair(x){ if (Array.isArray(x)) return x; if (x && typeof x === 'object'){ const v = Object.values(x).filter(y => typeof y === 'string'); return [x.t || x.title || x.titel || v[0] || '', x.p || x.d || x.text || x.desc || v[1] || '']; } return typeof x === 'string' ? [x, ''] : null; }
 function pairs(a){ return Array.isArray(a) ? a.map(pair).filter(x => x && x[0]) : []; }
-function s(v, n){ return typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
+function s(v, n){ return typeof v === 'string' ? v.replace(/(\d\.?)\s*[–—]\s*(\d)/g, '$1 bis $2').replace(/\s+[–—]\s+/g, ': ').replace(/\s+/g, ' ').trim().slice(0, n) : ''; }
 function arr(v, n, m){ return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x.trim()).slice(0, n).map(x => s(x, m)) : []; }
 
 const hits = new Map();
