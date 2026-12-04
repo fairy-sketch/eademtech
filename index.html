@@ -989,6 +989,11 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .tile.anl:has(.nxl){justify-content:flex-start}
 .seg2{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:#ECEAE5;margin-top:4px;width:max-content}.seg2 button{border:0;background:none;font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;cursor:pointer;color:var(--soft)}.seg2 button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .whenl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.whenrow{display:inline-flex;gap:6px}.whenrow input{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid #E3E0DA;background:#fff;color:var(--ink)}
+.lbar{height:8px;border-radius:999px;background:#E6E3DD;overflow:hidden}
+.lbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lime) 0%,#E6FBA8 50%,var(--lime) 100%);background-size:200% 100%;animation:lshim 1.4s linear infinite;transition:width .6s cubic-bezier(.4,0,.2,1)}
+@keyframes lshim{from{background-position:200% 0}to{background-position:0 0}}
+.building .mklab{color:var(--soft)}
+.mobar i{background:linear-gradient(90deg,var(--lime) 0%,#E6FBA8 50%,var(--lime) 100%)!important;background-size:200% 100%}
 </style>
 </head>
 <body>
@@ -1765,11 +1770,12 @@ function mkParse(t){ const l = t.toLowerCase(), tk = /plätzchen|passwörtern/.t
   const chips = ['Social Media', vi === 2 ? 'Zitat' : vi === 0 ? 'Zahl' : tk === 'docusign' ? 'Neuigkeit' : 'Einladung'].concat(rudi ? ['Rudi Plonka'] : []).concat(T.chips).concat(/geschäftsf/.test(l) ? ['für Geschäftsführung und IT-Leitung'] : ['für IT-Leitungen']).concat(/instagram/.test(l) ? ['eher Instagram'] : /linkedin/.test(l) ? ['eher LinkedIn'] : ['LinkedIn und Instagram']);
   return { text:t, vi, hook:0, chips, ch:/instagram/.test(l) ? ['Instagram','LinkedIn'] : /linkedin/.test(l) ? ['LinkedIn'] : ['LinkedIn','Instagram'], step:0, rudi, t:tk }; }
 function mkRun(){ const m = P.soc.mk; const L = ['Idee','Text','Bild','Markencheck','Fertig']; const go = () => { if (!P.soc.mk || P.soc.mk !== m) return; if (m.step === 5 && m.aiP && !m.aiWaited){ m.aiWaited = true; m.aiP.then(go); return; } m.step++; if (m.step >= 6 || !tickSteps(L, m.step - 1)) { render(); if (m.step >= 6) reveal('.res2'); return; } setTimeout(go, m.step === 1 ? 500 : 420); }; setTimeout(go, 250); }
-function tickSteps(labels, st){ const el = document.querySelector('.building .steps'); if (!el) return false; [...el.children].forEach(n => { if (n.tagName === 'EM'){ const i = [...el.querySelectorAll('em')].indexOf(n) + 1; n.className = st >= i ? 'd' : ''; } else { const i = [...el.querySelectorAll('span')].indexOf(n); n.className = st > i ? 'done' : st === i ? 'on' : ''; n.firstElementChild.textContent = st > i ? '✓' : ''; } }); return true; }
+function lbarPct(n, st){ return st >= n ? 100 : Math.max(6, Math.min(92, (st + 1) / (n + .4) * 100)); }
+function tickSteps(labels, st){ const el = document.querySelector('.building .lbar i'); if (!el) return false; el.style.width = lbarPct(labels.length, st) + '%'; return true; }
 function reveal(sel){ requestAnimationFrame(() => { const el = document.querySelector(sel); if (!el) return; el.classList.add('reveal'); const r = el.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({ behavior:'smooth', block:'center' }); }); }
 function swapIn(sel, html){ const el = document.querySelector(sel); if (!el) return false; el.innerHTML = html; el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); fit(); return true; }
 function press(sel, val, attr){ document.querySelectorAll(sel).forEach(b => b.setAttribute('aria-pressed', String(b.dataset[attr] === String(val)))); }
-function stepsBar(labels, st){ return `<div class="steps">${labels.map((l,i) => (i ? `<em class="${st >= i ? 'd' : ''}"></em>` : '') + `<span class="${st > i ? 'done' : st === i ? 'on' : ''}"><i>${st > i ? '✓' : ''}</i>${l}</span>`).join('')}</div>`; }
+function stepsBar(labels, st){ return `<div class="lbar" role="progressbar" aria-label="In Arbeit"><i style="width:${lbarPct(labels.length, st)}%"></i></div>`; }
 function mkSwap(){ const m = P.soc.mk, ch = m.pv && m.ch.includes(m.pv) ? m.pv : m.ch[0]; if (!document.querySelector('.resl')) { render(); return; } swapIn('.resl .feedw', feed({ vi:m.vi }, ch, HK()[m.vi][m.hook])); press('[data-mkpv]', ch, 'mkpv'); press('[data-mkhook]', m.hook, 'mkhook'); press('[data-mkvi]', m.vi, 'mkvi'); const hs = document.querySelectorAll('[data-mkhook]'); HK()[m.vi].forEach((h,i) => { if (hs[i]) hs[i].textContent = h; }); }
 function mkView(){ const m = P.soc.mk, st = m.step, fin = SUG.find(s => s.vi === m.vi) || SUG[0], ch = m.pv && m.ch.includes(m.pv) ? m.pv : m.ch[0];
   const chips = `<div class="mkchips"><span class="lbl">Verstanden</span>${m.chips.map(c => `<span class="pl found">${esc(c)}</span>`).join('')}</div>`;
@@ -2364,7 +2370,7 @@ function flWire(){ const m = document.getElementById('flpage'); if (!m) return; 
 V.flyer = () => { const c = P.fl, F = FL(), back = `<button class="back" data-flback="1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Flyer</button>`;
   if (c.phase === 'make') return `<div class="col" style="max-width:980px">${flashHtml()}${back}<div class="hello"><h1>Neuer Flyer</h1><p class="sub">«${esc(c.text)}»</p></div>
     <div class="mkchips"><span class="lbl">Verstanden</span>${(c.pend ? ['Flyer'] : F.chips).map(x => `<span class="pl found">${esc(x)}</span>`).join('')}</div>
-    <div class="building"><span class="mklab">Der Flyer entsteht, nur mit Aussagen von megasoft.de</span>${stepsBar(['Inhalte','Texte','Seite','Markencheck'], c.step - 1)}</div></div>`;
+    <div class="building"><span class="mklab">Der Flyer entsteht aus eurer Marke</span>${stepsBar(['Inhalte','Texte','Seite','Markencheck'], c.step - 1)}</div></div>`;
   if (c.phase === 'edit'){ const on = flLayout(), mv = on.filter(x => FL_MOVE.includes(flSecDef(x).type)), offs = c.order.filter(x => c.off[x]), g = FLG.find(x => x[0] === c.goal) || FLG[0], open = F.ask && !c.date;
     const tools = id => { if (!FL_MOVE.includes(flSecDef(id).type)) return ''; const i = mv.indexOf(id); return `<div class="btools">${i > 0 ? `<button data-flup="${id}">↑ Nach oben</button>` : ''}${i < mv.length - 1 ? `<button data-fldown="${id}">↓ Nach unten</button>` : ''}${mv.length > 1 ? `<button data-floff="${id}">Weg</button>` : ''}</div>`; };
     const finish = c.goal === 'web' ? 'Als Download auf megasoft.de anlegen' : c.goal === 'print' ? 'Druck-PDF herunterladen' : 'PDF herunterladen';
