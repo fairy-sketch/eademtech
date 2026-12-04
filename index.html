@@ -950,6 +950,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .mosz{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:#fff;background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 6px,rgba(255,255,255,.04) 6px 12px);border:1px dashed rgba(255,255,255,.55);pointer-events:none}.mosz.t{top:0;height:12%;border-radius:0}.mosz.b{bottom:0;height:18%;align-items:flex-start;padding-top:10px}
 .mofmt{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.mofmt button{display:inline-flex;gap:8px;align-items:center;height:36px;padding:0 14px;border:0;border-radius:12px;background:#fff;font:inherit;font-size:13.5px;color:var(--soft);cursor:pointer}.mofmt button b{color:var(--ink);font-weight:600}.mofmt button.on{background:var(--ink);color:#fff}.mofmt button.on b{color:#fff}
 .mosb.f916 .mosc img{width:36px;height:64px}.mosb.f45 .mosc img{width:52px;height:65px}
+.mobar{height:6px;border-radius:3px;background:var(--field,#F4F3EF);overflow:hidden}.mobar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ink);animation:mobar 3.1s cubic-bezier(.4,0,.2,1) forwards}@keyframes mobar{to{width:100%}}
 </style>
 </head>
 <body>
@@ -1573,7 +1574,6 @@ const MOV = {
     chips:['Teaser','Identity Security Workshop','10 Sekunden','Hoch- und Querformat'],
     scenes:[['0:00','Einstieg','«Der Nikolaus darf rein.»','sb-workshop-2'],['0:03','Spannung','«Aber wer sonst noch?» Versteckte Berechtigungen.','sb-workshop-5'],['0:06','Handlung','Titel, Fakten, «Kostenlos anmelden»','sb-workshop-8.5']] } };
 const MO_DEMO = [['Erklärvideo: Was passiert mit einer Mail, bevor sie ankommt?','explain'],['Teaser zum Webinar Zwischen Plätzchen und Passwörtern','advent'],['Teaser zum Identity Security Workshop','workshop']];
-const MO_STEPS = ['Drehbuch','Szenen','Animation','Ton','Markencheck'];
 P.mo = { phase:'idle', k:null, t:'', step:0, where:null, fmt:'16:9', safe:false, done:{} };
 const MO_WHERE = { explain:[['16:9','Querformat 16:9','Mit Ton, für die Service-Seite auf megasoft.de'],['sub','16:9 mit Untertiteln','Für LinkedIn, läuft ohne Ton an'],['gif','GIF-Vorschau','Für den Newsletter, ein Klick öffnet das Video'],['all','Alle Formate','Alle drei in einem Durchgang']],
   teaser:[['9:16','Hochformat 9:16','Reel und Story auf Instagram'],['4:5','Feed 4:5','Instagram- und LinkedIn-Feed'],['16:9','Querformat 16:9','Website, Magazin, Newsletter'],['all','Alle Formate','9:16, 4:5 und 16:9 in einem Durchgang']] };
@@ -1584,7 +1584,7 @@ const moFmts = () => P.mo.k === 'explain' ? [] : P.mo.where === 'all' ? MO_FMT :
 function moPick(t){ const l = t.toLowerCase(); return /plätzchen|passw|advent/.test(l) ? 'advent' : /identity|nikolaus|workshop/.test(l) ? 'workshop' : 'explain'; }
 function moStart(t){ const z = P.mo; t = (t || '').trim(); if (!t){ needInput(document.getElementById('moin'), 'Ein Satz reicht, zum Beispiel: Erklärvideo zu unserer E-Mail Security.'); return; }
   z.t = t; z.k = moPick(t); z.phase = 'ask'; z.where = null; render(); }
-function moBuild(){ const z = P.mo; z.phase = 'build'; z.step = 0; render(); const tick = () => { if (P.mo.phase !== 'build') return; z.step++; render(); if (z.step < MO_STEPS.length) setTimeout(tick, 650); else setTimeout(() => { z.phase = 'done'; z.done[z.k] = true; render(); }, 500); }; setTimeout(tick, 650); }
+function moBuild(){ const z = P.mo; z.phase = 'build'; render(); setTimeout(() => { if (P.mo.phase !== 'build') return; z.phase = 'done'; z.done[z.k] = true; render(); }, 3200); }
 V.motion = () => { const z = P.mo, v = z.k && MOV[z.k];
   const head = `<div class="hello"><h1>Motion</h1><p class="sub">Erklärvideos und Teaser aus einem Satz, in eurem CI. Eadem schreibt das Drehbuch, animiert, legt Ton darunter und prüft alles gegen eure Marke.</p></div>`;
   const create = `<section class="card2"><div class="sech" style="margin:0"><h2 style="font-size:17px">Was soll das Video zeigen? <span class="lbl" style="font-weight:400">Ein Satz reicht.</span></h2></div>
@@ -1593,7 +1593,7 @@ V.motion = () => { const z = P.mo, v = z.k && MOV[z.k];
   let main = '';
   if (z.phase === 'ask') main = `<section class="card2"><div class="mochips"><span class="lbl" style="margin:0 4px 0 0">Eadem hat verstanden</span>${v.chips.map(c => `<span class="pl found">${esc(c)}</span>`).join('')}</div>
     <b style="font-size:17px">In welchem Format?</b><div class="mopick">${MO_WHERE[z.k === 'explain' ? 'explain' : 'teaser'].map(x => `<button class="mopc${x[0] === 'all' ? ' all' : ''}" data-mowhere="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div></section>`;
-  if (z.phase === 'build') main = `<section class="card2"><b style="font-size:17px">Eadem baut «${esc(v.title)}»</b><div class="mosteps">${MO_STEPS.map((s, i) => `<span class="${i < z.step ? 'ok' : i === z.step ? 'on' : ''}"><i>${i < z.step ? '✓' : i + 1}</i>${s}</span>`).join('')}</div><span class="lbl" style="margin:0">${['Szenen aus den Fakten auf megasoft.de','Layout aus eurem CI: Navy, Blau, Poppins, Inter','Bewegung ruhig und präzise, nichts blitzt','Ruhiger Takt, leise Akzente auf den Animationen','Farben, Schriften, Logo, Lesbarkeit, Quellen'][Math.min(z.step, 4)]}</span></section>`;
+  if (z.phase === 'build') main = `<section class="card2"><b style="font-size:17px">Eadem erstellt «${esc(v.title)}»</b><div class="mobar"><i></i></div><span class="lbl" style="margin:0">${z.where === 'all' ? 'Alle Formate' : z.where === 'sub' ? '16:9 mit Untertiteln' : z.where === 'gif' ? 'GIF-Vorschau' : z.fmt} · ${v.len}</span></section>`;
   if (z.phase === 'done') main = `<section class="mores"><div class="mostage f${z.fmt.replace(':', '')}"><div class="mov"><video src="${MEDIA(v.file + moSuf(z.fmt) + '.mp4')}" poster="${MEDIA(v.file + moSuf(z.fmt) + '.jpg')}" controls playsinline preload="metadata"></video>${z.safe && z.fmt === '9:16' ? '<span class="mosz t">Profil und Ton</span><span class="mosz b">Bildunterschrift und Knöpfe</span>' : ''}</div>
     ${z.k !== 'explain' && (moFmts().length > 1 || z.fmt === '9:16') ? `<div class="mofmt">${(moFmts().length > 1 ? moFmts() : []).map(f => `<button class="${z.fmt === f[0] ? 'on' : ''}" data-mofmt="${f[0]}"><b>${f[0]}</b>${f[1]}</button>`).join('')}${z.fmt === '9:16' ? `<button id="mosafe" class="${z.safe ? 'on' : ''}">Sichere Zone</button>` : ''}</div>` : ''}</div>
     <div class="moside"><span class="lbl" style="margin:0">${v.kind} · ${v.len} · ${z.fmt === '9:16' ? 'Hochformat 1080 × 1920' : z.fmt === '4:5' ? 'Feed 1080 × 1350' : 'Querformat 1920 × 1080'}</span><b class="motl">${esc(v.title)}</b>
