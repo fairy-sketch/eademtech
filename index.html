@@ -822,7 +822,10 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 @keyframes rdOk{to{background:var(--ink);border-color:var(--ink)}}
 @keyframes rdTick{to{opacity:1}}
 @keyframes rdBar{to{width:var(--w)}}
-@media (prefers-reduced-motion:reduce){.rdr,.rdl,.rdend,.rdk,.rdk::after,.rdb i{animation-duration:.01s;animation-delay:0s!important}}
+.rdl .rdb i{animation:rdBar var(--bt) cubic-bezier(.5,.12,.4,1) forwards;animation-delay:var(--bd);background:#9CC43A}
+.rdl .tx{display:grid}.rdl .tx>span{grid-area:1/1}.rdl .rdf{animation:gfpulse 1.6s ease-in-out infinite,rdFade .3s ease forwards;animation-delay:0s,var(--td)}.rdl .rdv{opacity:0;animation:rdShow .4s ease forwards;animation-delay:var(--td)}.rdl .rdp{opacity:0;animation:rdShow .4s ease forwards;animation-delay:var(--pd)}
+@keyframes rdFade{to{opacity:0;visibility:hidden}}@keyframes rdShow{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.rdr,.rdl,.rdend,.rdk,.rdk::after,.rdb i,.rdl .rdb i,.rdl .rdf,.rdl .rdv,.rdl .rdp,.grl .t span{animation-duration:.01s!important;animation-delay:0s!important}}
 .mxan{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:8px}
 @media (max-width:900px){.mxan{grid-template-columns:minmax(0,1fr)}}
 .mxan>section{border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:12px}
@@ -1005,7 +1008,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .grd .rdk{flex:none;width:9px;height:9px;border-radius:50%;background:#DAD7D1}.grd.on .rdk{background:#9CC43A}
 .gsw{display:flex;gap:6px;margin-top:4px}.gsw i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gsw.big i{width:30px;height:30px;border-radius:9px}
 .glg{display:block;margin-top:6px}.glg img{max-height:34px;max-width:180px;display:block;object-fit:contain}
-.grl .rdb{flex:none;width:120px;height:6px;border-radius:3px;background:#EEEDE8;overflow:hidden}.grl .rdb i{display:block;height:100%;width:0;background:#9CC43A;border-radius:3px;transition:width .9s cubic-bezier(.2,.7,.2,1) var(--d)}.grl.on .rdb i{width:var(--w)}
+.grl .rdb{flex:none;width:120px;height:6px;border-radius:3px;background:#EEEDE8;overflow:hidden}.grl .rdb i{display:block;height:100%;width:0;background:#9CC43A;border-radius:3px;animation:none;transition:width 1.1s cubic-bezier(.2,.7,.2,1) var(--d)}.grl.fl .rdb i{transition:width .3s linear;background:#B7D86A}.grl.fl{opacity:.78}.grl.fl .t span{animation:gfpulse 1.6s ease-in-out infinite}@keyframes gfpulse{50%{opacity:.45}}.grl .rdp{transition:color .4s}
 .grl .rdp{flex:none;width:46px;text-align:right;font-size:13px;color:var(--soft)}.lbar.gl{margin-top:14px}
 .gtiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
 .gmk{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:28px;background:var(--sand,#F3E9DA);color:var(--ink);text-decoration:none}.gmk b{font-size:19px}.gmk>span:not(.pl):not(.gsw):not(.gmkl){font-size:14px;color:var(--soft);line-height:1.45}
@@ -1028,7 +1031,7 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .gci{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:center;padding:18px;border-radius:18px;background:var(--paper)}
 .gcis{display:flex;gap:14px;flex-wrap:wrap}.gcis span{display:flex;flex-direction:column;gap:3px;font-size:12px}.gcis i{width:64px;height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gcis small{color:var(--soft)}
 .gcif{display:flex;flex-direction:column;gap:4px}.gcil{display:flex;align-items:center;justify-content:center;padding:14px 18px;background:#fff;border-radius:14px;min-width:120px}
-.gback{color:var(--soft)!important;font-size:13.5px}
+.gback{color:var(--soft)!important;font-size:13.5px}.gtorow{display:flex;align-items:center}.gtorow .gback{flex:1;min-width:0}.gforget{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:none;color:var(--soft);font-size:15px;cursor:pointer;opacity:0;transition:opacity .2s}.gtorow:hover .gforget,.gforget:focus-visible{opacity:1}.gforget:hover{background:var(--fill);color:var(--ink)}
 @media (max-width:1100px){.gtiles,.gmx,.gsig{grid-template-columns:1fr}.gths{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .building .mklab{color:var(--soft)}
 .mobar i{background:linear-gradient(90deg,var(--lime) 0%,#E6FBA8 50%,var(--lime) 100%)!important;background-size:200% 100%}
@@ -2828,7 +2831,7 @@ function srcAdd(quiet){ const el = document.getElementById('insrc'); if (!el) re
 const readEnd = () => { const n = readSrc().length; return Math.max(0.3 + n * 0.55 + 0.5, 1.2 + 7 * 0.95 + 0.6); };
 function finishRead(){ if (location.hash !== '#input') return; finishDefaults(); store('eadem_skip', '1'); document.body.classList.remove('inp'); P.flash = 'megasoft ist eingelesen · Matrix v1 steht, ' + mxPct() + ' % genau'; location.hash = 'start'; }
 V.input = () => { const z = P.inp || (P.inp = { step:0 });
-  const head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span></div>`;
+  const head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span>${P.inpBack ? '<button class="bo sm" id="inback">Zurück zu megasoft</button>' : ''}</div>`;
   if (z.step !== 'read') return head + `<div class="inpm"><span class="lbl">Neue Marke</span><h1>Wer seid ihr?</h1><p class="sub">Fügt eure Website ein, dazu eure Kanäle, wenn ihr mögt. Daraus entsteht eure Marke.</p>
     <div class="omni ${P.srcs.length ? 'has' : ''}">${P.srcs.length ? `<div class="chips">${P.srcs.map((x,i) => `<span class="schip"><span class="ic">${srcIcon(x.kind, 16)}</span><span><small>${SRC_KIND[x.kind][0]}</small>${esc(x.label)}</span><button data-srcdel="${i}" aria-label="${esc(x.label)} entfernen">×</button></span>`).join('')}</div>` : ''}
      <div class="oline"><input id="insrc" autocomplete="off" spellcheck="false" placeholder="${P.srcs.length ? 'Weiteren Link einfügen, z. B. Instagram oder LinkedIn' : 'Link einfügen, z. B. eure Website'}" aria-label="Link einfügen"><button class="bo sm" id="srcadd">Hinzufügen</button></div>
@@ -2840,7 +2843,7 @@ V.input = () => { const z = P.inp || (P.inp = { step:0 });
     <div class="rdg"><section class="rdc"><div class="th"><span>Gelesen</span><span>${readSrc().length} Quellen · ${srcsOr().length} ${srcsOr().length === 1 ? 'Adresse' : 'Adressen'}</span></div>
       ${readSrc().map((x,i) => `<div class="rdr" style="--d:${srcD(i)}s"><i class="rdk"></i><span class="t"><b>${esc(x[1])}</b><span>${esc(x[0])} · ${esc(x[2])}</span></span></div>`).join('')}</section>
     <section class="rdc"><div class="th"><span>Die Matrix füllt sich</span><span>7 Fragen</span></div>
-      ${L.map((l,i) => `<div class="rdl" style="--d:${layD(i)}s;--w:${l.pct}%"><span class="t"><b>${l.n} · ${l.t}</b><span>${esc(READ_FIND[l.id] || '')}</span></span><span class="rdb"><i></i></span><span class="rdp">${l.pct} %</span></div>`).join('')}</section></div>
+      ${L.map((l,i) => `<div class="rdl" style="--d:${(0.45 + i * 0.05).toFixed(2)}s;--w:${l.pct}%;--bd:${(0.7 + i * 0.04).toFixed(2)}s;--bt:${(+end - 1.15).toFixed(2)}s;--td:${(1.6 + i * (+end - 2.4) / 6).toFixed(2)}s;--pd:${(+end - 0.4).toFixed(2)}s"><span class="t"><b>${l.n} · ${l.t}</b><span class="tx"><span class="rdf">wird gefüllt …</span><span class="rdv">${esc(READ_FIND[l.id] || '')}</span></span></span><span class="rdb"><i></i></span><span class="rdp">${l.pct} %</span></div>`).join('')}</section></div>
     <div class="rdend" style="--d:${end}s"><b>Fertig. Matrix v1 steht, ${mxPct()} % genau.</b><span class="lbl">Gleich geht euer Dashboard auf.</span><button class="bb" id="inopen">Zum Dashboard</button></div></div>`; };
 
 V.marke = () => { let b = P.markeB; if (!b) { b = newBuild('guidelines'); P.builds = P.builds.filter(x => x !== b); P.markeB = b; } P.active = b.id; return `<div class="col">${flashHtml()}${guidelines(b)}</div>`; };
@@ -3413,7 +3416,7 @@ async function gRead(url){ const host = String(url).toLowerCase().replace(/^http
   store('eadem_skip', '1');
   if (P.gOn){ P.gOn = false; store('eadem_gon', null); gSwap(false); }
   const g = P.g = { phase:'read', url, host, site:null, a:null, b:null, logo:null, shown:0, err:null, id:Date.now() }; try { localStorage.removeItem('eadem_guest'); } catch(e){}
-  if (location.hash !== '#g-read') location.hash = 'g-read'; else render(true);
+  if (location.hash !== '#g-read') location.hash = 'g-read'; else render(true); gFillTick();
   const r = await gCall('g_site', { text:url }, 30000); if (P.g !== g) return;
   if (!r.ok){ g.phase = 'err'; g.err = gErrText(r.error); g.code = r.error || 'keine Antwort'; render(); return; }
   g.site = r.out; g.host = r.out.host || host; g.logo = r.out.logo || null;
@@ -3422,9 +3425,17 @@ async function gRead(url){ const host = String(url).toLowerCase().replace(/^http
   for (let i = 1; i <= 4; i++){ await new Promise(res => setTimeout(res, 420)); if (P.g !== g) return; g.shown = i; render(); }
   const [a, b] = await Promise.all([pa, pb]); if (P.g !== g) return;
   if (!a || !b){ g.phase = 'err'; g.err = 'Die Seite ist gelesen, aber die Matrix liess sich gerade nicht füllen.'; g.code = (!a ? 'brand_a ' : '') + (!b ? 'brand_b' : ''); g.retry = true; render(); return; }
-  g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; gSave(); gFonts(); render();
+  g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; gSave(); gFonts(); render(); gCount(g);
   setTimeout(() => { if (P.g === g && location.hash === '#g-read') gEnter(); }, 3200); }
-V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span><a class="bo sm" href="#start">Zurück zu megasoft</a></div>`;
+/* Matrix füllt sich: alle sieben Zeilen wachsen gleichzeitig, am Ende gleiten sie auf ihren Wert */
+function gFillW(g, i){ const t = Math.max(0, (Date.now() - g.id) / 1000); if (i < 0) return 4 + 86 * (1 - Math.exp(-t / 7)); const T = [46, 42, 38, 44, 40, 36, 42][i] || 40; return 3 + (T - 3) * (1 - Math.exp(-t / 6)); }
+function gFillTick(){ clearInterval(gFillTick.t); gFillTick.t = setInterval(() => { const g = P.g; if (!g || location.hash !== '#g-read' || g.phase === 'err'){ clearInterval(gFillTick.t); return; }
+  if (g.phase === 'ready'){ clearInterval(gFillTick.t); gCount(g); return; }
+  document.querySelectorAll('.grl.fl .rdb i').forEach((el, i) => { el.style.width = gFillW(g, i).toFixed(1) + '%'; }); const b = document.querySelector('.lbar.gl i'); if (b) b.style.width = gFillW(g, -1).toFixed(1) + '%'; }, 250); }
+function gCount(g){ if (g.counted) return; g.counted = true; const els = [...document.querySelectorAll('.grl .rdp[data-p]')], t0 = performance.now(), D = 1100;
+  const step = now => { const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3); els.forEach((el, i) => { const p = +el.dataset.p || 0, f = +el.dataset.f || 0, kk = Math.max(0, Math.min(1, (now - t0 - i * 60) / D)), ee = 1 - Math.pow(1 - kk, 3); el.textContent = Math.round(f + (p - f) * ee) + ' %'; }); if (k < 1 || els.length * 60 > now - t0 - D) requestAnimationFrame(step); };
+  requestAnimationFrame(step); }
+V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span><button class="bo sm" id="gcancel">Zurück zu megasoft</button></div>`;
   if (!g) return head;
   if (g.phase === 'err') return head + `<div class="inpm"><span class="lbl">${esc(g.host)}</span><h1>Das hat nicht geklappt.</h1><p class="sub">${esc(g.err)}</p>${g.code ? `<span class="lbl" data-noi18n>Code: ${esc(g.code)}</span>` : ''}
     <div class="omni"><div class="oline"><input id="gurl" autocomplete="off" spellcheck="false" value="${g.retry ? esc(g.url) : ''}" placeholder="Andere Adresse, z. B. eine Website" aria-label="Adresse"><button class="bb" id="greadgo">${g.retry ? 'Nochmals versuchen' : 'Einlesen'}</button></div></div></div>`;
@@ -3440,8 +3451,8 @@ V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="disp
       ${row(3, 'Logo suchen', g.logo ? 'gefunden' : 'nicht gefunden, der Name steht als Wortmarke', g.logo ? `<span class="glg"><img src="${g.logo}" alt=""></span>` : '')}
       ${row(4, 'Texte verstehen', g.a ? 'Stimme, Zielgruppen und Angebot erkannt' : 'Claude liest die Texte …')}</section>
     <section class="rdc"><div class="th"><span>Die Matrix füllt sich</span><span>7 Fragen</span></div>
-      ${lay.map((t, i) => { const l = L && L[i]; return `<div class="grl ${l ? 'on' : ''}" style="--w:${l ? l.pct : 4}%;--d:${(i * .12).toFixed(2)}s"><span class="t"><b>${i + 1} · ${t}</b><span>${l ? esc(String(l.items[0] ? l.items[0][1] : '').slice(0, 90)) : n >= 4 ? 'wird gefüllt …' : ''}</span></span><span class="rdb"><i></i></span><span class="rdp">${l ? l.pct + ' %' : ''}</span></div>`; }).join('')}
-      ${g.phase !== 'ready' ? stepsBar(['a','b','c','d','e'], Math.min(4, n)).replace('class="lbar"', 'class="lbar gl"') : ''}</section></div>
+      ${lay.map((t, i) => { const l = L && L[i]; return `<div class="grl ${l ? 'on' : 'fl'}" style="--d:${(i * .06).toFixed(2)}s"><span class="t"><b>${i + 1} · ${t}</b><span>${l ? esc(String(l.items[0] ? l.items[0][1] : '').slice(0, 90)) : 'wird gefüllt …'}</span></span><span class="rdb"><i style="width:${l ? l.pct : gFillW(g, i).toFixed(1)}%"></i></span><span class="rdp" data-p="${l ? l.pct : ''}" data-f="${Math.round(gFillW(g, i))}">${l ? (g.counted ? l.pct + ' %' : Math.round(gFillW(g, i)) + ' %') : ''}</span></div>`; }).join('')}
+      <div class="lbar gl" role="progressbar" aria-label="In Arbeit"><i style="width:${g.phase === 'ready' ? 100 : gFillW(g, -1).toFixed(1)}%"></i></div></section></div>
     ${g.phase === 'ready' ? `<div class="rdend" style="--d:.2s"><b>Fertig. Matrix v1 für ${esc(g.a.short)} steht, ${gPct()} % genau.</b><span class="lbl">Gleich geht euer Dashboard auf.</span><button class="bb" id="gopen">Zum Dashboard</button></div>` : ''}</div>`; };
 /* Start */
 const G_TOOLS = [['social','Social Media','Post für LinkedIn und Instagram'],['flyer','Flyer','A4 zum Drucken oder Versenden'],['deck','Präsentationen','Folien für Termine und Vorträge'],['sig','E-Mail-Signatur','Banner unter euren E-Mails']];
@@ -3542,6 +3553,7 @@ function gExList(ch){ const g = P.g, b = g.b, of = b.offers.map(x => x[0]), ex =
   return [...new Set(L)].slice(0, 3); }
 function gExBtns(ch, cls){ return gExList(ch).map(x => `<button class="${cls || 'ch'}" data-gtry="${esc(x)}">${esc(x)}</button>`).join(cls === 'lk' ? ' · ' : ''); }
 function gClick(b){ const g = P.g;
+  if (b.id === 'gcancel'){ P.g = null; P.gOn = false; store('eadem_gon', null); try { localStorage.removeItem('eadem_guest'); } catch(e){} store('eadem_skip', '1'); finishDefaults(); document.body.classList.remove('inp'); location.hash = 'start'; return true; }
   if (b.id === 'greadgo'){ const v = (document.getElementById('gurl') || {}).value || ''; if (v.trim()) gRead(v.trim()); return true; }
   if (b.id === 'gopen'){ gEnter(); return true; }
   if (!gReady()) return false;
@@ -3639,7 +3651,7 @@ const I18N_RX = [
   [/^(.+) · Aktion mit Zuschuss, bis (.+)$/, (m, a, b) => a + ' · promotion with subsidy, until ' + b],
   [/^(.+) · Event für Geschäftsführung und IT-Leitungen$/, (m, a) => a + ' · event for management and IT managers'],
   [/^(\d+) · (.+)$/, (m, a, b) => { const t = trText(b); return t ? a + ' · ' + t.trim() : null; }],
-  [/^z\. B\. (.+)$/, (m, a) => 'e.g. ' + (trText(a) || a)] ];
+  [/^z\. B\. (.+)$/, (m, a) => 'e.g. ' + (trText(a) || a)], [/^(.+) ist entfernt$/, (m, a) => a + ' removed'], [/^(.+) entfernen$/, (m, a) => 'Remove ' + a] ];
 function trText(t){ const core = String(t).replace(/\s+/g, ' ').trim(); if (!core || !/[A-Za-zÄÖÜäöü]/.test(core)) return null;
   let v = I18N[core];
   if (v == null){ const nums = []; const k = core.replace(/\d+([.,:]\d+)*/g, x => (nums.push(x), '#')); if (nums.length && I18N[k] != null){ let i = 0; v = I18N[k].replace(/#/g, () => nums[i] != null ? nums[i++] : '#'); } }
@@ -3674,7 +3686,7 @@ function nav(){ const r0 = routeKey(), m = matrix(), known = BLOCKS.filter(b => 
     document.getElementById('brandsel').innerHTML = Object.entries(BRANDS).map(([k,v]) => `<option value="${k}" ${P.brand === k ? 'selected' : ''}>${esc(v.name)}</option>`).join('');
     document.getElementById('meter').innerHTML = `<span class="bricks">${MXE.map(l => `<span class="bk ${l.st === 'Stark' ? 'ok' : l.st === 'Gut' ? 'known' : 'none'}"></span>`).join('')}</span><b>Matrix · v1</b><span>${mxPct()} % genau${P.mx.ansE ? '' : ' · 1 kurze Frage'}</span>`; return; }
   const chF = FOCUS_CH.map(k => chs.find(c => c[0] === k)).filter(Boolean), chL = chs.filter(c => !FOCUS_CH.includes(c[0]));
-  setHTML(document.getElementById('nav'), a('start','Start') + `<div class="ngrp">Unsere Inhalte</div>` + chF.map(c => a('k-' + c[0], c[1], 'sub', B().ready ? (itemsOf(c[0]).length || '') : '')).join('') + chL.map(c => a('k-' + c[0], c[1], 'sub', '')).join('') + `<div class="nsep"></div>` + a('wissen','Unsere Marke','', oq && B().ready ? oq : '') + (gReady() ? `<div class="nsep"></div><a href="#start" class="gback" data-gto="1"><span>→ Zu ${esc(P.g.a.short)}</span></a>` : ''));
+  setHTML(document.getElementById('nav'), a('start','Start') + `<div class="ngrp">Unsere Inhalte</div>` + chF.map(c => a('k-' + c[0], c[1], 'sub', B().ready ? (itemsOf(c[0]).length || '') : '')).join('') + chL.map(c => a('k-' + c[0], c[1], 'sub', '')).join('') + `<div class="nsep"></div>` + a('wissen','Unsere Marke','', oq && B().ready ? oq : '') + (gReady() ? `<div class="nsep"></div><div class="gtorow"><a href="#start" class="gback" data-gto="1"><span>→ Zu ${esc(P.g.a.short)}</span></a><button class="gforget" data-gforget="1" title="${esc(P.g.a.short)} entfernen" aria-label="${esc(P.g.a.short)} entfernen">×</button></div>` : ''));
   document.getElementById('assel').parentElement.style.display = 'none';
   document.getElementById('newbtn').style.display = ''; document.getElementById('newbtn').setAttribute('href', '#neu');
   document.getElementById('zex').style.display = (P.brand || 'megasoft') === 'megasoft' ? '' : 'none';
@@ -3712,6 +3724,7 @@ function render(force){ { const r0 = routeKey(), legacy = { inhalte:'start', stu
   if (P.brand === 'eadem' && r0 !== 'wissen'){ location.replace('#wissen'); return; }
   if (['freigaben','team','pruefen'].includes(r0)){ location.replace('#start'); return; }
   if (P.gOn && !gReady()) P.gOn = false;
+  if (P.gOn && r0 === 'input'){ P.gOn = false; store('eadem_gon', null); P.inpBack = true; }
   gSwap(P.gOn);
   if (r0 === 'g-read' && !P.g){ location.replace('#input'); return; }
   if (P.gOn){ const map = { 'g-start':'start', 'g-marke':'wissen', 'g-social':'k-social', 'g-flyer':'k-flyer', 'g-deck':'k-deck', 'g-sig':'k-signature' };
@@ -3724,7 +3737,7 @@ function render(force){ { const r0 = routeKey(), legacy = { inhalte:'start', stu
   if (P.as === 'vt' && (r0 === 'freigaben' || r0 === 'pruefen' || r0 === 'team' || (r0.startsWith('k-') && !VT_CH.includes(r0.slice(2))))){ location.replace('#start'); return; } }
   const r = routeKey(), routeChanged = force === true || render.last !== r; render.last = r; if (routeChanged){ app.classList.remove('route-in'); void app.offsetWidth; app.classList.add('route-in'); } document.body.classList.toggle('inp', r === 'input' || r === 'g-read'); const html = P.gOn && r === 'start' ? V['g-start']() : P.gOn && r === 'wissen' ? V['g-marke']() : r.startsWith('k-') ? V.k(r.slice(2)) : r === 'start' ? V.home() : (V[r] || V.home)(); if (routeChanged) app.innerHTML = html; else setHTML(app, html); gScrub(app); gErrShow(); nav(); fit(); wireStage(); dkWire(); flWire(); wsWire(); nlWire(); renderTech(); uKick(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit); }
 if (gReady()) gFonts();
-document.getElementById('nav').addEventListener('click', e => { const t = e.target.closest('[data-gback], [data-gto]'); if (!t) return; e.preventDefault(); if (t.dataset.gback) gLeave(); else gEnter(); });
+document.getElementById('nav').addEventListener('click', e => { const t = e.target.closest('[data-gback], [data-gto], [data-gforget]'); if (!t) return; e.preventDefault(); if (t.dataset.gforget){ const n = P.g && P.g.a ? P.g.a.short : ''; P.g = null; P.gOn = false; store('eadem_gon', null); try { localStorage.removeItem('eadem_guest'); } catch(e2){} flash(n + ' ist entfernt'); render(true); return; } if (t.dataset.gback) gLeave(); else gEnter(); });
 new ResizeObserver(() => fit()).observe(app);
 app.addEventListener('input', e => { if (e.target.id === 'insrc'){ const b = document.getElementById('inread'); if (b) b.disabled = !e.target.value.trim() && !P.srcs.length; } });
 app.addEventListener('input', e => { if (e.target.id === 'gmxq' && P.g){ (P.g.mx || (P.g.mx = { open:null, q:'', exp:{}, line:false })).q = e.target.value; render(); } });
@@ -4021,6 +4034,7 @@ app.addEventListener('click', e => { const b = e.target.closest('[data-mxed], [d
     if (w && AI.on){ gRead(w.url); return; }
     if (other.length && AI.on){ (P.inp || (P.inp = { step:0 })).err = 'Fügt noch die Website-Adresse dazu, z. B. firma.de. Daraus liest Eadem die Marke.'; render(); return; } } P.inp = { step:'read' }; render(); window.scrollTo({ top:0 }); clearTimeout(P.readT); P.readT = setTimeout(finishRead, (readEnd() + 2) * 1000); return; }
   if (b.id === 'inopen'){ clearTimeout(P.readT); finishRead(); return; }
+  if (b.id === 'inback'){ clearTimeout(P.readT); P.inp = { step:0 }; P.srcs = []; srcSave(); P.inpBack = false; finishDefaults(); store('eadem_skip', '1'); document.body.classList.remove('inp'); location.hash = 'start'; return; }
   if (b.id === 'indone'){ finishDefaults(); S.version++; store('eadem_skip', '1'); P.flash = 'Willkommen. Eure Guidelines stehen'; location.hash = 'start'; return; }
   if (b.dataset.chnew){ const f = b.dataset.chnew; P.wiz = { step:2, kind:f === 'campaign' ? 'campaign' : KOF[f], piece:chPiece(f), occ:'ninja', lead:0, from:f }; location.hash = 'neu'; return; }
   if (b.dataset.chopen){ const f = b.dataset.chopen; if (f === 'camp'){ openCampPiece(null); return; } if (KIND.campaign.pieces.includes(f) && P.builds.find(x => x.kind === 'campaign' && x.pieces.includes(f))) { openCampPiece(f); return; } const nb = P.builds.find(x => x.pieces[0] === f && x.kind !== 'campaign') || newBuild(KOF[f] || f, f); nb.phase = 'done'; P.active = nb.id; location.hash = 'build'; render(); return; }
@@ -4078,7 +4092,7 @@ document.addEventListener('change', e => { if (e.target.id !== 'mxany') return;
     if (f && !P.mx.files[k]) mxAddFile(Object.assign({}, f, { name:file.name }));
     else flash(file.name + ' · gelesen. Der Inhalt landet bei der passenden Frage.'); }
   e.target.value = ''; render(); });
-document.getElementById('inpagain').addEventListener('click', () => { store('eadem_skip', null); P.inp = { step:0 }; P.srcs = []; srcSave(); clearTimeout(P.readT); });
+document.getElementById('inpagain').addEventListener('click', () => { store('eadem_skip', null); P.inp = { step:0 }; P.srcs = []; srcSave(); clearTimeout(P.readT); P.inpBack = true; });
 app.addEventListener('input', e => { if (e.target.id !== 'insrc') return; const q = e.target.value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '');
   for (const o of document.querySelectorAll('.sopt')) o.hidden = !!q && !o.dataset.q.includes(q); });
 const focusSrc = () => setTimeout(() => { const i = document.getElementById('insrc'); if (i && document.activeElement !== i) i.focus(); }, 120);
