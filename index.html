@@ -3011,7 +3011,7 @@ function aiCreep(){ clearInterval(aiCreep.t); aiCreep.w = 0; aiCreep.t = setInte
 function aiChips(sel, list){ const el = document.querySelector(sel); if (el) el.innerHTML = '<span class="lbl">Verstanden</span>' + list.map(c => `<span class="pl found">${esc(c)}</span>`).join(''); }
 function uRoute(t){ if (/alles (dazu|für)|kampagne|landingpage|landing/i.test(t)) return 'campaign'; const hits = [...new Set(U_RX.filter(x => x[1].test(t)).map(x => x[0]))], fm = hits.filter(h => h !== 'campaign'); if (!hits.length) return null; if (fm.length > 1) return 'campaign'; return fm[0] || 'campaign'; }
 P.u = { t:'', ch:null, unsure:false };
-function uGo(t, ch){ t = (t || '').trim(); if (!t) return; ch = ch || uRoute(t); P.u = { t, ch, unsure:!ch };
+function uGo(t, ch){ t = (t || '').trim(); if (!t) return; if (gIsUrl(t)){ gReadFromStart(t); return; } ch = ch || uRoute(t); P.u = { t, ch, unsure:!ch };
   const show = () => { if (location.hash !== '#neu') location.hash = 'neu'; else render(); };
   if (!ch && AI.on){ P.u = { t, ch:null, unsure:false, think:true }; show(); ai('route', { text:t }, 12000).then(o => { if (P.u.t !== t) return; if (o && o.channel && B().channels.some(c => c[0] === o.channel)) uGo(t, o.channel); else { P.u = { t, ch:null, unsure:true }; render(); } }); return; }
   if (!ch){ show(); return; }
@@ -3336,7 +3336,7 @@ function gMatrix(){ const a = P.g.a, b = P.g.b, h = P.g.host, add = P.g.add || {
     { id:'sagen', kat:'Grundlage', t:'Was wir sagen', d:'Wer ' + a.short + ' ist und wie ' + a.short + ' klingt: Rolle, Claims, Zahlen, Stimme und Anrede.', pct:Math.min(92, 62 + (a.claims.length ? 10 : 0) + (a.facts.length ? 10 : 0) + (a.rules.length ? 6 : 0)), need:a.needs.sagen || 'Eure Kernbotschaften sind noch nicht bestätigt.', act:'Satz ergänzen', into:['Social Media','Flyer','Präsentationen','E-Mail-Signatur'],
       items:[[a.short.toUpperCase() + ' IN EINEM SATZ', a.oneliner, src + ' · Startseite'], a.claims.length && ['CLAIMS', a.claims.map(x => '«' + x + '»').join(' · '), src], a.facts.length && ['ZAHLEN', a.facts.join(' · '), src], ['WERTE', a.values.join(' · '), src + ' · abgeleitet'], ['STIMME', a.voice, src + ' · abgeleitet'], ['ANREDE', a.address === 'du' ? '«du»' : '«Sie»', src], a.rules.length && ['SCHREIBREGELN', a.rules.join(' · '), src + ' · abgeleitet']].filter(Boolean) },
     { id:'aussehen', kat:'Gestaltung', t:'Wie wir aussehen', d:'Logo, Farben, Schriften und Bildstil. Alles, was gestaltet wird, kommt hierher.', pct:Math.min(88, 56 + (P.g.logo ? 16 : 0) + (b.fonts.found ? 8 : 0) + 8), need:b.needs.aussehen || 'Das CI-Dokument fehlt noch. Mit ihm werden Farben und Schriften exakt.', act:'CI-Dokument dazulegen', into:['Alles'],
-      items:[['FARBEN', b.colors.primary + ' Primär · ' + b.colors.secondary + ' Sekundär · ' + b.colors.accent + ' Akzent · ' + b.colors.ink + ' Schrift', src + ' · CSS gemessen'], ['SCHRIFTEN', (b.fonts.found ? b.fonts.found + ' auf der Website. ' : '') + 'In Eadem: ' + b.fonts.display + (b.fonts.body !== b.fonts.display ? ' für Titel, ' + b.fonts.body + ' für Text' : ''), src + ' · CSS gemessen'], ['BILDSTIL', b.imagery, src + ' · Bilder'], ['LOGO', P.g.logo ? 'Von der Website übernommen' : 'Nicht gefunden. Bis es da ist, steht der Name als Wortmarke.', src]] },
+      items:[['FARBEN', b.colors.primary + ' Primär · ' + b.colors.secondary + ' Sekundär · ' + b.colors.accent + ' Akzent · ' + b.colors.ink + ' Schrift', ((P.g.site || {}).colors || []).length ? src + ' · CSS gemessen' : 'öffentlich bekannt, noch zu bestätigen'], ['SCHRIFTEN', (b.fonts.found ? b.fonts.found + ' auf der Website. ' : '') + 'In Eadem: ' + b.fonts.display + (b.fonts.body !== b.fonts.display ? ' für Titel, ' + b.fonts.body + ' für Text' : ''), src + ' · CSS gemessen'], ['BILDSTIL', b.imagery, src + ' · Bilder'], ['LOGO', P.g.logo ? 'Von der Website übernommen' : 'Nicht gefunden. Bis es da ist, steht der Name als Wortmarke.', src]] },
     { id:'menschen', kat:'Menschen', t:'Wer für uns spricht', d:'Die Gesichter von ' + a.short + ': wer in Posts, Folien und auf Seiten auftaucht.', pct:b.people.length ? 66 : 30, need:b.needs.menschen || 'Auf der Website steht noch niemand mit Namen. Bis Porträts da sind, steht «Foto folgt», erfundene Menschen gibt es nie.', act:'Porträt hochladen', into:['Social Media','Präsentationen'],
       items:b.people.length ? b.people.map(x => [x[0].toUpperCase(), x[1], src]) : [['NOCH OFFEN', 'Bis Porträts da sind, steht «Foto folgt» statt eines Gesichts.', 'Regel']] },
     { id:'wer', kat:'Zielgruppen', t:'Mit wem wir sprechen', d:'Wen ' + a.short + ' erreichen will, was diese Menschen umtreibt und wie man sie anspricht.', pct:Math.min(86, 58 + a.audiences.length * 6), need:a.needs.wer || 'Echte Kundenfragen machen jede Zielgruppe genauer.', act:'Kundenfrage ergänzen', into:['Social Media','Flyer','Präsentationen'], items:a.audiences.map(x => [x[0], x[1], src + ' · abgeleitet']) },
@@ -3403,19 +3403,19 @@ async function gRead(url){ const host = String(url).toLowerCase().replace(/^http
   if (P.gOn){ P.gOn = false; store('eadem_gon', null); gSwap(false); }
   const g = P.g = { phase:'read', url, host, site:null, a:null, b:null, logo:null, shown:0, err:null, id:Date.now() }; try { localStorage.removeItem('eadem_guest'); } catch(e){}
   if (location.hash !== '#g-read') location.hash = 'g-read'; else render(true);
-  const r = await gCall('g_site', { text:url }, 22000); if (P.g !== g) return;
-  if (!r.ok){ g.phase = 'err'; g.err = gErrText(r.error); render(); return; }
+  const r = await gCall('g_site', { text:url }, 30000); if (P.g !== g) return;
+  if (!r.ok){ g.phase = 'err'; g.err = gErrText(r.error); g.code = r.error || 'keine Antwort'; render(); return; }
   g.site = r.out; g.host = r.out.host || host; g.logo = r.out.logo || null;
   const site = Object.assign({}, r.out, { logo:null, img:null });
   const pa = ai('g_brand_a', { text:g.host, site }, 40000), pb = ai('g_brand_b', { text:g.host, site }, 40000);
   for (let i = 1; i <= 4; i++){ await new Promise(res => setTimeout(res, 420)); if (P.g !== g) return; g.shown = i; render(); }
   const [a, b] = await Promise.all([pa, pb]); if (P.g !== g) return;
-  if (!a || !b){ g.phase = 'err'; g.err = 'Die Seite ist gelesen, aber die Matrix liess sich gerade nicht füllen.'; g.retry = true; render(); return; }
+  if (!a || !b){ g.phase = 'err'; g.err = 'Die Seite ist gelesen, aber die Matrix liess sich gerade nicht füllen.'; g.code = (!a ? 'brand_a ' : '') + (!b ? 'brand_b' : ''); g.retry = true; render(); return; }
   g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; gSave(); gFonts(); render();
   setTimeout(() => { if (P.g === g && location.hash === '#g-read') gEnter(); }, 3200); }
 V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span><a class="bo sm" href="#start">Zurück zu megasoft</a></div>`;
   if (!g) return head;
-  if (g.phase === 'err') return head + `<div class="inpm"><span class="lbl">${esc(g.host)}</span><h1>Das hat nicht geklappt.</h1><p class="sub">${esc(g.err)}</p>
+  if (g.phase === 'err') return head + `<div class="inpm"><span class="lbl">${esc(g.host)}</span><h1>Das hat nicht geklappt.</h1><p class="sub">${esc(g.err)}</p>${g.code ? `<span class="lbl" data-noi18n>Code: ${esc(g.code)}</span>` : ''}
     <div class="omni"><div class="oline"><input id="gurl" autocomplete="off" spellcheck="false" value="${g.retry ? esc(g.url) : ''}" placeholder="Andere Adresse, z. B. eine Website" aria-label="Adresse"><button class="bb" id="greadgo">${g.retry ? 'Nochmals versuchen' : 'Einlesen'}</button></div></div></div>`;
   const z = g.site || {}, n = g.shown || 0, C = g.b ? GC() : null, L = g.a && g.b ? gMatrix() : null;
   const row = (i, t, sub, extra) => `<div class="grd ${n >= i ? 'on' : ''}"><i class="rdk"></i><span class="t"><b>${t}</b><span>${n >= i ? sub : 'wird gelesen …'}</span>${n >= i && extra ? extra : ''}</span></div>`;
@@ -3423,7 +3423,7 @@ V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="disp
   const lay = ['Was wir sagen','Mit wem wir sprechen','Was wir anbieten','Wer für uns spricht','Wie wir aussehen','Wo es hingeht','Was tabu ist'];
   return head + `<div class="inpm rdw"><span class="lbl">${esc(g.host)} wird gelesen</span><h1>Aus einer Adresse wird eine Marke.</h1>
     <div class="rdg"><section class="rdc"><div class="th"><span>Gelesen</span><span>${esc(g.host)}</span></div>
-      <div class="grd ${g.site ? 'on' : ''}"><i class="rdk"></i><span class="t"><b>Seite holen</b><span>${g.site ? esc((z.title || g.host).slice(0, 70)) + ' · ' + (z.words || 0).toLocaleString('de-DE') + ' Wörter · ' + (z.heads || []).length + ' Überschriften' : 'wird geholt …'}</span></span></div>
+      <div class="grd ${g.site ? 'on' : ''}"><i class="rdk"></i><span class="t"><b>Seite holen</b><span>${!g.site ? 'wird geholt …' : z.blocked ? esc(g.host) + ' lässt keine automatischen Abrufe zu. Eadem nutzt, was über die Firma öffentlich bekannt ist.' : esc((z.title || g.host).slice(0, 70)) + ' · ' + (z.words || 0).toLocaleString('de-DE') + ' Wörter · ' + (z.heads || []).length + ' Überschriften'}</span></span></div>
       ${row(1, 'Farben messen', (z.colors || []).length ? (z.colors.length + ' Markenfarben gefunden') : 'keine bunten Farben, die Marke ist neutral', sw ? `<span class="gsw">${sw}</span>` : '')}
       ${row(2, 'Schriften finden', (z.fonts || []).length ? esc(z.fonts.slice(0, 3).join(' · ')) : 'keine eigene Schrift im CSS')}
       ${row(3, 'Logo suchen', g.logo ? 'gefunden' : 'nicht gefunden, der Name steht als Wortmarke', g.logo ? `<span class="glg"><img src="${g.logo}" alt=""></span>` : '')}
@@ -3435,7 +3435,9 @@ V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="disp
 /* Start */
 const G_TOOLS = [['social','Social Media','Post für LinkedIn und Instagram'],['flyer','Flyer','A4 zum Drucken oder Versenden'],['deck','Präsentationen','Folien für Termine und Vorträge'],['sig','E-Mail-Signatur','Banner unter euren E-Mails']];
 function gToolOf(t){ const l = t.toLowerCase(); return /post|linkedin|instagram|social|beitrag/.test(l) ? 'social' : /flyer|datenblatt|aushang|plakat|broschüre|handout/.test(l) ? 'flyer' : /präsentation|praesentation|folien|deck|vortrag|pitch|slides/.test(l) ? 'deck' : /banner|signatur/.test(l) ? 'sig' : null; }
-async function gGo(t){ t = String(t || '').trim(); const g = P.g; g.u = { t }; if (!t){ const i = document.getElementById('gin'); i && i.focus(); return; }
+const gIsUrl = t => /^(https?:\/\/)?(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(String(t).trim()) && !/\s/.test(String(t).trim());
+function gReadFromStart(t){ const v = String(t).trim(); if (isMsHost(v.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split('/')[0])){ if (P.gOn) gLeave(); return; } if (!AI.on){ flash('Websites lassen sich nur auf eademmegsoft.netlify.app einlesen.'); return; } gRead(v); }
+async function gGo(t){ t = String(t || '').trim(); const g = P.g; g.u = { t }; if (!t){ const i = document.getElementById('gin'); i && i.focus(); return; } if (gIsUrl(t)){ gReadFromStart(t); return; }
   let ch = uRoute(t); if (ch && !G_CH.includes(ch)) ch = null;
   if (!ch){ g.u.think = true; render(); const o = await ai('route', { text:t }, 12000); if (P.g !== g) return; ch = o && G_CH.includes(o.channel) ? o.channel : null; g.u.think = false; if (!ch){ g.u.ask = true; render(); return; } }
   g.u = {}; gKick(ch, t); }

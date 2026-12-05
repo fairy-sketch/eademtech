@@ -283,7 +283,7 @@ async function readSite(raw){
 
 const GFONTS = ['Inter','Poppins','Montserrat','DM Sans','Manrope','Space Grotesk','Barlow','Archivo','Work Sans','Source Sans 3','Libre Franklin','IBM Plex Sans','Figtree','Roboto','Open Sans','Lato','Nunito Sans','Oswald','Playfair Display','Lora','Merriweather','Cormorant Garamond','Libre Baskerville','EB Garamond'];
 const hex = v => typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v.trim()) ? v.trim().toUpperCase() : null;
-const siteBrief = d => { const z = d.site || {}; return `Adresse: ${z.host || d.text}\nTitel: ${z.title || ''}\nBeschreibung: ${z.desc || ''}\nSprache der Seite: ${z.lang || 'unbekannt'}\nÜberschriften: ${(z.heads || []).join(' | ')}\nNavigation: ${(z.nav || []).join(' | ')}\nSeitentext: ${z.text || ''}`.slice(0, 12000); };
+const siteBrief = d => { const z = d.site || {}; if (z.blocked) return `Adresse: ${z.host || d.text}\nDie Website blockiert automatische Abrufe, der Seitentext liegt nicht vor. Nutze, was über dieses Unternehmen öffentlich sicher bekannt ist. Keine Zahlen, Preise, Daten oder Personen. Ist das Unternehmen unbekannt, bleib allgemein und leite nur aus der Adresse ab.`; return `Adresse: ${z.host || d.text}\nTitel: ${z.title || ''}\nBeschreibung: ${z.desc || ''}\nSprache der Seite: ${z.lang || 'unbekannt'}\nÜberschriften: ${(z.heads || []).join(' | ')}\nNavigation: ${(z.nav || []).join(' | ')}\nSeitentext: ${z.text || ''}`.slice(0, 12000); };
 const GBASE = `Du bist Eadem, ein Werkzeug, das aus einer Website die Marken-Matrix eines Unternehmens liest. Grundlage ist nur der gelesene Seitentext. Ist er dünn, darfst du allgemein sicher Bekanntes über dieses Unternehmen ergänzen, aber nie Zahlen, Preise, Daten oder Personen, die nicht im Text stehen.
 Schreibe auf Deutsch (Schweizer Schreibweise ohne ß ist nicht nötig, normales Deutsch), kurze Sätze, keine Gedankenstriche, keine Superlative, keine Bewertung der Marke.`;
 const genSys = (d, job) => `Du schreibst für ${s(d.gname, 60) || 'ein Unternehmen'}. Grundlage ist seine Marken-Matrix, die Eadem von der Website gelesen hat:
@@ -318,7 +318,7 @@ Aufgabe: Fülle diese Teile der Matrix.
 - offers: 3 bis 5 Angebote, Produkte oder Bereiche als ["Name max. 40 Zeichen","ein Satz, max. 120 Zeichen"]
 - people: Personen, die auf der Seite namentlich genannt sind, als ["Name","Rolle"], sonst []
 - imagery: Bildstil der Seite in einem Satz (was man sieht), max. 160 Zeichen
-- colors: Wähle aus den gemessenen Farben (nur diese Hex-Werte verwenden): {"primary": Markenfarbe, "secondary": zweite Farbe oder dunkle Variante, "accent": Akzent, "ink": Schriftfarbe dunkel}. Hat die Seite keine bunte Farbe, nimm die dunkelste neutrale als primary.
+- colors: Wähle aus den gemessenen Farben (nur diese Hex-Werte verwenden): {"primary": Markenfarbe, "secondary": zweite Farbe oder dunkle Variante, "accent": Akzent, "ink": Schriftfarbe dunkel}. Hat die Seite keine bunte Farbe, nimm die dunkelste neutrale als primary. Wurden gar keine Farben gemessen, nimm die bekannten Markenfarben des Unternehmens als Hex-Werte.
 - fonts: {"found": Schriftname aus dem CSS oder "", "display": nächste passende aus dieser Liste für Titel, "body": aus der Liste für Text}. Liste: ${GFONTS.join(', ')}
 - examples: genau 4 kurze Beispielsätze, was das Team mit Eadem machen könnte, passend zum Unternehmen. Je einer beginnt mit "Post", "Flyer", "Präsentation" und "Banner". Max. 70 Zeichen, nur Themen von der Seite.
 - needs: {"angebot":"", "menschen":"", "aussehen":""} je ein Satz, was noch fehlt
@@ -395,7 +395,11 @@ export default async (req) => {
   let body; try { body = await req.json(); } catch { return json(400, { ok: false }); }
   const task = body && body.task, d = (body && body.data) || {};
   if (typeof d.text !== 'string' || !d.text.trim() || d.text.length > 600) return json(400, { ok: false });
-  if (task === 'g_site'){ try { const out = await readSite(d.text); return out.err ? json(422, { ok: false, error: out.err }) : json(200, { ok: true, out }); } catch (e) { return json(502, { ok: false, error: 'read' }); } }
+  if (task === 'g_site'){ let out; try { out = await readSite(d.text); } catch (e) { out = { err: 'read' }; }
+    if (out.err === 'bad_url' || out.err === 'host') return json(422, { ok: false, error: out.err });
+    if (out.err){ let h = ''; try { h = new URL(/^https?:\/\//i.test(d.text) ? d.text.trim() : 'https://' + d.text.trim()).hostname.replace(/^www\./, ''); } catch {}
+      out = { url: 'https://' + h, host: h, title: '', desc: '', site: '', lang: '', heads: [], nav: [], text: '', words: 0, colors: [], neutrals: [], fonts: [], logo: null, img: '', blocked: true, why: out.err }; }
+    return json(200, { ok: true, out }); }
   const T = TASKS[task] || G_TASKS[task];
   if (!T) return json(400, { ok: false });
   if (d.doc != null && (typeof d.doc !== 'string' || d.doc.length > 8000)) return json(400, { ok: false });
