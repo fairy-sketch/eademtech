@@ -3434,7 +3434,7 @@ async function gRead(url){ const host = String(url).toLowerCase().replace(/^http
   for (let i = 1; i <= 4; i++){ await new Promise(res => setTimeout(res, 420)); if (P.g !== g) return; g.shown = i; render(); }
   const [a, b] = await Promise.all([pa, pb]); if (P.g !== g) return;
   if (!a || !b){ g.phase = 'err'; g.err = 'Die Seite ist gelesen, aber die Matrix liess sich gerade nicht füllen.'; g.code = (!a ? 'brand_a ' : '') + (!b ? 'brand_b' : ''); g.retry = true; render(); return; }
-  g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; g.s2 = Date.now() + 45000; gSave(); gFonts(); render(); gCount(g);
+  g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; gSave(); gFonts(); render(); gCount(g);
   setTimeout(() => { if (P.g === g && location.hash === '#g-read') gEnter(); }, 3200); }
 /* Matrix füllt sich: alle sieben Zeilen wachsen gleichzeitig, am Ende gleiten sie auf ihren Wert */
 function gFillW(g, i){ const t = Math.max(0, (Date.now() - g.id) / 1000); if (i < 0) return 4 + 86 * (1 - Math.exp(-t / 7)); const T = [46, 42, 38, 44, 40, 36, 42][i] || 40; return 3 + (T - 3) * (1 - Math.exp(-t / 6)); }
