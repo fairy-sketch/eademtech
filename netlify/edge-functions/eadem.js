@@ -347,7 +347,7 @@ Aufgabe: Fülle diese Teile der Matrix.
 - imagery: Bildstil der Seite in einem Satz (was man sieht), max. 160 Zeichen
 - colors: Wähle aus den gemessenen Farben (nur diese Hex-Werte verwenden): {"primary": Markenfarbe, "secondary": zweite Farbe oder dunkle Variante, "accent": Akzent, "ink": Schriftfarbe dunkel}. Hat die Seite keine bunte Farbe, nimm die dunkelste neutrale als primary. Wurden gar keine Farben gemessen, nimm die bekannten Markenfarben des Unternehmens als Hex-Werte.
 - fonts: {"found": Schriftname aus dem CSS oder "", "display": nächste passende aus dieser Liste für Titel, "body": aus der Liste für Text}. Liste: ${GFONTS.join(', ')}
-- examples: genau 4 kurze Beispielsätze, was das Team mit Eadem machen könnte, passend zum Unternehmen. Je einer beginnt mit "Post", "Flyer", "Präsentation" und "Banner". Max. 70 Zeichen, nur Themen von der Seite.
+- examples: genau 4 kurze Beispielsätze, was das Team mit Eadem machen könnte, passend zum Unternehmen. Je einer beginnt mit "Post zu", "Flyer zu", "Präsentation für" und "Banner zu", als natürliche Wortgruppe ohne Doppelpunkt (z. B. "Post zur neuen Filiale in Davos", "Flyer zur Hypotheken-Beratung"). Max. 70 Zeichen, nur Themen von der Seite.
 - needs: {"angebot":"", "menschen":"", "aussehen":""} je ein Satz, was noch fehlt
 Antworte nur mit JSON mit genau diesen Feldern.`,
     user: d => siteBrief(d) + `\nGemessene Farben (häufigste zuerst): ${((d.site || {}).colors || []).join(', ') || 'keine bunten'}\nNeutrale Farben: ${((d.site || {}).neutrals || []).join(', ')}\nSchriften im CSS: ${((d.site || {}).fonts || []).join(', ') || 'keine gefunden'}`,
@@ -434,7 +434,7 @@ export default async (req) => {
   let sysText = typeof T.sys === 'function' ? T.sys(d) : T.sys;
   const gb = TASKS[task] && typeof d.brand === 'string' && d.brand.trim() ? { name: s(d.gname, 60) || 'das Unternehmen', host: s(d.ghost, 80).replace(/[^\w.-]/g, '') || 'website' } : null;
   if (gb){ sysText = sysText.replace(MARKE, `Du schreibst für ${gb.name} (${gb.host}). Grundlage ist die Marken-Matrix, die Eadem von der Website gelesen hat:\n${String(d.brand).slice(0, 4500)}\nSCHREIBREGELN: Klingt wie die Marke laut Matrix. Kurze Sätze, Nutzen zuerst. Keine Gedankenstriche, stattdessen Punkt oder Doppelpunkt. Anrede laut Matrix.\nTABU: Keine erfundenen Zahlen, Preise, Daten, Personen oder Kundenzitate. Was nicht in der Eingabe, im Dokument oder in der Matrix steht, wird nicht behauptet.`)
-    .replace(/megasoft-Newsletter/g, 'Newsletter von ' + gb.name).replace(/megasoft\.de\/[\w\/-]*/g, gb.host).replace(/megasoft\.de/g, gb.host).replace(/megasoft-Landingpage/g, 'Landingpage von ' + gb.name).replace(/\bmegasoft\b/g, gb.name); }
+    .replace(/- person: wer spricht \(nur Rudi Plonka, "megasoft® IT" oder "megasoft® IT Vertrieb"\)/, '- person: wer spricht: "' + gb.name + '" oder eine Person, die in der Matrix namentlich steht, nie eine erfundene Person und keine Abteilung').replace(/3 Hashtags inkl\. #wirlebensoftware/g, '3 passende Hashtags').replace(/Rudi Plonka/g, 'eine Person aus der Matrix').replace(/megasoft-Newsletter/g, 'Newsletter von ' + gb.name).replace(/megasoft\.de\/[\w\/-]*/g, gb.host).replace(/megasoft\.de/g, gb.host).replace(/megasoft-Landingpage/g, 'Landingpage von ' + gb.name).replace(/\bmegasoft\b/g, gb.name); }
 
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.ms || (T.max > 2500 ? 30000 : 15000));
   try {
