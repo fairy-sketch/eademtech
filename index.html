@@ -993,6 +993,37 @@ h1{font-weight:700;letter-spacing:-.035em}h2{font-weight:700;font-size:19px}
 .lbar{height:8px;border-radius:999px;background:#E6E3DD;overflow:hidden}
 .lbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lime) 0%,#E6FBA8 50%,var(--lime) 100%);background-size:200% 100%;animation:lshim 1.4s linear infinite;transition:width .6s cubic-bezier(.4,0,.2,1)}
 @keyframes lshim{from{background-position:200% 0}to{background-position:0 0}}
+.gcol.wide{max-width:1180px}
+.grd,.grl{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #EEEDE8;transition:opacity .35s ease}.grd:not(.on),.grl:not(.on){opacity:.42}
+.grd .t,.grl .t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.grd .t span,.grl .t span{font-size:13px;color:var(--soft)}
+.grd .rdk{flex:none;width:9px;height:9px;border-radius:50%;background:#DAD7D1}.grd.on .rdk{background:#9CC43A}
+.gsw{display:flex;gap:6px;margin-top:4px}.gsw i{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gsw.big i{width:30px;height:30px;border-radius:9px}
+.glg{display:block;margin-top:6px}.glg img{max-height:34px;max-width:180px;display:block;object-fit:contain}
+.grl .rdb{flex:none;width:120px;height:6px;border-radius:3px;background:#EEEDE8;overflow:hidden}.grl .rdb i{display:block;height:100%;width:0;background:#9CC43A;border-radius:3px;transition:width .9s cubic-bezier(.2,.7,.2,1) var(--d)}.grl.on .rdb i{width:var(--w)}
+.grl .rdp{flex:none;width:46px;text-align:right;font-size:13px;color:var(--soft)}.lbar.gl{margin-top:14px}
+.gtiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
+.gmk{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:28px;background:var(--sand,#F3E9DA);color:var(--ink);text-decoration:none}.gmk b{font-size:19px}.gmk>span:not(.pl):not(.gsw):not(.gmkl){font-size:14px;color:var(--soft);line-height:1.45}
+.gmkl{display:flex;min-height:44px;align-items:center;background:#fff;border-radius:14px;padding:8px 14px;align-self:flex-start}
+.gtl{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gt{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}.gt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}
+.gt b{font-size:16px}.gt span:last-child{font-size:13.5px;color:var(--soft)}.gti{display:inline-flex;width:40px;height:40px;border-radius:12px;background:var(--fill);align-items:center;justify-content:center;margin-bottom:6px}
+.gfav{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;overflow:hidden;background:#fff}.gfav img{width:100%;height:100%;object-fit:contain}
+.gcap{white-space:pre-line}
+.gedit{display:flex;gap:8px}.gedit input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 14px;border-radius:12px;border:1px solid #E3E0DA;background:#fff}
+.glog{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:12px;background:var(--paper);font-size:13.5px}.glog span{color:var(--soft)}.glog b{font-weight:500}.glog b.ok::before{content:"✓ ";color:#5E8A1E}
+.gpaper{width:100%;max-width:560px;margin:0 auto;box-shadow:0 12px 34px -16px rgba(0,0,0,.3);border-radius:6px;overflow:hidden}
+.gdeck{display:flex;flex-direction:column;gap:14px}.gstage{width:100%;max-width:880px;border-radius:12px;overflow:hidden;box-shadow:0 12px 34px -18px rgba(0,0,0,.35)}
+.gths{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.gth{display:flex;flex-direction:column;gap:6px;padding:0;border:0;background:none;cursor:pointer;text-align:left;font:inherit}.gth .sc{border-radius:6px;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}.gth[aria-pressed=true] .sc{outline-color:var(--ink)}.gth span{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gdr{margin-top:6px}
+.gsig{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;align-items:start}.gmail{display:flex;flex-direction:column;gap:3px;padding:24px;border-radius:16px;background:#fff;border:1px solid #ECEAE5;font-size:14px}.gmail b{margin-top:10px}.gmail span{color:var(--soft)}.gmail .glink{color:#2B57C9}.gban{margin-top:16px;max-width:600px}
+.gmx{display:grid;grid-template-columns:1fr 1fr;gap:14px}.gmc{display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:24px;background:#fff}.gmc.full{grid-column:1/-1}
+.gmh{display:flex;justify-content:space-between;align-items:center;gap:10px}.gmh .pl.wait{background:var(--wait);color:var(--waitT)}
+.gmi{display:flex;flex-direction:column}.gmi>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;border-top:1px solid #EEEDE8}.gmi small{font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--soft);padding-top:2px}.gmi span{font-size:14px;line-height:1.5}
+.gneed{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:14px;background:var(--wait);font-size:13.5px}.gneed b{font-size:12px;color:var(--waitT)}.gneed span{color:var(--ink)}
+.gci{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:center;padding:18px;border-radius:18px;background:var(--paper)}
+.gcis{display:flex;gap:14px;flex-wrap:wrap}.gcis span{display:flex;flex-direction:column;gap:3px;font-size:12px}.gcis i{width:64px;height:48px;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.gcis small{color:var(--soft)}
+.gcif{display:flex;flex-direction:column;gap:4px}.gcil{display:flex;align-items:center;justify-content:center;padding:14px 18px;background:#fff;border-radius:14px;min-width:120px}
+.gback{color:var(--soft)!important;font-size:13.5px}
+@media (max-width:1100px){.gtiles,.gmx,.gsig{grid-template-columns:1fr}.gths{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .building .mklab{color:var(--soft)}
 .mobar i{background:linear-gradient(90deg,var(--lime) 0%,#E6FBA8 50%,var(--lime) 100%)!important;background-size:200% 100%}
 </style>
@@ -2942,7 +2973,7 @@ const START_DEMO = ['Post zum Webinar mit Rudi','macmon-Aktion bis 17. Dezember,
 const U_DEMO = [['Erklärvideo zu unserer E-Mail Security','motion'],['Post zum Webinar mit Rudi','social'],['Notiz zum Identity Security Workshop für den Newsletter','newsletter'],['macmon-Aktion bis 17. Dezember, alles dazu','campaign'],['Zwischen den Jahren nur eingeschränkt erreichbar','signature'],['Vertriebstermin NinjaOne, 20 Minuten','deck'],['Flyer zum IT Health Check','flyer'],['Hersteller-Seite für Veeam','website']];
 /* Claude über die Netlify-Funktion. Ohne Funktion oder bei Fehler: null, dann läuft die vorbereitete Version. */
 const AI = { on: location.protocol !== 'file:' && !/claude|anthropic/.test(location.hostname), url: '/api/eadem' };
-function ai(task, data, ms = 30000){ if (!AI.on) return Promise.resolve(null); const t0 = Date.now(), big = ['flyer','deck_new','campaign','social','sig'].includes(task); if (big) ai.busy = (ai.busy || 0) + 1;
+function ai(task, data, ms = 30000){ if (!AI.on) return Promise.resolve(null); const t0 = Date.now(), big = ['flyer','deck_new','campaign','social','sig','g_social','g_flyer','g_deck','g_sig'].includes(task); if (big) ai.busy = (ai.busy || 0) + 1;
   const once = left => { const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), left);
     return fetch(AI.url, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ task, data }), signal:ctl.signal })
       .then(r => r.status === 502 && Date.now() - t0 < ms * .5 ? 'again' : r.ok ? r.json() : null).catch(() => null).finally(() => clearTimeout(tm)); };
@@ -3247,12 +3278,209 @@ function renderTech(){ const t = techFor();
   <h4>Echt und simuliert</h4><p>Echt: Richtungen aus der Bibliothek, Zonen, Tokens, alle Stücke aus Vorlagen gerendert, Leitgedanke als Kampagnenebene, Anrede, Kontrast, Änderungen, Lernregeln, Versionen. Simuliert: Matrix-Werte (Intake-Prototyp), Profil-Achsen, Texte (statt Sonnet), aussortierte Varianten.</p>`; }
 
 /* ================= Render und Ereignisse ================= */
+/* ===================== Gastmarke: jede Website einlesen und ausprobieren ===================== */
+P.g = (() => { try { const g = JSON.parse(localStorage.getItem('eadem_guest') || 'null'); return g && g.phase === 'ready' ? g : null; } catch(e){ return null; } })();
+const gReady = () => !!(P.g && P.g.phase === 'ready');
+const isGR = r => typeof r === 'string' && r.startsWith('g-');
+function gSave(){ try { if (gReady()){ const g = Object.assign({}, P.g, { soc:null, fl:null, dk:null, sig:null }); localStorage.setItem('eadem_guest', JSON.stringify(g)); } } catch(e){} }
+const isMsHost = h => /(^|\.)megasoft\.de$/i.test(h || '');
+async function gCall(task, data, ms){ if (!AI.on) return { ok:false, error:'off' }; const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(AI.url, { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ task, data }), signal:ctl.signal }); const j = await r.json().catch(() => ({ ok:false })); return j && typeof j === 'object' ? j : { ok:false }; }
+  catch(e){ return { ok:false, error:'slow' }; } finally { clearTimeout(tm); } }
+/* Farben */
+const gHex = h => /^#[0-9a-f]{6}$/i.test(h || '') ? h : '#1F2937';
+function gLum(h){ h = gHex(h); const c = [1,3,5].map(i => { const v = parseInt(h.slice(i, i + 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function gMix(h, w, k){ h = gHex(h); w = gHex(w); return '#' + [1,3,5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * (1 - k) + parseInt(w.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join(''); }
+function GC(){ const c = P.g.b.colors, p = gHex(c.primary), dark = gLum(p) < .4, a0 = gHex(c.accent), s0 = gHex(c.secondary);
+  const accOnP = Math.abs(gLum(a0) - gLum(p)) > .25 ? a0 : (dark ? gMix(p, '#ffffff', .72) : gMix(p, '#000000', .55));
+  return { p, s:s0, a:a0, ink:gHex(c.ink), onP:dark ? '#FFFFFF' : '#111111', accOnP, tint:gMix(p, '#ffffff', .92), line:gMix(p, '#ffffff', .8), deep:dark ? gMix(p, '#000000', .25) : gMix(p, '#000000', .6), txtP:gLum(p) > .5 ? gMix(p, '#000000', .55) : p }; }
+const GFn = () => { const f = P.g.b.fonts, srf = n => /Playfair|Lora|Merriweather|Garamond|Baskerville/.test(n) ? 'Georgia, serif' : 'Arial, sans-serif'; return { d:`'${f.display}', ${srf(f.display)}`, b:`'${f.body}', ${srf(f.body)}` }; };
+function gFonts(){ if (!gReady()) return; const f = P.g.b.fonts, fam = [...new Set([f.display, f.body])].map(x => 'family=' + x.replace(/ /g, '+') + ':wght@400;500;600;700').join('&');
+  let l = document.getElementById('gfont'); if (!l){ l = document.createElement('link'); l.id = 'gfont'; l.rel = 'stylesheet'; document.head.appendChild(l); } const href = 'https://fonts.googleapis.com/css2?' + fam + '&display=swap'; if (l.href !== href) l.href = href; }
+function gLogo(h, onDark){ const g = P.g, F = GFn(), C = GC();
+  if (g.logo) return onDark ? `<span style="display:inline-flex;align-self:flex-start;width:max-content;align-items:center;background:#fff;border-radius:${Math.round(h * .25)}px;padding:${Math.round(h * .28)}px ${Math.round(h * .4)}px"><img decoding="sync" src="${g.logo}" alt="${esc(g.a.short)}" style="height:${h}px;max-width:${h * 6}px;object-fit:contain;display:block"></span>` : `<img decoding="sync" src="${g.logo}" alt="${esc(g.a.short)}" style="height:${h}px;max-width:${h * 6}px;object-fit:contain;display:block">`;
+  return `<span style="font:700 ${Math.round(h * .85)}px/1 ${F.d};letter-spacing:-.01em;color:${onDark ? '#fff' : C.p};white-space:nowrap">${esc(g.a.short)}</span>`; }
+/* Matrix */
+function gMatrix(){ const a = P.g.a, b = P.g.b, h = P.g.host, src = h + ' · gelesen';
+  const L = [
+    { id:'sagen', t:'Was wir sagen', d:'Wer ' + a.short + ' ist und wie ' + a.short + ' klingt.', pct:Math.min(92, 62 + (a.claims.length ? 10 : 0) + (a.facts.length ? 10 : 0) + (a.rules.length ? 6 : 0)), need:a.needs.sagen,
+      items:[['IN EINEM SATZ', a.oneliner], a.claims.length && ['CLAIMS', a.claims.map(x => '«' + x + '»').join(' · ')], a.facts.length && ['ZAHLEN', a.facts.join(' · ')], ['WERTE', a.values.join(' · ')], ['STIMME', a.voice], ['ANREDE', a.address === 'du' ? 'Du' : 'Sie'], a.rules.length && ['SCHREIBREGELN', a.rules.join(' · ')]].filter(Boolean) },
+    { id:'wer', t:'Mit wem wir sprechen', d:'Wen ' + a.short + ' erreichen will und was diese Menschen wollen.', pct:Math.min(88, 58 + a.audiences.length * 6), need:a.needs.wer, items:a.audiences },
+    { id:'angebot', t:'Was wir anbieten', d:'Produkte, Leistungen und Bereiche.', pct:Math.min(90, 60 + b.offers.length * 6), need:b.needs.angebot, items:b.offers.map(x => [x[0].toUpperCase(), x[1]]) },
+    { id:'menschen', t:'Wer für uns spricht', d:'Die Gesichter von ' + a.short + '.', pct:b.people.length ? 66 : 28, need:b.needs.menschen || 'Auf der Website steht noch niemand mit Namen. Erfundene Menschen gibt es nie.', items:b.people.length ? b.people.map(x => [x[0].toUpperCase(), x[1]]) : [['NOCH OFFEN', 'Bis Porträts da sind, steht «Foto folgt» statt eines Gesichts.']] },
+    { id:'aussehen', t:'Wie wir aussehen', d:'Logo, Farben, Schriften und Bildstil.', pct:Math.min(88, 56 + (P.g.logo ? 16 : 0) + (b.fonts.found ? 8 : 0) + 8), need:b.needs.aussehen || 'Das CI-Dokument fehlt noch. Mit ihm werden Farben und Schriften exakt.', items:[['FARBEN', [b.colors.primary, b.colors.secondary, b.colors.accent].filter((x, i, s) => s.indexOf(x) === i).join(' · ')], ['SCHRIFTEN', (b.fonts.found ? b.fonts.found + ' auf der Website. ' : '') + 'In Eadem: ' + b.fonts.display + (b.fonts.body !== b.fonts.display ? ' für Titel, ' + b.fonts.body + ' für Text' : '')], ['BILDSTIL', b.imagery], ['LOGO', P.g.logo ? 'Von der Website übernommen' : 'Nicht gefunden. Bis es da ist, steht der Name als Wortmarke.']] },
+    { id:'formate', t:'Wo es hingeht', d:'Jedes Format mit Grösse und Regeln.', pct:64, need:'Eure eigenen Vorlagen fehlen noch. Bis dahin gestaltet Eadem in euren Farben und Schriften.', items:[['SOCIAL POST', '1080 × 1350 · LinkedIn und Instagram'], ['FLYER', 'A4 · PDF'], ['PRÄSENTATION', '16:9'], ['SIGNATUR-BANNER', '1200 × 240']] },
+    { id:'tabu', t:'Was tabu ist', d:'Was nie in einem Stück von ' + a.short + ' steht.', pct:58, need:'Was ihr nie sagen würdet, kennt nur ihr. Ergänzt es, dann prüft Eadem jedes Stück dagegen.', items:a.taboo.map(x => ['NIE', x]).concat([['NIE', 'Erfundene Zahlen, Personen oder Kundenzitate']]) } ];
+  L.forEach((l, i) => { l.n = i + 1; l.src = src; l.st = l.pct >= 70 ? 'Gut' : 'Braucht euch'; }); return L; }
+const gPct = () => { const L = gMatrix(); return Math.round(L.reduce((s, l) => s + l.pct, 0) / L.length); };
+function gBrand(){ const a = P.g.a, b = P.g.b; return [`NAME: ${a.name} (Website ${P.g.host})`, `WER: ${a.oneliner}`, a.claims.length && `CLAIMS: ${a.claims.join(' · ')}`, `FAKTEN (nur diese Zahlen verwenden): ${a.facts.join(' · ') || 'keine'}`, `WERTE: ${a.values.join(', ')}`, `STIMME: ${a.voice}`, `ANREDE: ${a.address}`, a.rules.length && `REGELN: ${a.rules.join(' · ')}`,
+  `ZIELGRUPPEN: ${a.audiences.map(x => x[0] + ': ' + x[1]).join(' | ')}`, `ANGEBOT: ${b.offers.map(x => x[0] + ': ' + x[1]).join(' | ')}`, `MENSCHEN: ${b.people.map(x => x[0] + ', ' + x[1]).join(' | ') || 'keine bekannt, keine erfinden'}`, `TABU: ${a.taboo.join(' · ')}`].filter(Boolean).join('\n').slice(0, 4200); }
+/* Einlesen */
+const G_ERR = { bad_url:'Das sieht nicht nach einer Website-Adresse aus.', slow:'Die Seite hat nicht rechtzeitig geantwortet.', not_html:'Unter dieser Adresse liegt keine Website.', blocked:'Die Seite lässt keine automatischen Abrufe zu. Das machen manche grosse Seiten.', host:'Diese Adresse lässt sich nicht lesen.' };
+const gErrText = e => G_ERR[e] || (/^status_(401|403|429|503)/.test(e || '') ? 'Die Seite lässt keine automatischen Abrufe zu. Das machen manche grosse Seiten.' : /^status_404/.test(e || '') ? 'Unter dieser Adresse gibt es keine Seite.' : 'Die Seite liess sich gerade nicht lesen.');
+async function gRead(url){ const host = String(url).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').split(/[/?#]/)[0];
+  store('eadem_skip', '1');
+  const g = P.g = { phase:'read', url, host, site:null, a:null, b:null, logo:null, shown:0, err:null, id:Date.now() }; try { localStorage.removeItem('eadem_guest'); } catch(e){}
+  if (location.hash !== '#g-read') location.hash = 'g-read'; else render(true);
+  const r = await gCall('g_site', { text:url }, 22000); if (P.g !== g) return;
+  if (!r.ok){ g.phase = 'err'; g.err = gErrText(r.error); render(); return; }
+  g.site = r.out; g.host = r.out.host || host; g.logo = r.out.logo || null;
+  const site = Object.assign({}, r.out, { logo:null, img:null });
+  const pa = ai('g_brand_a', { text:g.host, site }, 40000), pb = ai('g_brand_b', { text:g.host, site }, 40000);
+  for (let i = 1; i <= 4; i++){ await new Promise(res => setTimeout(res, 420)); if (P.g !== g) return; g.shown = i; render(); }
+  const [a, b] = await Promise.all([pa, pb]); if (P.g !== g) return;
+  if (!a || !b){ g.phase = 'err'; g.err = 'Die Seite ist gelesen, aber die Matrix liess sich gerade nicht füllen.'; g.retry = true; render(); return; }
+  g.a = a; g.b = b; g.shown = 5; g.phase = 'ready'; g.img = r.out.img || ''; gSave(); gFonts(); render();
+  setTimeout(() => { if (P.g === g && location.hash === '#g-read') location.hash = 'g-start'; }, 3200); }
+V['g-read'] = () => { const g = P.g, head = `<div class="inph"><span style="display:flex;align-items:center;gap:10px"><span class="zmark" aria-label="eadem"><span class="zicon">e_</span></span></span><a class="bo sm" href="#start">Zurück zu megasoft</a></div>`;
+  if (!g) return head;
+  if (g.phase === 'err') return head + `<div class="inpm"><span class="lbl">${esc(g.host)}</span><h1>Das hat nicht geklappt.</h1><p class="sub">${esc(g.err)}</p>
+    <div class="omni"><div class="oline"><input id="gurl" autocomplete="off" spellcheck="false" value="${g.retry ? esc(g.url) : ''}" placeholder="Andere Adresse, z. B. eine Website" aria-label="Adresse"><button class="bb" id="greadgo">${g.retry ? 'Nochmals versuchen' : 'Einlesen'}</button></div></div></div>`;
+  const z = g.site || {}, n = g.shown || 0, C = g.b ? GC() : null, L = g.a && g.b ? gMatrix() : null;
+  const row = (i, t, sub, extra) => `<div class="grd ${n >= i ? 'on' : ''}"><i class="rdk"></i><span class="t"><b>${t}</b><span>${n >= i ? sub : 'wird gelesen …'}</span>${n >= i && extra ? extra : ''}</span></div>`;
+  const sw = (z.colors || []).slice(0, 6).map(c => `<i style="background:${esc(c)}"></i>`).join('');
+  const lay = ['Was wir sagen','Mit wem wir sprechen','Was wir anbieten','Wer für uns spricht','Wie wir aussehen','Wo es hingeht','Was tabu ist'];
+  return head + `<div class="inpm rdw"><span class="lbl">${esc(g.host)} wird gelesen</span><h1>Aus einer Adresse wird eine Marke.</h1>
+    <div class="rdg"><section class="rdc"><div class="th"><span>Gelesen</span><span>${esc(g.host)}</span></div>
+      <div class="grd ${g.site ? 'on' : ''}"><i class="rdk"></i><span class="t"><b>Seite holen</b><span>${g.site ? esc((z.title || g.host).slice(0, 70)) + ' · ' + (z.words || 0).toLocaleString('de-DE') + ' Wörter · ' + (z.heads || []).length + ' Überschriften' : 'wird geholt …'}</span></span></div>
+      ${row(1, 'Farben messen', (z.colors || []).length ? (z.colors.length + ' Markenfarben gefunden') : 'keine bunten Farben, die Marke ist neutral', sw ? `<span class="gsw">${sw}</span>` : '')}
+      ${row(2, 'Schriften finden', (z.fonts || []).length ? esc(z.fonts.slice(0, 3).join(' · ')) : 'keine eigene Schrift im CSS')}
+      ${row(3, 'Logo suchen', g.logo ? 'gefunden' : 'nicht gefunden, der Name steht als Wortmarke', g.logo ? `<span class="glg"><img src="${g.logo}" alt=""></span>` : '')}
+      ${row(4, 'Texte verstehen', g.a ? 'Stimme, Zielgruppen und Angebot erkannt' : 'Claude liest die Texte …')}</section>
+    <section class="rdc"><div class="th"><span>Die Matrix füllt sich</span><span>7 Fragen</span></div>
+      ${lay.map((t, i) => { const l = L && L[i]; return `<div class="grl ${l ? 'on' : ''}" style="--w:${l ? l.pct : 4}%;--d:${(i * .12).toFixed(2)}s"><span class="t"><b>${i + 1} · ${t}</b><span>${l ? esc(String(l.items[0] ? l.items[0][1] : '').slice(0, 90)) : n >= 4 ? 'wird gefüllt …' : ''}</span></span><span class="rdb"><i></i></span><span class="rdp">${l ? l.pct + ' %' : ''}</span></div>`; }).join('')}
+      ${g.phase !== 'ready' ? stepsBar(['a','b','c','d','e'], Math.min(4, n)).replace('class="lbar"', 'class="lbar gl"') : ''}</section></div>
+    ${g.phase === 'ready' ? `<div class="rdend" style="--d:.2s"><b>Fertig. Matrix v1 für ${esc(g.a.short)} steht, ${gPct()} % genau.</b><span class="lbl">Gleich geht euer Dashboard auf.</span><button class="bb" id="gopen">Zum Dashboard</button></div>` : ''}</div>`; };
+/* Start */
+const G_TOOLS = [['social','Social Media','Post für LinkedIn und Instagram'],['flyer','Flyer','A4 zum Drucken oder Versenden'],['deck','Präsentationen','Folien für Termine und Vorträge'],['sig','E-Mail-Signatur','Banner unter euren E-Mails']];
+function gToolOf(t){ const l = t.toLowerCase(); return /post|linkedin|instagram|social|beitrag/.test(l) ? 'social' : /flyer|datenblatt|aushang|plakat|broschüre|handout/.test(l) ? 'flyer' : /präsentation|praesentation|folien|deck|vortrag|pitch|slides/.test(l) ? 'deck' : /banner|signatur/.test(l) ? 'sig' : null; }
+V['g-start'] = () => { const g = P.g, a = g.a, b = g.b, C = GC(), z = g.u || {};
+  return `<div class="col gcol">${flashHtml()}<div class="hello"><h1>Willkommen, ${esc(a.short)}.</h1><p class="sub">Eadem hat ${esc(g.host)} gelesen. Eure Matrix steht zu ${gPct()} %. Was wollt ihr machen?</p></div>
+   <section class="card2 dump mk"><div class="mkin"><textarea class="zt" id="gin" rows="2" placeholder="z. B. ${esc(b.examples[0] || 'Post zu unserem neuen Angebot')}">${esc(z.t || '')}</textarea><button class="bb" id="ggo">Los</button></div>
+    ${z.think ? `<div class="mkchips"><span class="lbl">Einen Moment …</span></div>` : z.ask ? `<div class="asnote">Wofür soll das sein?</div><div class="dumpf">${G_TOOLS.map(x => `<button class="ch" data-gtool="${x[0]}">${x[1]}</button>`).join('')}</div>` : `<div class="dumpf"><span class="lbl">Beispiele:</span>${b.examples.map((x, i) => `<button class="ch" data-gex="${i}">${esc(x)}</button>`).join('')}</div>`}</section>
+   <div class="gtiles"><a class="gmk" href="#g-marke"><span class="gmkl">${gLogo(30)}</span><span class="gsw big">${[b.colors.primary, b.colors.secondary, b.colors.accent].filter((x, i, s) => s.indexOf(x) === i).map(c => `<i style="background:${c}"></i>`).join('')}</span><b>Unsere Marke</b><span>${esc(a.oneliner)}</span><span class="pl found" style="align-self:flex-start">Matrix v1 · ${gPct()} % genau</span></a>
+    <div class="gtl">${G_TOOLS.map(x => `<a class="gt" href="#g-${x[0]}"><span class="gti">${CH_ICON[x[0] === 'sig' ? 'signature' : x[0]] ? `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${CH_ICON[x[0] === 'sig' ? 'signature' : x[0]]}"/></svg>` : ''}</span><b>${x[1]}</b><span>${x[2]}</span></a>`).join('')}</div></div></div>`; };
+async function gGo(t){ t = String(t || '').trim(); const g = P.g; g.u = { t }; if (!t){ const i = document.getElementById('gin'); i && i.focus(); return; }
+  let tool = gToolOf(t); if (!tool){ g.u.think = true; render(); const o = await ai('g_route', { text:t }, 12000); if (P.g !== g) return; tool = o && o.tool; g.u.think = false; if (!tool){ g.u.ask = true; render(); return; } }
+  g.u = {}; gMake(tool, t); location.hash = 'g-' + tool; }
+/* Erstellen */
+const G_STEPS = { social:['Satz verstehen','Text in eurer Stimme','Bild in euren Farben','Markencheck'], flyer:['Satz verstehen','Texte aus eurer Matrix','Gestaltung in euren Farben','Markencheck'], deck:['Satz verstehen','Folien planen','Texte aus eurer Matrix','Gestaltung','Markencheck'], sig:['Satz verstehen','Drei Varianten','Markencheck'] };
+const G_LAB = { social:'Der Post entsteht aus eurer Marke', flyer:'Der Flyer entsteht aus eurer Marke', deck:'Die Präsentation entsteht aus eurer Marke', sig:'Das Banner entsteht aus eurer Marke' };
+function gMake(tool, t){ const g = P.g, st = g[tool] = { t, phase:'make', step:0, o:null, log:[], v:0, hook:0, ch:'LinkedIn', sl:0, id:Date.now() }, n = G_STEPS[tool].length;
+  const p = ai('g_' + tool, { text:t, brand:gBrand(), gname:g.a.name }, tool === 'deck' ? 42000 : 36000);
+  p.then(o => { if (g[tool] !== st) return; st.o = o; if (o && o.chips) aiChips('.mkchips', o.chips); });
+  const tick = () => { if (g[tool] !== st || st.phase !== 'make') return;
+    if (st.step >= n - 1){ if (!st.waited){ st.waited = true; aiCreep(); p.then(() => setTimeout(tick, 350)); return; } st.phase = st.o ? 'done' : 'err'; render(); return; }
+    st.step++; if (!tickSteps(G_STEPS[tool], st.step)) render(); setTimeout(tick, 650 + Math.random() * 250); };
+  setTimeout(tick, 600); }
+async function gEdit(tool, v){ const g = P.g, st = g[tool]; if (!st || !st.o || !v.trim() || st.busy) return;
+  const w = { social:'post|beitrag', flyer:'flyer|datenblatt|aushang', deck:'präsentation|folien|deck|vortrag', sig:'banner|signatur' }[tool];
+  if (NEWREQ(v.toLowerCase(), w)){ gMake(tool, v); render(true); return; }
+  st.log.push([v, 'Einen Moment …']); st.busy = true; render(); const row = st.log[st.log.length - 1];
+  const o = await ai('g_' + tool, { text:v, prev:JSON.stringify(st.o), brand:gBrand(), gname:g.a.name }, 40000); if (g[tool] !== st) return; st.busy = false;
+  if (o){ st.o = o; row[1] = 'Angepasst. Bleibt in eurer Marke.'; row[2] = true; } else row[1] = 'Das hat gerade nicht geklappt. Versucht es mit anderen Worten.';
+  render(); }
+/* Vorlagen */
+function gPost(o, v, hook){ const C = GC(), F = GFn(), g = P.g, h = esc(o.hooks[hook] || o.hooks[0]), k = esc(o.kicker), sub = esc(o.sub), dom = esc(g.host);
+  if (v === 1) return `<div style="width:1080px;height:1350px;box-sizing:border-box;background:${C.tint};position:relative;display:flex;flex-direction:column;padding:96px 90px 84px;font-family:${F.b};color:${C.ink}"><div style="position:absolute;left:0;top:0;right:0;height:22px;background:${C.p}"></div>
+    ${gLogo(64)}<div style="flex:1"></div><div style="font:700 26px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${C.txtP}">${k}</div>
+    <div style="margin-top:30px;font:700 92px/1.04 ${F.d};letter-spacing:-.02em;color:${C.ink}">${h}</div><div style="margin-top:34px;font:400 38px/1.35 ${F.b};color:${gMix(C.ink, '#ffffff', .25)}">${sub}</div>
+    <div style="margin-top:64px;display:flex;align-items:center;gap:22px"><span style="width:90px;height:8px;background:${C.a};border-radius:4px"></span><span style="font:600 28px ${F.b};color:${C.txtP}">${dom}</span></div></div>`;
+  if (v === 2){ const img = g.img ? `<div style="height:720px;background:#ddd url('${esc(g.img)}') center/cover"></div>` : `<div style="height:720px;background:${C.tint};display:flex;align-items:center;justify-content:center;border-bottom:14px solid ${C.p}">${gLogo(130)}</div>`;
+    return `<div style="width:1080px;height:1350px;box-sizing:border-box;background:#fff;display:flex;flex-direction:column;font-family:${F.b};color:${C.ink}">${img}
+    <div style="flex:1;display:flex;flex-direction:column;padding:60px 80px 64px"><div style="font:700 24px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${C.txtP}">${k}</div><div style="margin-top:24px;font:700 70px/1.06 ${F.d};letter-spacing:-.02em">${h}</div><div style="flex:1"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center">${gLogo(52)}<span style="font:600 26px ${F.b};color:${C.txtP}">${dom}</span></div></div></div>`; }
+  return `<div style="width:1080px;height:1350px;box-sizing:border-box;background:${C.p};display:flex;flex-direction:column;padding:90px;font-family:${F.b};color:${C.onP}">
+    <div style="display:flex;justify-content:space-between;align-items:center">${gLogo(56, C.onP === '#FFFFFF')}<span style="font:600 26px ${F.b};opacity:.8">${dom}</span></div><div style="flex:1"></div>
+    <div style="font:700 26px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${C.accOnP}">${k}</div><div style="margin-top:32px;font:700 100px/1.02 ${F.d};letter-spacing:-.02em">${h}</div>
+    <div style="margin-top:36px;font:400 40px/1.35 ${F.b};opacity:.86">${sub}</div><div style="margin-top:70px;width:120px;height:10px;border-radius:5px;background:${C.accOnP}"></div></div>`; }
+function gFlyer(o){ const C = GC(), F = GFn(), g = P.g;
+  return `<div style="width:1240px;height:1754px;box-sizing:border-box;background:#fff;display:flex;flex-direction:column;font-family:${F.b};color:${C.ink}">
+   <div style="background:${C.p};color:${C.onP};padding:80px 96px 90px;display:flex;flex-direction:column;gap:26px"><div style="display:flex;justify-content:space-between;align-items:center">${gLogo(58, C.onP === '#FFFFFF')}<span style="font:600 24px ${F.b};opacity:.8">${esc(g.host)}</span></div>
+    <div style="margin-top:70px;font:700 26px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${C.accOnP}">${esc(o.kicker)}</div><div style="font:700 96px/1.04 ${F.d};letter-spacing:-.02em;max-width:1000px">${esc(o.h)}</div><div style="font:400 34px/1.45 ${F.b};opacity:.88;max-width:960px">${esc(o.s)}</div></div>
+   ${g.img ? `<div style="height:300px;background:#ddd url('${esc(g.img)}') center/cover"></div>` : `<div style="height:22px;background:${C.a}"></div>`}
+   <div style="flex:1;padding:${g.img ? 64 : 80}px 96px 40px;display:flex;flex-direction:column;gap:40px"><div style="font:700 24px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${C.txtP}">${esc(o.plab || 'Auf einen Blick')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px 60px">${o.pts.map(x => `<div style="display:flex;flex-direction:column;gap:12px;border-top:6px solid ${C.p};padding-top:22px"><b style="font:700 36px/1.15 ${F.d}">${esc(x[0])}</b><span style="font:400 27px/1.45 ${F.b};color:${gMix(C.ink, '#ffffff', .2)}">${esc(x[1])}</span></div>`).join('')}</div>
+    ${o.fact ? `<div style="display:flex;align-items:center;gap:40px;padding:36px 44px;border-radius:18px;background:${C.tint}"><span style="font:700 96px/1 ${F.d};color:${C.txtP};white-space:nowrap">${esc(o.fact.big)}</span><span style="font:400 30px/1.4 ${F.b}">${esc(o.fact.t)}</span></div>` : ''}</div>
+   <div style="margin:0 96px 40px;padding:38px 44px;border-radius:18px;background:${C.ink};color:#fff;display:flex;justify-content:space-between;align-items:center"><b style="font:700 40px/1.1 ${F.d}">${esc(o.cta)}</b><span style="font:600 30px ${F.b};color:${gLum(C.a) > .15 ? C.a : '#fff'}">${esc(g.host)}</span></div>
+   ${o.small ? `<div style="padding:0 96px 50px;font:400 20px/1.4 ${F.b};color:#777">${esc(o.small)}</div>` : '<div style="height:40px"></div>'}</div>`; }
+function gSlide(x, i, n){ const C = GC(), F = GFn(), g = P.g, box = (inner, bg, col) => `<div style="width:1280px;height:720px;box-sizing:border-box;position:relative;overflow:hidden;background:${bg};color:${col || C.ink};font-family:${F.b}">${inner}</div>`;
+  const foot = dark => `<div style="position:absolute;left:80px;right:80px;bottom:40px;display:flex;justify-content:space-between;align-items:center;font:500 16px ${F.b};opacity:.7"><span>${esc(g.a.short)}</span><span>${i + 1} / ${n}</span></div>`;
+  const lab = (t, c) => `<div style="font:700 17px/1 ${F.b};letter-spacing:.14em;text-transform:uppercase;color:${c}">${esc(t)}</div>`;
+  if (x.type === 'title') return box(`<div style="position:absolute;inset:0;padding:80px;display:flex;flex-direction:column">${gLogo(46, C.onP === '#FFFFFF')}<div style="flex:1"></div>${lab(x.l, C.accOnP)}<div style="margin-top:22px;font:700 66px/1.06 ${F.d};letter-spacing:-.02em;max-width:1000px">${esc(x.h)}</div><div style="margin-top:22px;font:400 26px/1.4 ${F.b};opacity:.85;max-width:900px">${esc(x.s)}</div></div>`, C.p, C.onP);
+  if (x.type === 'points') return box(`<div style="position:absolute;inset:0;padding:72px 80px;display:flex;flex-direction:column">${lab(x.l, C.txtP)}<div style="margin-top:18px;font:700 46px/1.1 ${F.d};letter-spacing:-.015em;max-width:1050px">${esc(x.h)}</div>
+    <div style="margin-top:auto;margin-bottom:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px">${x.p.map(p => `<div style="display:flex;flex-direction:column;gap:12px;border-top:5px solid ${C.p};padding-top:20px"><b style="font:700 25px/1.2 ${F.d}">${esc(p[0])}</b><span style="font:400 19px/1.5 ${F.b};color:${gMix(C.ink, '#ffffff', .2)}">${esc(p[1])}</span></div>`).join('')}</div></div>${foot()}`, '#fff');
+  if (x.type === 'fact') return box(`<div style="position:absolute;inset:0;padding:80px;display:flex;align-items:center;gap:70px"><span style="font:700 150px/1 ${F.d};color:${C.txtP};white-space:nowrap">${esc(x.big)}</span><div style="display:flex;flex-direction:column;gap:18px"><div style="font:700 40px/1.12 ${F.d}">${esc(x.h)}</div><div style="font:400 22px/1.5 ${F.b}">${esc(x.s)}</div></div></div>${foot()}`, C.tint);
+  if (x.type === 'statement') return box(`<div style="position:absolute;inset:0;padding:90px 110px;display:flex;flex-direction:column;justify-content:center"><div style="width:90px;height:8px;border-radius:4px;background:${C.accOnP};margin-bottom:40px"></div><div style="font:700 54px/1.15 ${F.d};letter-spacing:-.015em">${esc(x.h)}</div></div>${foot()}`, C.p, C.onP);
+  return box(`<div style="position:absolute;inset:0;padding:80px;display:flex;flex-direction:column">${lab(x.l, C.txtP)}<div style="margin-top:20px;font:700 56px/1.08 ${F.d};letter-spacing:-.02em">${esc(x.h || 'Sprechen wir.')}</div><div style="margin-top:22px;font:400 26px/1.45 ${F.b};max-width:880px">${esc(x.s)}</div><div style="flex:1"></div><div style="display:flex;justify-content:space-between;align-items:center">${gLogo(48)}<span style="font:600 22px ${F.b};color:${C.txtP}">${esc(g.host)}</span></div></div>`, '#fff'); }
+function gBanner(o, k){ const C = GC(), F = GFn(), x = o.opts[k] || o.opts[0];
+  return `<div style="width:1200px;height:240px;box-sizing:border-box;display:flex;font-family:${F.b};background:#fff;border:2px solid ${C.line};border-radius:16px;overflow:hidden"><div style="width:280px;display:flex;align-items:center;justify-content:center;background:#fff">${gLogo(54)}</div>
+    <div style="flex:1;background:${C.p};color:${C.onP};display:flex;align-items:center;gap:36px;padding:0 50px"><div style="flex:1;display:flex;flex-direction:column;gap:10px"><b style="font:700 40px/1.1 ${F.d}">${esc(x[0])}</b><span style="font:400 24px/1.3 ${F.b};color:${C.onP === '#FFFFFF' ? 'rgba(255,255,255,.86)' : 'rgba(0,0,0,.7)'}">${esc(x[1])}</span></div>
+    <span style="flex:none;display:inline-flex;align-items:center;height:62px;padding:0 30px;border-radius:999px;background:${C.accOnP};color:${gLum(C.accOnP) > .4 ? '#111' : '#fff'};font:700 22px ${F.b}">${esc(o.cta)}</span></div></div>`; }
+/* Werkzeug-Ansicht */
+function gFeed(o, ch, img){ const g = P.g, av = `<span class="fav gfav">${g.logo ? `<img src="${g.logo}" alt="">` : esc(g.a.short.slice(0, 1))}</span>`, cap = ch === 'LinkedIn' ? o.li : o.ig;
+  return ch === 'LinkedIn' ? `<div class="feed li"><div class="fh">${av}<span><b>${esc(g.a.name)}</b><small>Unternehmensseite · Entwurf</small></span></div><p class="fc gcap">${esc(cap)}</p><div class="fimg">${img}</div><div class="ff"><span>Gefällt mir</span><span>Kommentieren</span><span>Teilen</span></div></div>`
+    : `<div class="feed ig"><div class="fh">${av}<span><b>${esc(g.host.split('.')[0])}</b></span></div><div class="fimg">${img}</div><div class="ff"><span>♡</span><span>Kommentieren</span></div><p class="fc gcap"><b>${esc(g.host.split('.')[0])}</b> ${esc(cap)}</p></div>`; }
+function gTool(tool){ const g = P.g, st = g[tool], T = G_TOOLS.find(x => x[0] === tool), ex = g.b.examples.filter(x => gToolOf(x) === tool), exs = ex.length ? ex : [g.b.examples[0]].filter(Boolean);
+  const make = `<section class="card2 dump mk"><h2>${{ social:'Worüber wollt ihr posten?', flyer:'Worum geht es im Flyer?', deck:'Wofür braucht ihr die Präsentation?', sig:'Was soll unter euren E-Mails stehen?' }[tool]} <span class="lbl" style="font-size:14px">Ein Satz reicht.</span></h2><div class="mkin"><textarea class="zt" id="gtin" rows="2" placeholder="z. B. ${esc(exs[0] || '')}">${st ? esc(st.t) : ''}</textarea><button class="bb" id="gtgo" data-gt="${tool}">Erstellen</button></div>
+    ${st ? '' : `<div class="dumpf"><span class="lbl">Beispiele:</span>${exs.map(x => `<button class="ch" data-gtex="${esc(x)}">${esc(x)}</button>`).join('')}</div>`}</section>`;
+  const head = `<div class="hello"><h1>${T[1]}</h1><p class="sub">${esc(T[2])}, in der Stimme und den Farben von ${esc(g.a.short)}.</p></div>`;
+  if (!st) return `<div class="col gcol">${flashHtml()}${head}${make}</div>`;
+  const chips = `<div class="mkchips"><span class="lbl">Verstanden</span>${st.o && st.o.chips ? st.o.chips.map(c => `<span class="pl found">${esc(c)}</span>`).join('') : '<span class="pl">Einen Moment …</span>'}</div>`;
+  let body = '';
+  if (st.phase === 'make') body = `<div class="building"><span class="mklab">${G_LAB[tool]}</span>${stepsBar(G_STEPS[tool], st.step)}</div>`;
+  else if (st.phase === 'err') body = `<div class="asnote">Das hat gerade nicht geklappt. <button class="bo sm" id="gtagain" data-gt="${tool}">Nochmals</button></div>`;
+  else { const o = st.o, edit = `<div class="rgrp"><span class="lbl">Ändern</span><div class="gedit"><input id="gted" autocomplete="off" placeholder="z. B. ${{ social:'Persönlicher, mit einer Frage', flyer:'Überschrift kürzer', deck:'Eine Folie mehr zum Angebot', sig:'Freundlicher' }[tool]}" aria-label="Was soll anders sein?"><button class="bb sm" id="gtsay" data-gt="${tool}" ${st.busy ? 'disabled' : ''}>Ändern</button></div>${st.log.map(x => `<div class="glog"><span>${esc(x[0])}</span><b class="${x[2] ? 'ok' : ''}">${esc(x[1])}</b></div>`).join('')}</div><span class="okline"><i>✓</i><span>Geprüft: Stimme, Farben, Logo und Tabus aus der Matrix von ${esc(g.a.short)}</span></span>`;
+    if (tool === 'social'){ const img = sc(gPost(o, st.v, st.hook), 1080);
+      body = `<div class="res2"><div class="resl"><div class="sugtabs">${['LinkedIn','Instagram'].map(c => `<button data-gch="${c}" aria-pressed="${st.ch === c}"><i class="${CHI[c]}"></i>${c}</button>`).join('')}</div><div class="feedw">${gFeed(o, st.ch, img)}</div></div>
+       <div class="resr"><div class="rgrp"><span class="lbl">Einstieg</span>${o.hooks.map((h, i) => `<button class="ropt" data-ghook="${i}" aria-pressed="${st.hook === i}">${esc(h)}</button>`).join('')}</div>
+        <div class="rgrp"><span class="lbl">Bild</span><div class="rimgs">${[0, 1, 2].map(v => `<button data-gv="${v}" aria-pressed="${st.v === v}">${sc(gPost(o, v, st.hook), 1080)}</button>`).join('')}</div></div>${edit}
+        <div class="rgrp"><button class="bo sm" id="gtcopy" data-gt="social">Text kopieren</button></div></div></div>`; }
+    else if (tool === 'flyer') body = `<div class="res2"><div class="resl"><div class="gpaper">${sc(gFlyer(o), 1240)}</div></div><div class="resr"><div class="rgrp"><span class="lbl">Datei</span><b style="font-weight:600">${esc(o.file)}.pdf</b><span class="lbl" style="text-transform:none;letter-spacing:0">A4 · in den Farben und Schriften von ${esc(g.a.short)}</span></div>${edit}</div></div>`;
+    else if (tool === 'deck'){ const S = o.slides, k = Math.min(st.sl, S.length - 1);
+      body = `<div class="gdeck"><div class="gstage">${sc(gSlide(S[k], k, S.length), 1280)}</div><div class="gths">${S.map((x, i) => `<button class="gth" data-gsl="${i}" aria-pressed="${i === k}">${sc(gSlide(x, i, S.length), 1280)}<span>${i + 1} · ${esc(x.name || 'Folie')}</span></button>`).join('')}</div></div>
+       <div class="res2 gdr"><div class="resr" style="grid-column:1/-1"><div class="rgrp"><span class="lbl">Datei</span><b style="font-weight:600">${esc(o.file)}.pptx · ${S.length} Folien</b></div>${edit}</div></div>`; }
+    else body = `<div class="gsig"><div class="gmail"><span>Freundliche Grüsse</span><b>Vorname Nachname</b><span>Funktion · ${esc(g.a.name)}</span><span class="glink">${esc(g.host)}</span><div class="gban">${sc(gBanner(o, st.v), 1200)}</div></div>
+       <div class="resr"><div class="rgrp"><span class="lbl">Variante</span>${o.opts.map((x, i) => `<button class="ropt" data-gv="${i}" aria-pressed="${st.v === i}"><b>${esc(x[0])}</b><br><span style="color:var(--soft)">${esc(x[1])}</span></button>`).join('')}</div>${edit}</div></div>`; }
+  return `<div class="col gcol wide">${flashHtml()}${head}${make}<section class="card2">${chips}${body}</section></div>`; }
+V['g-social'] = () => gTool('social'); V['g-flyer'] = () => gTool('flyer'); V['g-deck'] = () => gTool('deck'); V['g-sig'] = () => gTool('sig');
+/* Unsere Marke */
+V['g-marke'] = () => { const g = P.g, a = g.a, b = g.b, F = GFn(), L = gMatrix();
+  const ci = `<div class="gci"><div class="gcis">${[['Primär', b.colors.primary], ['Sekundär', b.colors.secondary], ['Akzent', b.colors.accent], ['Schrift', b.colors.ink]].map(x => `<span><i style="background:${x[1]}"></i><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div>
+    <div class="gcif"><span style="font:700 34px/1.1 ${F.d}">${esc(b.fonts.display)}</span><span style="font:400 16px/1.5 ${F.b};color:var(--soft)">${esc(b.fonts.body)} für Text. ${b.fonts.found ? 'Auf der Website: ' + esc(b.fonts.found) + '.' : ''}</span></div><div class="gcil">${gLogo(40)}</div></div>`;
+  return `<div class="col gcol wide">${flashHtml()}<div class="hello"><h1>Unsere Marke</h1><p class="sub">Gelesen von ${esc(g.host)}. Matrix v1, ${gPct()} % genau. Was noch fehlt, steht bei jeder Frage.</p></div>
+   <div class="gmx">${L.map(l => `<section class="gmc ${l.id === 'aussehen' ? 'full' : ''}"><div class="gmh"><span class="lbl">${l.n} · ${esc(l.t)}</span><span class="pl ${l.st === 'Gut' ? 'found' : 'wait'}">${l.st} · ${l.pct} %</span></div>
+     ${l.id === 'aussehen' ? ci : ''}<div class="gmi">${l.items.map(x => `<div><small>${esc(x[0])}</small><span>${esc(x[1])}</span></div>`).join('')}</div>${l.need ? `<div class="gneed"><b>Braucht euch</b><span>${esc(l.need)}</span></div>` : ''}</section>`).join('')}</div></div>`; };
+function gClick(b){ const g = P.g;
+  if (b.id === 'greadgo'){ const v = (document.getElementById('gurl') || {}).value || ''; if (v.trim()) gRead(v.trim()); return true; }
+  if (b.id === 'gopen'){ location.hash = 'g-start'; return true; }
+  if (!gReady()) return false;
+  if (b.id === 'ggo'){ gGo((document.getElementById('gin') || {}).value); return true; }
+  if (b.dataset.gex){ const t = g.b.examples[+b.dataset.gex]; const i = document.getElementById('gin'); if (i) i.value = t; gGo(t); return true; }
+  if (b.dataset.gtool){ const t = (g.u && g.u.t) || ''; g.u = {}; gMake(b.dataset.gtool, t); location.hash = 'g-' + b.dataset.gtool; return true; }
+  const tool = (routeKey() || '').slice(2), st = g[tool];
+  if (b.id === 'gtgo' || b.id === 'gtagain'){ const v = b.id === 'gtagain' ? (st && st.t) : (document.getElementById('gtin') || {}).value; if (!v || !v.trim()){ const i = document.getElementById('gtin'); i && i.focus(); return true; } gMake(tool, v.trim()); render(); return true; }
+  if (b.dataset.gtex){ gMake(tool, b.dataset.gtex); render(); return true; }
+  if (!st) return false;
+  if (b.id === 'gtsay'){ const i = document.getElementById('gted'), v = i ? i.value : ''; if (i) i.value = ''; gEdit(tool, v); return true; }
+  if (b.dataset.gch){ st.ch = b.dataset.gch; render(); return true; }
+  if (b.dataset.ghook){ st.hook = +b.dataset.ghook; render(); return true; }
+  if (b.dataset.gv){ st.v = +b.dataset.gv; render(); return true; }
+  if (b.dataset.gsl){ st.sl = +b.dataset.gsl; render(); return true; }
+  if (b.id === 'gtcopy'){ const t = st.ch === 'LinkedIn' ? st.o.li : st.o.ig; try { navigator.clipboard.writeText(t); flash('Text für ' + st.ch + ' kopiert'); } catch(e){} render(); return true; }
+  return false; }
+
 function routeKey(){ const h = location.hash.slice(1) || 'start'; return h; }
 function nav(){ const r0 = routeKey(), m = matrix(), known = BLOCKS.filter(b => m.blocks[b[0]].status !== 'empty').length, nRule = BLOCKS.filter(b => m.blocks[b[0]].status === 'rule').length, oq = openQ().length, bd = cur();
   let r = r0 === 'marke' || r0 === 'medien' ? 'wissen' : r0 === 'pruefen' ? (P.as === 'gf' ? 'start' : 'freigaben') : r0; if (r0 === 'build' && bd) r = bd.kind === 'campaign' ? 'k-campaign' : bd.kind === 'guidelines' ? 'wissen' : 'k-' + bd.pieces[0];
   const NI = { start:'M3 11l9-7 9 7v9h-6v-6H9v6H3z', freigaben:'M20 6L9 17l-5-5', wissen:'M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z', team:'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.7 2.5 3 5.2' };
   const a = (id, n, cls = '', c = '') => { const d = NI[id] || (id.startsWith('k-') ? CH_ICON[id.slice(2)] : ''); return `<a href="#${id}" class="${cls}" ${r === id ? 'aria-current="page"' : ''}><span>${d ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>` : ''}${esc(n)}</span><span>${c}</span></a>`; };
   const as = P.as, chs = B().channels.filter(c => as !== 'vt' || VT_CH.includes(c[0])), cnt = B().ready ? (AP().waiting.filter(w => w.who.includes(meG())).length || '') : '';
+  document.body.classList.toggle('guest', isGR(r) && gReady());
+  if (isGR(r) && gReady()){ const gi = { 'g-start':NI.start, 'g-marke':NI.wissen, 'g-social':CH_ICON.social, 'g-flyer':CH_ICON.flyer, 'g-deck':CH_ICON.deck, 'g-sig':CH_ICON.signature };
+    const ga = (id, n, cls) => `<a href="#${id}" class="${cls || ''}" ${r === id ? 'aria-current="page"' : ''}><span>${gi[id] ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${gi[id]}"/></svg>` : ''}${esc(n)}</span></a>`;
+    setHTML(document.getElementById('nav'), ga('g-start','Start') + `<div class="ngrp">Unsere Inhalte</div>` + G_TOOLS.map(x => ga('g-' + x[0], x[1], 'sub')).join('') + `<div class="nsep"></div>` + ga('g-marke','Unsere Marke') + `<div class="nsep"></div><a href="#start" class="gback"><span>← Zurück zu megasoft</span></a>`);
+    document.getElementById('zex').style.display = 'none'; document.getElementById('newbtn').style.display = 'none'; document.getElementById('meter').style.display = 'none'; document.getElementById('bname').textContent = P.g.a.name; return; }
   document.body.classList.toggle('brand-e', isE());
   if (isE()){ setHTML(document.getElementById('nav'), a('wissen','Unsere Marke','', P.mx.ansE ? '' : 1) + `<div class="ngrp">Unsere Inhalte</div><p class="nnote">Kommen nach dem ersten Pitch. Bis dahin baut Eadem nur seine eigene Matrix.</p>`);
     document.getElementById('zex').style.display = 'none'; document.getElementById('newbtn').style.display = 'none'; document.getElementById('assel').parentElement.style.display = 'none'; document.getElementById('bname').textContent = B().name;
@@ -3296,11 +3524,15 @@ function render(force){ { const r0 = routeKey(), legacy = { inhalte:'start', stu
   if (legacy[r0]){ location.replace('#' + legacy[r0]); return; }
   if (P.brand === 'eadem' && r0 !== 'wissen'){ location.replace('#wissen'); return; }
   if (['freigaben','team','pruefen'].includes(r0)){ location.replace('#start'); return; }
+  if (isGR(r0) && r0 !== 'g-read' && !gReady()){ location.replace('#input'); return; }
+  if (r0 === 'g-read' && !P.g){ location.replace('#input'); return; }
   P.as = 'mk';
   if (P.as === 'gf' && (r0.startsWith('k-') || r0 === 'neu' || r0 === 'team')){ location.replace('#start'); return; }
   if (P.as === 'vt' && (r0 === 'freigaben' || r0 === 'pruefen' || r0 === 'team' || (r0.startsWith('k-') && !VT_CH.includes(r0.slice(2))))){ location.replace('#start'); return; } }
-  const r = routeKey(), routeChanged = force === true || render.last !== r; render.last = r; if (routeChanged){ app.classList.remove('route-in'); void app.offsetWidth; app.classList.add('route-in'); } document.body.classList.toggle('inp', r === 'input'); const html = r.startsWith('k-') ? V.k(r.slice(2)) : r === 'start' ? V.home() : (V[r] || V.home)(); if (routeChanged) app.innerHTML = html; else setHTML(app, html); nav(); fit(); wireStage(); dkWire(); flWire(); wsWire(); nlWire(); renderTech(); uKick(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit); }
+  const r = routeKey(), routeChanged = force === true || render.last !== r; render.last = r; if (routeChanged){ app.classList.remove('route-in'); void app.offsetWidth; app.classList.add('route-in'); } document.body.classList.toggle('inp', r === 'input' || r === 'g-read'); const html = r.startsWith('k-') ? V.k(r.slice(2)) : r === 'start' ? V.home() : (V[r] || V.home)(); if (routeChanged) app.innerHTML = html; else setHTML(app, html); nav(); fit(); wireStage(); dkWire(); flWire(); wsWire(); nlWire(); renderTech(); uKick(); requestAnimationFrame(fit); if (document.fonts) document.fonts.ready.then(fit); }
+if (gReady()) gFonts();
 new ResizeObserver(() => fit()).observe(app);
+app.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return; const m = { gin:'ggo', gtin:'gtgo', gted:'gtsay', gurl:'greadgo' }[e.target.id]; if (!m) return; e.preventDefault(); const b = document.getElementById(m); b && b.click(); });
 document.addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); if (P.as === 'gf' || !B().ready) return; P.u = { t:'', ch:null, unsure:false }; location.hash = 'neu'; setTimeout(() => { const i = document.getElementById('uin'); i && i.focus(); }, 120); } });
 window.addEventListener('hashchange', () => { if (location.hash === '#wissen' && render.last !== 'marke') P.mx.open = null; P.view = null; render(); window.scrollTo(0, 0); });
 
@@ -3337,7 +3569,7 @@ app.addEventListener('drop', e => { const w = e.target.closest && e.target.close
 app.addEventListener('dragover', e => { if (e.target.id === 'nlin') e.preventDefault(); });
 app.addEventListener('drop', e => { if (e.target.id !== 'nlin') return; e.preventDefault(); const fs = [...(e.dataTransfer.files || [])].map(f => f.name); if (fs.length) nlAdd('Datei: ' + fs.join(', ')); });
 app.addEventListener('submit', e => { if (e.target.id === 'ask'){ e.preventDefault(); const v = document.getElementById('askin').value.trim(), f = document.getElementById('askfmt').value; if (!v && !f) return; let k, pc; if (f){ k = ['newsletter','signature','flyer'].includes(f) ? 'mailprint' : f === 'landingpage' ? 'campaign' : f; pc = k === 'mailprint' ? f : null; } else [k, pc] = route2(v); if (k === 'guidelines'){ location.hash = 'marke'; return; } start(k, pc, v || null); } });
-app.addEventListener('click', e => { const b = e.target.closest('button, [data-close], [data-sigsel]'); if (!b) return; const bd = cur();
+app.addEventListener('click', e => { const b = e.target.closest('button, [data-close], [data-sigsel]'); if (!b) return; if (isGR(routeKey()) && gClick(b)) return; const bd = cur();
   if (b.dataset.close){ e.stopPropagation(); P.builds = P.builds.filter(x => x.id !== b.dataset.close); if (P.active === b.dataset.close) P.active = null; render(); return; }
   if (b.id === 'skip'){ skipInput(); return; }
   { const need = { ugo:['uin','Schreibt kurz, was ihr braucht. Ein Satz reicht.'], socmake:['socin','Schreibt kurz, worüber ihr posten wollt.'], nladd:['nlin','Schreibt rein, was in den Newsletter soll. Stichworte reichen.'], cpgo:['cpin','Schreibt kurz, worum es beim Anlass geht.'], siggo:['sigin','Schreibt kurz, worum es im Banner gehen soll.'], dkgo:['dkin','Schreibt kurz, wofür ihr die Präsentation braucht.'], flgo:['flin','Schreibt kurz, worum es im Flyer geht.'], wsgo:['wsin','Schreibt kurz, was auf die Website soll.'], cpsay:['cpq','Schreibt, was anders sein soll.'], dksay:['dkq','Schreibt, was an der Folie anders sein soll.'], flsay:['flq','Schreibt, was am Flyer anders sein soll.'], wssay:['wsq','Schreibt, was an der Seite anders sein soll.'], flsetdate:['fldate','Tragt das Datum ein, z. B. 21. Januar, 10 Uhr.'], sigdates:[document.getElementById('sigfrom') && !document.getElementById('sigfrom').value.trim() ? 'sigfrom' : 'sigto','Tragt ein, von wann bis wann das Banner laufen soll.'], wssetdate:['wsdate','Tragt das Datum ein.'], aprinvite:['aprmail','Tragt eine E-Mail-Adresse ein.'], mxsend:['mxmail','Tragt die E-Mail-Adresse des Partners ein.'] }[b.id] || (b.dataset.wsfix === 'datum' ? ['fixdate','Tragt das Datum des Workshops ein.'] : b.dataset.aprwish ? ['aprwish-' + b.dataset.aprwish, 'Schreibt kurz, was anders sein soll.'] : null);
@@ -3575,7 +3807,7 @@ app.addEventListener('click', e => { const b = e.target.closest('button, [data-c
   if (b.dataset.pipego !== undefined){ const x = PIPE.items[+b.dataset.pipego]; if (x.say) uGo(x.say, x.ch); else location.hash = (x.go || '#k-' + x.ch).slice(1); return; }
   if (b.dataset.srcpick){ const r = srcParse(b.dataset.srcpick); if (r && !P.srcs.some(x => x.url === r.url)){ P.srcs.push(r); srcSave(); const el = document.getElementById('insrc'); if (el) el.value = ''; render(); } setTimeout(() => { const i = document.getElementById('insrc'); i && i.focus(); }, 30); return; }
   if (b.dataset.srcdel !== undefined){ P.srcs.splice(+b.dataset.srcdel, 1); srcSave(); render(); setTimeout(() => { const i = document.getElementById('insrc'); i && i.focus(); }, 30); return; }
-  if (b.id === 'inread'){ const pend = document.getElementById('insrc'); if (pend && pend.value.trim()) srcAdd(true); if (!P.srcs.length) return; P.inp = { step:'read' }; render(); window.scrollTo({ top:0 }); clearTimeout(P.readT); P.readT = setTimeout(finishRead, (readEnd() + 2) * 1000); return; }
+  if (b.id === 'inread'){ const pend = document.getElementById('insrc'); if (pend && pend.value.trim()) srcAdd(true); if (!P.srcs.length) return; { const w = P.srcs.find(x => x.kind === 'web'); if (w && !isMsHost(w.label) && AI.on){ gRead(w.url); return; } } P.inp = { step:'read' }; render(); window.scrollTo({ top:0 }); clearTimeout(P.readT); P.readT = setTimeout(finishRead, (readEnd() + 2) * 1000); return; }
   if (b.id === 'inopen'){ clearTimeout(P.readT); finishRead(); return; }
   if (b.id === 'indone'){ finishDefaults(); S.version++; store('eadem_skip', '1'); P.flash = 'Willkommen. Eure Guidelines stehen'; location.hash = 'start'; return; }
   if (b.dataset.chnew){ const f = b.dataset.chnew; P.wiz = { step:2, kind:f === 'campaign' ? 'campaign' : KOF[f], piece:chPiece(f), occ:'ninja', lead:0, from:f }; location.hash = 'neu'; return; }
