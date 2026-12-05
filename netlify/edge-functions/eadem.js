@@ -101,6 +101,30 @@ Antworte nur mit JSON: {"l":"","h":"","s":"","items":[["",""]],"answer":""} (Fel
       const it = pairs(o.items); if (it.length === n && n) out.items = it.map(x => [s(x[0], 70), s(x[1], 160)]);
       return out; }
   },
+  deck_edit: {
+    model: MODEL, max: 3200, ms: 36000,
+    sys: `${MARKE}
+
+Aufgabe: Eine megasoft-Präsentation wird nach einer Anweisung geändert. Layout und Gestaltung bleiben fest, du änderst nur Texte.
+Du bekommst alle Folien als JSON: i = Nummer (ab 1), type, l = Dachzeile, h = Überschrift, s = Unterzeile, items = Punkte [Titel, Text]. cur ist die Folie, die gerade offen ist.
+Welche Folien betroffen sind:
+- Nennt die Anweisung eine Folie («Folie 3», «die Agenda», «die letzte Folie»), ändere diese.
+- Sagt sie «alle», «überall» oder betrifft die ganze Präsentation (Ton, Sprache, Zielgruppe, kürzer insgesamt), ändere alle betroffenen Folien.
+- Sonst ändere die offene Folie cur.
+Regeln: items nur mit derselben Anzahl wie vorher. Eine Aussage pro Folie, kurze Sätze. Keine erfundenen Zahlen.
+Verlangt die Anweisung eine neue Folie mit Inhalt, gib add zurück: {"after": Nummer der Folie davor, "name": Kurzname max. 18 Zeichen, "l": Dachzeile max. 30, "h": Überschrift max. 60, "p": genau 3 Punkte [Titel max. 24, Text max. 90]}. Sonst add: null.
+Folien löschen, verschieben, Farben oder Fotos: ändere nichts, sag in answer kurz, wie es geht (Folie links ziehen oder löschen, «Foto dazu», «Als Balkendiagramm»).
+answer: ein Satz, was sich geändert hat, ohne «ich», mit Foliennummer wenn nicht die offene Folie (z. B. "Folie 3 hat jetzt eine Frage als Überschrift.").
+Antworte nur mit JSON: {"changes":[{"i":1,"l":"","h":"","s":"","items":[["",""]]}],"add":null,"answer":""} (pro Folie nur geänderte Felder).`,
+    user: d => `Präsentation: ${JSON.stringify(d.deck || {}).slice(0, 7000)}\nAnweisung: «${d.text}»`,
+    check: (o, d) => { const sl = ((d.deck || {}).slides) || [], out = { changes: [], add: null, answer: s(o.answer, 220) };
+      for (const c of Array.isArray(o.changes) ? o.changes : []){ const S = sl.find(x => x.i === +c.i); if (!S) continue; const ch = { i: S.i };
+        for (const k of ['l','h','s']) if (typeof c[k] === 'string' && c[k].trim()) ch[k] = s(c[k], k === 'h' ? 110 : 160);
+        const it = pairs(c.items), n = Array.isArray(S.items) ? S.items.length : 0; if (n && it.length === n) ch.items = it.map(x => [s(x[0], 70), s(x[1], 160)]);
+        if (Object.keys(ch).length > 1) out.changes.push(ch); }
+      const a = o.add; if (a && typeof a === 'object'){ const p = pairs(a.p).slice(0, 3).map(x => [s(x[0], 30), s(x[1], 110)]); if (p.length === 3 && s(a.h, 70)) out.add = { after: +a.after || sl.length, name: s(a.name, 20) || 'Neue Folie', l: s(a.l, 34), h: s(a.h, 70), p }; }
+      return out; }
+  },
   flyer: {
     model: MODEL, max: 3000,
     sys: `${MARKE}
