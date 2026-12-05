@@ -93,7 +93,7 @@ Antworte nur mit JSON: {"opts":[["Text","Ton"],["Text","Ton"],["Text","Ton"]],"k
 Aufgabe: Eine Folie einer megasoft-Präsentation wird nach einer Anweisung geändert. Layout und Gestaltung bleiben fest, du änderst nur Texte.
 Du bekommst die Folie als JSON (l = Dachzeile, h = Überschrift, s = Unterzeile, items = Punkte [Titel, Text]). Gib nur die Felder zurück, die sich ändern. items nur mit derselben Anzahl wie vorher. Eine Aussage pro Folie, kurze Sätze.
 Dazu answer: ein Satz, was du geändert hast, in der Wir-Form ohne «ich» (z. B. "Die Überschrift ist jetzt eine Frage.").
-Setze jede Anweisung um, die Text betrifft: Inhalt, Ton, Länge, Fokus, Zielgruppe, Sprache, mehr oder weniger Fachbegriffe. Ändere dafür ruhig mehrere Felder. Nur wenn die Anweisung wirklich nichts mit Text zu tun hat (z. B. Farbe ändern), ändere nichts und sag in answer kurz, wie es geht: Diagramm, Foto, kürzer oder neue Folie gehen direkt.
+Setze jede Anweisung um, die Text betrifft: Inhalt, Ton, Länge, Fokus, Zielgruppe, Sprache, mehr oder weniger Fachbegriffe. Ändere dafür ruhig mehrere Felder. Nur wenn die Anweisung wirklich nichts mit Text zu tun hat, ändere nichts. Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte und Inhalte lassen sich ändern.» Erfinde nie Bereiche, Knöpfe oder Funktionen, und behaupte keine Änderung, die nicht in deiner Antwort steht.
 Antworte nur mit JSON: {"l":"","h":"","s":"","items":[["",""]],"answer":""} (Felder ohne Änderung weglassen).`,
     user: d => `Folie: ${JSON.stringify(d.slide).slice(0, 2500)}\nAnweisung: «${d.text}»`,
     check: (o, d) => { const n = (d.slide && Array.isArray(d.slide.items)) ? d.slide.items.length : 0; const out = { answer: s(o.answer, 200) || 'Die Folie ist angepasst.' };
@@ -113,7 +113,8 @@ Welche Folien betroffen sind:
 - Sonst ändere die offene Folie cur.
 Regeln: items nur mit derselben Anzahl wie vorher. Eine Aussage pro Folie, kurze Sätze. Keine erfundenen Zahlen.
 Verlangt die Anweisung eine neue Folie mit Inhalt, gib add zurück: {"after": Nummer der Folie davor, "name": Kurzname max. 18 Zeichen, "l": Dachzeile max. 30, "h": Überschrift max. 60, "p": genau 3 Punkte [Titel max. 24, Text max. 90]}. Sonst add: null.
-Folien löschen, verschieben, Farben oder Fotos: ändere nichts, sag in answer kurz, wie es geht (Folie links ziehen oder löschen, «Foto dazu», «Als Balkendiagramm»).
+Folien löschen oder verschieben: ändere nichts, answer: «Folien zieht ihr links in der Übersicht an eine andere Stelle, löschen geht direkt auf der Folie.» Fotos: ändere nichts, answer: «Mit «Foto dazu» kommt ein Foto auf die Folie.»
+Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte und Inhalte lassen sich ändern.» Erfinde nie Bereiche, Knöpfe oder Funktionen, und behaupte keine Änderung, die nicht in deiner Antwort steht.
 answer: ein Satz, was sich geändert hat, ohne «ich», mit Foliennummer wenn nicht die offene Folie (z. B. "Folie 3 hat jetzt eine Frage als Überschrift.").
 Antworte nur mit JSON: {"changes":[{"i":1,"l":"","h":"","s":"","items":[["",""]]}],"add":null,"answer":""} (pro Folie nur geänderte Felder).`,
     user: d => `Präsentation: ${JSON.stringify(d.deck || {}).slice(0, 7000)}\nAnweisung: «${d.text}»`,
@@ -152,6 +153,7 @@ Antworte nur mit JSON mit genau diesen Feldern.`,
 Aufgabe: Ein bestehender megasoft-Flyer wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
 Du bekommst den Flyer als JSON im selben Format, das du zurückgibst: label, file, chips, head {l,h,s}, points {l,p}, list {l,p} oder null, fact {big,t} oder null, small oder null, cta {h}, link.
 Ändere nur, was die Anweisung verlangt, alles andere bleibt wörtlich gleich. Gleiche Längenregeln: Überschrift max. 60 Zeichen, Punkte 3 oder 6, keine erfundenen Zahlen, link nur aus: ${LINKS.join(', ')}.
+Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte und Inhalte lassen sich ändern.» Erfinde nie Bereiche, Knöpfe oder Funktionen, und behaupte keine Änderung, die nicht in deiner Antwort steht.
 Dazu answer: ein Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt kürzer.").
 Antworte nur mit JSON: der vollständige Flyer plus "answer".`,
     user: d => `Flyer: ${JSON.stringify(d.flyer || {}).slice(0, 4000)}\nAnweisung: «${d.text}»`,
@@ -188,6 +190,7 @@ Antworte nur mit JSON mit genau diesen Feldern.`,
 Aufgabe: Eine bestehende megasoft-Landingpage wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
 Du bekommst die Seite als JSON: lead (die Überschrift), label, sub, nlab, nutzen, offer, end.
 Ändere nur, was die Anweisung verlangt, alles andere bleibt wörtlich gleich. Gleiche Längen: lead max. 60 Zeichen, sub max. 160, nutzen genau 3 Punkte ["Titel max. 24","Text max. 110"]. Keine erfundenen Zahlen.
+Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte und Inhalte lassen sich ändern.» Erfinde nie Bereiche, Knöpfe oder Funktionen, und behaupte keine Änderung, die nicht in deiner Antwort steht.
 Dazu answer: ein Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt eine Frage.").
 Antworte nur mit JSON: {"lead":"","label":"","sub":"","nlab":"","nutzen":[],"offer":null,"end":"","answer":""}`,
     user: d => `Seite: ${JSON.stringify(d.page || {}).slice(0, 3000)}\nAnweisung: «${d.text}»`,
