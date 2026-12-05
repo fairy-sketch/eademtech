@@ -400,7 +400,10 @@ export default async (req) => {
   if (!T) return json(400, { ok: false });
   if (d.doc != null && (typeof d.doc !== 'string' || d.doc.length > 8000)) return json(400, { ok: false });
   if ((d.site && JSON.stringify(d.site).length > 40000) || (d.brand && String(d.brand).length > 5000) || (d.prev && String(d.prev).length > 5000)) return json(400, { ok: false });
-  const sysText = typeof T.sys === 'function' ? T.sys(d) : T.sys;
+  let sysText = typeof T.sys === 'function' ? T.sys(d) : T.sys;
+  const gb = TASKS[task] && typeof d.brand === 'string' && d.brand.trim() ? { name: s(d.gname, 60) || 'das Unternehmen', host: s(d.ghost, 80).replace(/[^\w.-]/g, '') || 'website' } : null;
+  if (gb){ sysText = sysText.replace(MARKE, `Du schreibst für ${gb.name} (${gb.host}). Grundlage ist die Marken-Matrix, die Eadem von der Website gelesen hat:\n${String(d.brand).slice(0, 4500)}\nSCHREIBREGELN: Klingt wie die Marke laut Matrix. Kurze Sätze, Nutzen zuerst. Keine Gedankenstriche, stattdessen Punkt oder Doppelpunkt. Anrede laut Matrix.\nTABU: Keine erfundenen Zahlen, Preise, Daten, Personen oder Kundenzitate. Was nicht in der Eingabe, im Dokument oder in der Matrix steht, wird nicht behauptet.`)
+    .replace(/megasoft-Newsletter/g, 'Newsletter von ' + gb.name).replace(/megasoft\.de\/[\w\/-]*/g, gb.host).replace(/megasoft\.de/g, gb.host).replace(/megasoft-Landingpage/g, 'Landingpage von ' + gb.name).replace(/\bmegasoft\b/g, gb.name); }
 
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.ms || (T.max > 2500 ? 30000 : 15000));
   try {
@@ -416,6 +419,7 @@ export default async (req) => {
     const m = txt.match(/\{[\s\S]*\}/); if (!m) return json(502, { ok: false, error: 'no_json', stop: res.stop_reason, types: (res.content || []).map(c => c.type), head: txt.slice(0, 200) });
     let o; try { o = JSON.parse(m[0]); } catch { return json(502, { ok: false, error: 'bad_json', stop: res.stop_reason, tail: txt.slice(-160) }); }
     const out = T.check(o, d); if (!out) return json(502, { ok: false, error: 'incomplete' });
+    if (gb && out && typeof out.link === 'string') out.link = gb.host;
     return json(200, { ok: true, out });
   } catch (e) {
     return json(504, { ok: false, error: 'timeout' });
