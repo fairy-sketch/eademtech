@@ -237,7 +237,7 @@ function colorsOf(css, theme){ const cnt = new Map(), add = (h, w) => { h = hexN
   const all = [...cnt.entries()].sort((a, b) => b[1] - a[1]);
   return { chroma: all.filter(([h]) => { const c = hsl(h); return c.s > .22 && c.l > .08 && c.l < .92; }).slice(0, 8), neutral: all.filter(([h]) => { const c = hsl(h); return !(c.s > .22 && c.l > .08 && c.l < .92); }).slice(0, 5) }; }
 function fontsOf(css){ const cnt = new Map(), skip = /^(inherit|initial|unset|sans-serif|serif|monospace|system-ui|-apple-system|blinkmacsystemfont|segoe ui|helvetica neue|helvetica|arial|var\(|ui-|apple color emoji|segoe ui emoji|noto color emoji|emoji|icons?|fontawesome|font awesome|material)/i;
-  for (const m of css.matchAll(/font-family\s*:\s*([^;}{]+)/gi)){ const f = m[1].split(',')[0].replace(/["']/g, '').replace(/!important/, '').trim(); if (f && f.length < 40 && !skip.test(f)) cnt.set(f, (cnt.get(f) || 0) + 1); }
+  for (const m of css.matchAll(/font-family\s*:\s*([^;}{]+)/gi)){ const f = m[1].split(',')[0].replace(/["']/g, '').replace(/!important/, '').trim(); if (f && f.length < 40 && !skip.test(f) && !/icon|videojs|^__|swiper|slick|glyph/i.test(f)) cnt.set(f, (cnt.get(f) || 0) + 1); }
   return [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0]); }
 function b64(u8){ let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); }
 async function logoOf(h, base){ const cands = [];
