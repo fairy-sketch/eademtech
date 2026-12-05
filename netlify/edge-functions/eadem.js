@@ -93,7 +93,7 @@ Antworte nur mit JSON: {"opts":[["Text","Ton"],["Text","Ton"],["Text","Ton"]],"k
 Aufgabe: Eine Folie einer megasoft-Präsentation wird nach einer Anweisung geändert. Layout und Gestaltung bleiben fest, du änderst nur Texte.
 Du bekommst die Folie als JSON (l = Dachzeile, h = Überschrift, s = Unterzeile, items = Punkte [Titel, Text]). Gib nur die Felder zurück, die sich ändern. items nur mit derselben Anzahl wie vorher. Eine Aussage pro Folie, kurze Sätze.
 Dazu answer: ein Satz, was du geändert hast, in der Wir-Form ohne «ich» (z. B. "Die Überschrift ist jetzt eine Frage.").
-Wenn die Anweisung nichts mit Text zu tun hat oder nicht umsetzbar ist, ändere nichts und erkläre es in answer.
+Setze jede Anweisung um, die Text betrifft: Inhalt, Ton, Länge, Fokus, Zielgruppe, Sprache, mehr oder weniger Fachbegriffe. Ändere dafür ruhig mehrere Felder. Nur wenn die Anweisung wirklich nichts mit Text zu tun hat (z. B. Farbe ändern), ändere nichts und sag in answer kurz, wie es geht: Diagramm, Foto, kürzer oder neue Folie gehen direkt.
 Antworte nur mit JSON: {"l":"","h":"","s":"","items":[["",""]],"answer":""} (Felder ohne Änderung weglassen).`,
     user: d => `Folie: ${JSON.stringify(d.slide).slice(0, 2500)}\nAnweisung: «${d.text}»`,
     check: (o, d) => { const n = (d.slide && Array.isArray(d.slide.items)) ? d.slide.items.length : 0; const out = { answer: s(o.answer, 200) || 'Die Folie ist angepasst.' };

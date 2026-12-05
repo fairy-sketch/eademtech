@@ -2314,7 +2314,7 @@ function dkFill(k, q){ const c = P.dk, l = q.toLowerCase(), X = c.extra[k], base
   if (/agenda|inhalt/.test(l)){ Object.assign(X, base, { type:'agenda', auto:true, name:'Agenda', l:'Agenda', h:'Worum es heute geht', p:[] }); return 'Die Agenda kommt aus euren Folien und passt sich an, wenn ihr welche verschiebt.'; }
   const photo = /foto|bild/.test(l), txt = q.replace(/^(eine?|ein satz mit foto|folie|mit|über|zu)\s+/i, '').replace(/[.!]$/, '');
   Object.assign(X, base, { type:'statement', name:'Aussage', l:'Kernaussage', h:photo ? 'Ein Satz, der hängen bleibt.' : txt.charAt(0).toUpperCase() + txt.slice(1), s:photo ? 'Klickt hinein und schreibt eure Aussage.' : 'Klickt hinein, um den Satz anzupassen.' });
-  if (photo) c.pick = true; return photo ? 'Eine Folie mit einer grossen Aussage. Wählt rechts ein Foto, es wird passend gesetzt.' : 'Ich habe daraus eine Folie mit einer klaren Aussage gemacht. Im echten Produkt steht hier der Satz in eurer Stimme.'; }
+  if (photo) c.pick = true; return photo ? 'Eine Folie mit einer grossen Aussage. Wählt rechts ein Foto, es wird passend gesetzt.' : 'Ich habe daraus eine Folie mit einer klaren Aussage gemacht.'; }
 const FAQ = { ninja:['Was kostet NinjaOne für 200 Geräte?','Wie lange dauert die Einrichtung?','Was passiert mit unseren bisherigen Tools?'], identity:['Wie lange dauert der Quick-Check?','Wer aus unserem Team muss dabei sein?','Was passiert mit den Ergebnissen?'], health:['Welche Systeme werden geprüft?','Stört der Test den laufenden Betrieb?','Wer sieht den Bericht?'], lizenz:['Was passiert mit ungenutzten Lizenzen?','Wann laufen unsere Verträge aus?','Wie oft schauen wir gemeinsam drauf?'] };
 function dkProposals(k){ const c = P.dk, D = DK(), on = c.order.filter(x => !c.off[x]), defs = on.map(x => dkDef(x) || {}), out = [];
   const find = t => on.find(x => (dkDef(x) || {}).type === t), has = n => defs.some(d => d.name === n), contact = find('contact'), title = find('title');
@@ -2332,23 +2332,26 @@ function dkPropThumb(pr){ const c = P.dk, id = '__p'; c.extra[id] = Object.assig
 function dkSay(q){ const c = P.dk, on = c.order.filter(x => !c.off[x]), k = on[Math.min(c.cur, on.length - 1)], S = dkDef(k), l = q.toLowerCase(); let a;
   if (NEWREQ(l, 'präsentation|folien|deck|vortrag')){ const qi = document.getElementById('dkq'); if (qi) qi.value = ''; dkStart(q); return; }
   if (S && S.type === 'empty'){ a = dkFill(k, q); c.log = [[q, a]].concat(c.log).slice(0, 4); dkShow(); const qi = document.getElementById('dkq'); if (qi) qi.value = ''; return; }
-  if (/neue folie|folie danach|ergänz|zusätzlich/.test(l)){ const id = 'x' + (++c.n), line = /verlauf|monat|entwicklung|linie|quartal/.test(l);
+  if (/neue folie|folie danach|folie dazu|weitere folie/.test(l) && !/text|überschrift|titel/.test(l)){ const id = 'x' + (++c.n), line = /verlauf|monat|entwicklung|linie|quartal/.test(l);
     c.extra[id] = { id, type:'chart', name:line ? 'Verlauf' : 'Vergleich', l:'Im Vergleich', h:line ? 'Entwicklung über die Zeit' : 'Vorher und nachher', kind:line ? 'line' : 'bar', src:'Beispielwerte, vor dem Termin mit echten Zahlen füllen', n:'Die Werte sind Beispielwerte. Vor dem Termin mit echten Zahlen füllen.' };
     c.cv[id] = line ? [['Jan.','40'],['Feb.','28'],['März','15'],['Apr.','6']] : [['Vorher','40',''],['Nachher','6','']];
     c.order.splice(c.order.indexOf(k) + 1, 0, id); c.cur = on.indexOf(k) + 1; c.data = true; a = 'Neue Folie nach «' + dkName(k) + '» mit einem ' + (line ? 'Liniendiagramm' : 'Balkendiagramm') + ' in euren Farben. Die Werte sind Beispielwerte, tragt sie hier unten ein.'; }
-  else if (/diagramm|grafik|chart|balken|graph|linie/.test(l)){ const kind = /linie|verlauf/.test(l) ? 'line' : 'bar';
+  else if (/diagramm|chart|\bgrafik\b/.test(l)){ const kind = /linie|verlauf/.test(l) ? 'line' : 'bar';
     if (dkVals(k)){ c.kind[k] = kind; a = 'Jetzt als ' + (kind === 'line' ? 'Liniendiagramm' : 'Balkendiagramm') + ', in euren Farben.'; }
     else if (S && S.type === 'numbers'){ c.cv[k] = S.p.map(p => [p[3] || p[2], p[0], ' ' + p[1]]); c.kind[k] = kind; c.data = true; a = 'Die Zahlen stehen jetzt als ' + (kind === 'line' ? 'Liniendiagramm' : 'Balkendiagramm') + ' da, in euren Farben. Die Quelle bleibt sichtbar.'; }
     else return dkSay('neue folie mit vergleich'); }
-  else if (/foto|bild|porträt|portrait/.test(l)){ c.pick = true; a = 'Wählt ein Foto aus eurer Bibliothek oder ladet eins hoch. Es sitzt so, dass Text und Logo lesbar bleiben.'; }
-  else if (/kürzer|weniger text|knapper/.test(l)){ c.short[k] = true; a = '«' + dkName(k) + '» ist jetzt kürzer: nur noch die Kernaussagen.'; }
-  else if (/daten|werte|bearbeiten/.test(l)){ c.data = true; a = dkVals(k) ? 'Die Werte stehen hier unten zum Bearbeiten.' : 'Diese Folie hat noch kein Diagramm. Sagt «Als Balkendiagramm» oder «Neue Folie danach».'; }
-  else if (AI.on && S){ const E = c.ed[k] || {}, val = (slot, d) => E[slot] != null ? E[slot] : d, items = S.type === 'points' && Array.isArray(S.p) ? S.p.map((x, i) => [val('p' + i, x[0]), val('d' + i, x[1])]) : [];
+  else if (/\bfoto|\bbild\b|\bbilder\b|porträt|portrait/.test(l)){ c.pick = true; a = 'Wählt ein Foto aus eurer Bibliothek oder ladet eins hoch. Es sitzt so, dass Text und Logo lesbar bleiben.'; }
+  else if (/^(kürzer|weniger text|knapper)\b/.test(l.trim())){ c.short[k] = true; a = '«' + dkName(k) + '» ist jetzt kürzer: nur noch die Kernaussagen.'; }
+  else if (/^(daten|werte)( bearbeiten)?$/.test(l.trim())){ c.data = true; a = dkVals(k) ? 'Die Werte stehen hier unten zum Bearbeiten.' : 'Diese Folie hat noch kein Diagramm. Sagt «Als Balkendiagramm» oder «Neue Folie danach».'; }
+  else if (AI.on && S){ const E = c.ed[k] || {}, val = (slot, d) => E[slot] != null ? E[slot] : d, isA = S.type === 'agenda' && !S.auto && Array.isArray(S.p), isN = S.type === 'numbers' && Array.isArray(S.p);
+    const items = S.type === 'points' && Array.isArray(S.p) ? S.p.map((x, i) => [val('p' + i, x[0]), val('d' + i, x[1])]) : isA ? S.p.map((x, i) => [val('a' + i, x), '']) : isN ? S.p.map((x, i) => [val('d' + i, x[2]), '']) : [];
     const slide = { type:S.type, l:val('l', S.l || ''), h:val('h', S.h || ''), s:val('s', S.s || ''), items }, entry = [q, 'Einen Moment …']; c.log = [entry].concat(c.log).slice(0, 4); dkShow(); const qi = document.getElementById('dkq'); if (qi) qi.value = '';
     ai('deck', { text:q, slide }).then(o => { if (!o){ entry[1] = 'Das hat gerade nicht geklappt. Versucht es mit «Kürzer», «Als Balkendiagramm» oder «Foto dazu».'; dkShow(); return; }
-      const ed = c.ed[k] = c.ed[k] || {}; for (const f of ['l','h','s']) if (o[f]) ed[f] = o[f]; if (o.items) o.items.forEach((x, i) => { if (x[0]) ed['p' + i] = x[0]; if (x[1]) ed['d' + i] = x[1]; });
-      if (o.items || o.h || o.s) c.short[k] = false; entry[1] = o.answer; dkShow(); }); return; }
-  else a = 'Verstanden. Im echten Produkt wird die Folie danach umgeschrieben, in eurer Stimme und mit euren Regeln. Im Prototyp funktionieren schon: Diagramm, Foto, kürzer, neue Folie, Werte bearbeiten.';
+      const ed = c.ed[k] = c.ed[k] || {}, before = JSON.stringify(ed); if (S.type === 'contact' && o.h) ed.h = o.h; for (const f of ['l','h','s']) if (o[f]) ed[f] = o[f];
+      if (o.items) o.items.forEach((x, i) => { if (isA){ if (x[0]) ed['a' + i] = x[0]; } else if (isN){ if (x[0]) ed['d' + i] = x[0]; } else { if (x[0]) ed['p' + i] = x[0]; if (x[1]) ed['d' + i] = x[1]; } });
+      const changed = JSON.stringify(ed) !== before; if (changed && (o.items || o.h || o.s)) c.short[k] = false;
+      entry[1] = changed ? '✓ ' + o.answer : o.answer; dkShow(); }); return; }
+  else a = 'Direkt gehen: Diagramm, Foto, kürzer, neue Folie, Werte bearbeiten. Oder klickt in den Text der Folie und schreibt.';
   c.log = [[q, a]].concat(c.log).slice(0, 4); dkShow(); const qi = document.getElementById('dkq'); if (qi) qi.value = ''; }
 function dkRun(){ const c = P.dk, L = ['Gliederung','Texte','Folien','Markencheck']; const go = () => { if (c.phase !== 'make' || c.step >= 5) return; if (c.step === 4 && c.aiP && !c.aiWaited){ c.aiWaited = true; aiCreep(); c.aiP.then(go); return; } c.step++; if (c.step < 5 && tickSteps(L, c.step - 1)) setTimeout(go, 440); else if (c.step < 5){ render(); setTimeout(go, 440); } else setTimeout(() => { c.phase = 'edit'; c.cur = 0; flash('Die Präsentation steht · geprüft'); render(true); window.scrollTo(0, 0); }, 450); }; setTimeout(go, 200); }
 function dkShow(){ render(); const m = document.querySelector('#dkmain .sc'); if (m){ m.classList.remove('swap'); void m.offsetWidth; m.classList.add('swap'); } const t = document.querySelector('.dkth.on'); if (t) t.scrollIntoView({ block:'nearest', inline:'nearest', behavior:'smooth' }); }
@@ -2444,14 +2447,14 @@ function flJSON(){ const c = P.fl, F = FL(), E = c.ed, v = (id, slot, d) => E[id
   return o; }
 function flSay(q){ const c = P.fl, l = q.toLowerCase(); let a;
   if (NEWREQ(l, 'flyer|datenblatt|einladung|handout')){ const qi = document.getElementById('flq'); if (qi) qi.value = ''; flStart(q); return; }
-  if (/foto|bild/.test(l)){ c.pick = true; a = 'Wählt ein Foto. Es sitzt rechts im Kopf und läuft in euer Blau aus, damit der Titel lesbar bleibt.'; }
-  else if (/qr/.test(l)){ c.qr = !c.qr; a = c.qr ? 'QR-Code im Abschluss eingefügt. Er führt auf ' + FL().secs.find(s => s.type === 'cta').link + '.' : 'QR-Code entfernt, der Link bleibt.'; }
-  else if (/kürzer|knapper|weniger/.test(l)){ c.short = !c.short; a = c.short ? 'Kürzer: nur noch die Überschriften, die Erklärungen sind weg. Passt jetzt sicher auf eine Seite.' : 'Wieder mit Erklärungen.'; }
-  else if (/datum|termin|wann/.test(l) && FL().ask){ a = 'Tragt das Datum oben im gelben Feld ein, dann steht es sofort im Flyer.'; }
+  if (/\bfoto|\bbild\b|\bbilder\b/.test(l)){ c.pick = true; a = 'Wählt ein Foto. Es sitzt rechts im Kopf und läuft in euer Blau aus, damit der Titel lesbar bleibt.'; }
+  else if (/\bqr\b|qr-code/.test(l)){ c.qr = !c.qr; a = c.qr ? 'QR-Code im Abschluss eingefügt. Er führt auf ' + FL().secs.find(s => s.type === 'cta').link + '.' : 'QR-Code entfernt, der Link bleibt.'; }
+  else if (/^(kürzer|knapper|weniger text)\b/.test(l.trim())){ c.short = !c.short; a = c.short ? 'Kürzer: nur noch die Überschriften, die Erklärungen sind weg. Passt jetzt sicher auf eine Seite.' : 'Wieder mit Erklärungen.'; }
+  else if (/^(datum|termin|wann)\b/.test(l.trim()) && FL().ask){ a = 'Tragt das Datum oben im gelben Feld ein, dann steht es sofort im Flyer.'; }
   else if (AI.on){ const entry = [q, 'Einen Moment …'], t0 = c.text; c.log = [entry].concat(c.log).slice(0, 4); render(); const qi = document.getElementById('flq'); if (qi) qi.value = '';
     ai('flyer_edit', { text:q, flyer:flJSON() }, 40000).then(o => { if (P.fl.text !== t0) return; if (!o){ entry[1] = 'Das hat gerade nicht geklappt. Versucht es mit «Foto dazu», «QR-Code dazu» oder «Kürzer».'; render(); return; }
       FLY.ai = flBuild(o, t0); c.id = 'ai'; c.order = FLY.ai.secs.map(x => x.id); c.ed = {}; c.off = {}; entry[1] = o.answer; render(); }); return; }
-  else a = 'Verstanden. Im echten Produkt wird der Flyer danach umgeschrieben, in eurer Stimme und nur mit belegten Aussagen. Im Prototyp funktionieren schon: Foto, QR-Code, kürzer.';
+  else a = 'Direkt gehen: Foto, QR-Code, kürzer. Oder klickt in den Text des Flyers und schreibt.';
   c.log = [[q, a]].concat(c.log).slice(0, 4); render(); const qi = document.getElementById('flq'); if (qi) qi.value = ''; }
 function flRun(){ const c = P.fl, L = ['Inhalte','Texte','Seite','Markencheck']; const go = () => { if (c.phase !== 'make' || c.step >= 5) return; if (c.step === 4 && c.aiP && !c.aiWaited){ c.aiWaited = true; aiCreep(); c.aiP.then(go); return; } c.step++; if (c.step < 5 && tickSteps(L, c.step - 1)) setTimeout(go, 430); else if (c.step < 5){ render(); setTimeout(go, 430); } else setTimeout(() => { c.phase = 'edit'; flash('Der Flyer steht · geprüft'); render(true); window.scrollTo(0, 0); }, 450); }; setTimeout(go, 200); }
 function flGoalPick(t){ const l = t.toLowerCase(); return /druck|messe|ausdruck|auslegen/.test(l) ? 'print' : /website|download|megasoft\.de|herunterladen/.test(l) ? 'web' : 'mail'; }
