@@ -49,8 +49,35 @@ Die Notiz kann auch eine Anweisung sein («ich will einen Workshop zu X hinzufü
 Nur Fakten aus der Notiz und aus der Matrix. Fehlt etwas (z. B. Datum), nicht erfinden, sondern weglassen. Keine Produktdetails, Funktionen oder Zahlen erfinden, die nicht in der Notiz stehen: lieber allgemein bleiben.
 Ist es eine Veranstaltung (Workshop, Webinar, Seminar): kick ist das Format, eventuell mit Hersteller (z. B. "Workshop · Adobe"), cta z. B. "Platz vormerken", when ist Datum und Uhrzeit nur wenn in der Notiz genannt, sonst "".
 Antworte nur mit JSON: {"kick":"","title":"","text":"","short":"","cta":"","when":"","chips":[]}`,
-    user: d => `Notiz: «${d.text}»${d.event ? ' (Es ist eine Veranstaltung mit Anmeldung.)' : ''}`,
+    user: d => `Notiz: «${d.text}»${d.kind === 'offer' ? ' (Es ist ein Angebot oder eine Aktion mit Frist. kick z. B. "Aktion · Adobe", cta z. B. "Angebot anfragen", when ist die Frist wie "bis Ende Januar", nur wenn genannt. Keine Prozente, Preise oder Bedingungen erfinden.)' : d.event ? ' (Es ist eine Veranstaltung mit Anmeldung.)' : ''}`,
     check: o => ({ kick: s(o.kick, 40), title: s(o.title, 70), text: s(o.text, 260), short: s(o.short, 130), cta: s(o.cta, 30), when: s(o.when, 60), chips: arr(o.chips, 5, 40) })
+  },
+  page_edit: {
+    model: MODEL, max: 1500,
+    sys: `${MARKE}
+
+Aufgabe: Eine Seite auf megasoft.de (Hersteller-Seite oder Magazin-Beitrag) wird nach einer Anweisung geändert. Die Gestaltung bleibt fest, du änderst nur Texte.
+Du bekommst die Textfelder als JSON-Objekt {Schlüssel: Text}. Gib unter changes nur die Felder zurück, die sich ändern, mit genau demselben Schlüssel. Alle anderen Felder bleiben, wie sie sind.
+Ungefähr gleiche Länge wie vorher. Keine Fakten, Zahlen, Funktionen, Preise oder Daten erfinden, die weder in den Feldern noch in der Anweisung stehen. Felder mit Platzhaltern wie «ergänzen» nur füllen, wenn die Anweisung die Fakten liefert.
+Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte lassen sich ändern.» Erfinde nie Bereiche, Knöpfe oder Funktionen, und behaupte keine Änderung, die nicht in changes steht.
+answer: ein kurzer Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt persönlicher.").
+Antworte nur mit JSON: {"changes":{"schlüssel":"neuer Text"},"answer":""}`,
+    user: d => `Felder: ${JSON.stringify(d.fields || {}).slice(0, 5500)}\nAnweisung: «${d.text}»`,
+    check: o => { if (!o || typeof o.changes !== 'object' || !o.changes) return null; const c = {}; for (const [k, v] of Object.entries(o.changes).slice(0, 30)) if (typeof v === 'string' && /^[\w.-]{1,40}$/.test(k)) c[k] = s(v, 400); return { changes: c, answer: s(o.answer, 200) || (Object.keys(c).length ? 'Die Seite ist angepasst.' : 'Daran hat sich nichts geändert.') }; }
+  },
+  nl_edit: {
+    model: MODEL, max: 900,
+    sys: `${MARKE}
+
+Aufgabe: Ein bestehender Abschnitt im megasoft-Newsletter wird nach einer Anweisung geändert.
+Du bekommst den Abschnitt als JSON: kick (Dachzeile), title (Überschrift), text, cta (Knopftext, kann leer sein).
+Ändere nur, was die Anweisung verlangt. Alles andere bleibt wörtlich gleich. Längen: kick max. 4 Wörter, title max. 60 Zeichen, text max. 230 Zeichen, short 1 Satz max. 110 Zeichen, cta max. 3 Wörter.
+Keine Fakten, Zahlen, Preise oder Daten erfinden, die weder im Abschnitt noch in der Anweisung stehen.
+Farben, Schriften, Logo und Layout kommen aus der Marke und bleiben fest. Verlangt die Anweisung so etwas, ändere nichts und schreib in answer: «Farben, Schriften und Logo kommen aus eurer Marke und bleiben überall gleich. Texte lassen sich ändern.» Behaupte keine Änderung, die nicht in deiner Antwort steht.
+answer: ein kurzer Satz, was sich geändert hat, ohne «ich» (z. B. "Die Überschrift ist jetzt eine Frage.").
+Antworte nur mit JSON: {"kick":"","title":"","text":"","short":"","cta":"","answer":""}`,
+    user: d => `Abschnitt: ${JSON.stringify(d.item || {}).slice(0, 1500)}\nAnweisung: «${d.text}»`,
+    check: o => o && o.title ? ({ kick: s(o.kick, 40), title: s(o.title, 70), text: s(o.text, 260), short: s(o.short, 130), cta: typeof o.cta === 'string' ? s(o.cta, 30) : '', answer: s(o.answer, 200) || 'Der Abschnitt ist angepasst.' }) : null
   },
   social: {
     model: MODEL, max: 2000,
@@ -432,6 +459,8 @@ export default async (req) => {
   const T = TASKS[task] || G_TASKS[task];
   if (!T) return json(400, { ok: false });
   if (d.doc != null && (typeof d.doc !== 'string' || d.doc.length > 8000)) return json(400, { ok: false });
+  if (d.item && JSON.stringify(d.item).length > 3000) return json(400, { ok: false });
+  if (d.fields && JSON.stringify(d.fields).length > 7000) return json(400, { ok: false });
   if ((d.site && JSON.stringify(d.site).length > 40000) || (d.brand && String(d.brand).length > 5000) || (d.prev && String(d.prev).length > 5000)) return json(400, { ok: false });
   let sysText = typeof T.sys === 'function' ? T.sys(d) : T.sys;
   const gb = TASKS[task] && typeof d.brand === 'string' && d.brand.trim() ? { name: s(d.gname, 60) || 'das Unternehmen', host: s(d.ghost, 80).replace(/[^\w.-]/g, '') || 'website' } : null;
