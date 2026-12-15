@@ -1987,9 +1987,9 @@ function nlParse(raw){ const t = raw.toLowerCase(), id = 'i' + Date.now(), url =
       facts:[['Was','Zwischen Plätzchen und Passwörtern','Instagram @megasoft.de'],['Format','Kostenloses Webinar','Instagram @megasoft.de']],
       ask:{ q:'Ist es das Safeguard-Webinar am 10. Dezember, 13 Uhr? So steht es auf megasoft.de.', ph:'z. B. Do. 10. Dezember, 13 Uhr', ex:'Do. 10. Dezember, 13 Uhr', event:true } };
   if (/\d+\s*(%|prozent)|rabatt|gutschein|sonderpreis|aktionspreis|preisnachlass/.test(t) && !/macmon/.test(t)) {
-    const w = raw.replace(/\s+/g, ' ').trim(), dl = (w.match(/\b(bis\s+(?:zum\s+|zur\s+|ende\s+|mitte\s+|anfang\s+)?[^.,;!?:]+)/i) || [])[1] || '';
-    const pc = (w.match(/(\d+\s*(?:%|prozent)[^.,;!?:]*)/i) || [])[1] || '';
-    let ttl = (pc || w).replace(dl, '').replace(/\s+(?:und|,)?\s*$/, '').replace(/(\d+)\s*(?:%|prozent)/i, '$1 %').trim(); if (vendor) ttl = ttl.replace(new RegExp(vendor, 'ig'), vendor); if (ttl.length > 70) ttl = ttl.slice(0, 67) + '…';
+    const w = raw.replace(/\s+/g, ' ').trim(), dl = (w.match(/\b(bis\s+(?:zum\s+|zur\s+)?(?:(?:ende|mitte|anfang)\s+)?(?:\d{1,2}\.\s*(?:\d{1,2}\.(?:\s*\d{2,4})?|[A-Za-zäöüÄÖÜ]+(?:\s+\d{4})?)|[^.,;!?:]+))/i) || [])[1] || '';
+    const pc = ((dl ? w.replace(dl, '') : w).match(/(\d+(?:[.,]\d+)?\s*(?:%|prozent)[^.;!?:]*)/i) || [])[1] || '';
+    let ttl = (pc || w).replace(dl, '').replace(/[\s,]*(?:gültig|nur|und|noch|jeweils)?[\s,]*$/i, '').replace(/(\d+(?:[.,]\d+)?)\s*(?:%|prozent)/i, '$1 %').trim(); if (vendor) ttl = ttl.replace(new RegExp(vendor, 'ig'), vendor); if (ttl.length > 70) ttl = ttl.slice(0, 67) + '…';
     const dlN = dl ? dl.trim().replace(/^bis/i, 'Bis').replace(/\b(januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/gi, x => x[0].toUpperCase() + x.slice(1).toLowerCase()).replace(/\bende\b/i, 'Ende').replace(/\bmitte\b/i, 'Mitte').replace(/\banfang\b/i, 'Anfang') : '';
     const it = { id, kind:'offer', by:'you', raw, ai:true, fmt:'Termin', why:'Als Karte mit Frist, weil das Angebot nur eine Zeit lang gilt.', kick:'Aktion' + (vendor ? ' · ' + vendor : ''), title:ttl[0].toUpperCase() + ttl.slice(1), name:'', when:dlN, cta:'Angebot anfragen',
       text:A((dlN ? 'Das Angebot gilt ' + dlN.replace(/^Bis/, 'bis') + '. ' : '') + 'Unser Vertrieb berät Sie gern.', (dlN ? 'Das Angebot gilt ' + dlN.replace(/^Bis/, 'bis') + '. ' : '') + 'Unser Vertrieb berät dich gern.'), short:ttl + (dlN ? ', ' + dlN.replace(/^Bis/, 'bis') : '') + '.',
