@@ -312,6 +312,7 @@ async function readSite(raw){
   let u; try { u = new URL(/^https?:\/\//i.test(raw) ? raw.trim() : 'https://' + raw.trim()); } catch { return { err: 'bad_url' }; }
   if (!/^https?:$/.test(u.protocol) || !okHost(u.hostname)) return { err: 'bad_url' };
   const r = await grab(u.href, 9000, 1600000);
+  if (r.err && r.err !== 'AbortError' && !r.status){ try { const c = new AbortController(), t = setTimeout(() => c.abort(), 3000); const q = await fetch('https://cloudflare-dns.com/dns-query?name=' + encodeURIComponent(u.hostname) + '&type=A', { headers: { accept: 'application/dns-json' }, signal: c.signal }); clearTimeout(t); const j = await q.json(); if (j && j.Status === 3) return { err: 'nodns' }; } catch {} }
   if (r.err || !r.buf) return { err: r.err === 'AbortError' ? 'slow' : r.status ? 'status_' + r.status : 'blocked' };
   if (r.type && !/html|xml|text/.test(r.type)) return { err: 'not_html' };
   const h = new TextDecoder('utf-8').decode(r.buf), base = r.url;
@@ -452,7 +453,7 @@ export default async (req) => {
   const task = body && body.task, d = (body && body.data) || {};
   if (typeof d.text !== 'string' || !d.text.trim() || d.text.length > 600) return json(400, { ok: false });
   if (task === 'g_site'){ let out; try { out = await readSite(d.text); } catch (e) { out = { err: 'read' }; }
-    if (out.err === 'bad_url' || out.err === 'host') return json(422, { ok: false, error: out.err });
+    if (out.err === 'bad_url' || out.err === 'host' || out.err === 'nodns') return json(422, { ok: false, error: out.err });
     if (out.err){ let h = ''; try { h = new URL(/^https?:\/\//i.test(d.text) ? d.text.trim() : 'https://' + d.text.trim()).hostname.replace(/^www\./, ''); } catch {}
       out = { url: 'https://' + h, host: h, title: '', desc: '', site: '', lang: '', heads: [], nav: [], text: '', words: 0, colors: [], neutrals: [], fonts: [], logo: null, img: '', blocked: true, why: out.err }; }
     return json(200, { ok: true, out }); }
