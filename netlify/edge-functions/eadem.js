@@ -110,7 +110,7 @@ Antworte nur mit JSON mit genau diesen Feldern.`,
     sys: `${MARKE}
 
 Aufgabe: Text für das Banner unter allen E-Mails des megasoft-Teams (1200 × 240, eine Zeile Text neben dem Logo).
-Liefere 3 Varianten (max. 60 Zeichen), jede mit einem Ton-Etikett in 1 bis 3 Wörtern (z. B. "sachlich", "mit Augenzwinkern", "sachlich, mit Nutzen"). Bei Preisen, Rabatten oder Gewinnen alle Varianten sachlich. Dazu kicker (Dachzeile, max. 4 Wörter) und chips (3 bis 5 Stichworte, was verstanden wurde). Keine Empfehlung, welche Variante besser ist.
+Liefere 3 Varianten (max. 60 Zeichen), jede mit einem Ton-Etikett in 1 bis 3 Wörtern (z. B. "sachlich", "mit Augenzwinkern", "sachlich, mit Nutzen"). Bei Preisen, Rabatten oder Gewinnen alle Varianten sachlich. Ein Zeitraum aus dem Satz steht schon automatisch über dem Text («Vom … bis …»), wiederhole ihn nicht in den Varianten. Dazu kicker (Dachzeile, max. 4 Wörter) und chips (3 bis 5 Stichworte, was verstanden wurde). Keine Empfehlung, welche Variante besser ist.
 Antworte nur mit JSON: {"opts":[["Text","Ton"],["Text","Ton"],["Text","Ton"]],"kicker":"","chips":[]}`,
     user: d => `Satz: «${d.text}»`,
     check: o => ({ opts: Array.isArray(o.opts) ? o.opts.slice(0, 3).map(x => [s(x[0], 64), s(x[1], 30)]).filter(x => x[0]) : [], kicker: s(o.kicker, 40), chips: arr(o.chips, 5, 40) })

@@ -4058,7 +4058,7 @@ app.addEventListener('click', e => { const b = e.target.closest('[data-mxed], [d
   if (b.dataset.sigwho){ P.sig.view = b.dataset.sigwho; render(); return; }
   if (b.id === 'siggo'){ const v = document.getElementById('sigin').value.trim(); if (!v) return; const m = P.sig.mk = sigParse(v);
     if (AI.on && !m.opts){ m.aiP = ai('sig', { text:v }).then(o => { if (P.sig.mk !== m) return;
-      if (o && o.opts.length >= 2){ m.opts = o.opts.map((x, i) => [x[0], x[1], i === 0]); m.title = o.opts[0][0]; m.pick = 0; m.ai = true; if (o.kicker) m.kick = o.kicker;
+      if (o && o.opts.length >= 2){ const cut = x => m.from && m.to ? x.replace(/^\s*(vom\s+|von\s+)?\d{1,2}\.\s?(\d{1,2}\.|[A-Za-zäöü]+\.?)\s*(bis|-|–)\s*\d{1,2}\.\s?(\d{1,2}\.|[A-Za-zäöü]+\.?)\s*[:,·-]?\s*/i, '').replace(/^\w/, c => c.toUpperCase()) || x : x; m.opts = o.opts.map((x, i) => [cut(x[0]), x[1], i === 0]); m.title = m.opts[0][0]; m.pick = 0; m.ai = true; if (o.kicker) m.kick = o.kicker;
         if (o.chips.length) m.chips = ['Signatur-Banner'].concat(o.chips).concat(m.from && m.to ? [m.from + ' bis ' + m.to] : []); }
       else if (P.gOn) return gFailed('signature', v);
       if (!m.running) render(); else aiChips('.mkchips', m.chips); }); }
