@@ -45,10 +45,12 @@ Antworte nur mit JSON: {"channel":"social"|...|null}`,
 
 Aufgabe: Aus einer kurzen Notiz wird ein Abschnitt für den megasoft-Newsletter.
 Felder: kick (Dachzeile, max. 4 Wörter), title (Überschrift, max. 60 Zeichen), text (2 Sätze, max. 230 Zeichen), short (1 Satz, max. 110 Zeichen), cta (Knopftext, max. 3 Wörter, oder "" wenn es keine Handlung gibt), chips (3 bis 5 Stichworte, was verstanden wurde).
-Nur Fakten aus der Notiz und aus der Matrix. Fehlt etwas (z. B. Datum), nicht erfinden, sondern weglassen.
-Antworte nur mit JSON: {"kick":"","title":"","text":"","short":"","cta":"","chips":[]}`,
-    user: d => `Notiz: «${d.text}»`,
-    check: o => ({ kick: s(o.kick, 40), title: s(o.title, 70), text: s(o.text, 260), short: s(o.short, 130), cta: s(o.cta, 30), chips: arr(o.chips, 5, 40) })
+Die Notiz kann auch eine Anweisung sein («ich will einen Workshop zu X hinzufügen»). Dann schreibst du den Abschnitt über X für die Leser, nie über die Anweisung.
+Nur Fakten aus der Notiz und aus der Matrix. Fehlt etwas (z. B. Datum), nicht erfinden, sondern weglassen. Keine Produktdetails, Funktionen oder Zahlen erfinden, die nicht in der Notiz stehen: lieber allgemein bleiben.
+Ist es eine Veranstaltung (Workshop, Webinar, Seminar): kick ist das Format, eventuell mit Hersteller (z. B. "Workshop · Adobe"), cta z. B. "Platz vormerken", when ist Datum und Uhrzeit nur wenn in der Notiz genannt, sonst "".
+Antworte nur mit JSON: {"kick":"","title":"","text":"","short":"","cta":"","when":"","chips":[]}`,
+    user: d => `Notiz: «${d.text}»${d.event ? ' (Es ist eine Veranstaltung mit Anmeldung.)' : ''}`,
+    check: o => ({ kick: s(o.kick, 40), title: s(o.title, 70), text: s(o.text, 260), short: s(o.short, 130), cta: s(o.cta, 30), when: s(o.when, 60), chips: arr(o.chips, 5, 40) })
   },
   social: {
     model: MODEL, max: 2000,

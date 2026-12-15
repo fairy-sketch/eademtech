@@ -467,7 +467,7 @@ details.more{padding:4px 2px}details.more summary{cursor:pointer;font-size:14px;
 .mkchk{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px}.mkchk li{display:flex;gap:6px;opacity:.35}.mkchk li::before{content:"○"}.mkchk li.ok{opacity:1}.mkchk li.ok::before{content:"●";color:#2F7A0B}
 .mkfin{border-radius:10px;overflow:hidden}.mkact{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:4px}
 @media (max-width:900px){.mkrow{grid-template-columns:1fr 1fr}.mkin{flex-direction:column}}
-.nled .hello{gap:4px}.nladd{display:flex;gap:8px}.nladd textarea{flex:1;min-height:48px;padding:12px 16px;font-size:15px}
+.nbnew{animation:nbnew 2.6s ease-out}@keyframes nbnew{0%,40%{box-shadow:0 0 0 3px #B5E46B}100%{box-shadow:0 0 0 3px rgba(181,228,107,0)}}.nled .hello{gap:4px}.nladd{display:flex;gap:8px}.nladd textarea{flex:1;min-height:48px;padding:12px 16px;font-size:15px}
 .nlbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}.subj b{font-weight:500}
 .mail{display:flex;flex-direction:column;border-radius:10px;overflow:visible;box-shadow:0 1px 0 var(--line),0 10px 40px rgba(20,20,40,.08);background:#fff}.mail>.sc:first-child{border-radius:10px 10px 0 0;overflow:hidden}.mail>.sc:last-child{border-radius:0 0 10px 10px;overflow:hidden}
 .nbk{position:relative}.nbk::after{content:"";position:absolute;inset:0;border:2px solid transparent;pointer-events:none;transition:border-color .15s}.nbk:hover::after{border-color:var(--lime)}
@@ -1654,11 +1654,11 @@ V.uebersicht = () => { const w = waiting(), lead = (P.builds.find(x => x.kind ==
     <div class="hbox"><label for="uin" style="position:absolute;left:-9999px">Was braucht ihr?</label><textarea id="uin" rows="1" placeholder="z. B. Ein Post zum Webinar mit Rudi, für IT-Leitungen"></textarea>${clip()}<button class="bb" id="ugo">Erstellen</button></div>
     <div class="dumpf">${U_DEMO.filter(d => FOCUS_CH.includes(d[1]) && START_DEMO.includes(d[0])).map(d => `<button class="ch" data-udemo="${esc(d[0])}">${esc(d[0])}</button>`).join('')}</div></section>
    ${fixTile()}
-   ${weekTile()}
    <section class="tile s2 wait"><div class="th"><span>Braucht euch</span><span>${needList().length || ''}</span></div>
     ${needList().length ? needList().map(x => `<div class="wrow"><span class="t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span>${btn(x)}</div>`).join('') : '<div class="wrow"><span class="t"><b>Alles erledigt.</b><span>Sobald etwas ansteht, steht es hier.</span></span></div>'}
     </section>
    ${nextTile()}
+   ${weekTile()}
   </div></div>`; };
 V.erstellen = () => { const z = P.wiz || (P.wiz = { step:1 }), steps = ['Was','Worum','Ergebnis'];
   const prog = `<div class="prog">${steps.map((x,i) => `<span class="${i + 1 === z.step ? 'on' : i + 1 < z.step ? 'ok' : ''}"><i>${i + 1 < z.step ? '✓' : i + 1}</i>${x}</span>`).join('<em></em>')}</div>`;
@@ -1986,7 +1986,22 @@ function nlParse(raw){ const t = raw.toLowerCase(), id = 'i' + Date.now(), url =
       text:'Unser kostenloses Webinar in der Adventszeit. Anmeldung über megasoft.de.', short:'Kostenloses Webinar «Zwischen Plätzchen und Passwörtern».',
       facts:[['Was','Zwischen Plätzchen und Passwörtern','Instagram @megasoft.de'],['Format','Kostenloses Webinar','Instagram @megasoft.de']],
       ask:{ q:'Ist es das Safeguard-Webinar am 10. Dezember, 13 Uhr? So steht es auf megasoft.de.', ph:'z. B. Do. 10. Dezember, 13 Uhr', ex:'Do. 10. Dezember, 13 Uhr', event:true } };
-  if (/workshop|webinar|seminar/.test(t)) { const idn = /identity|workshop/.test(t);
+  if (/workshop|webinar|seminar|schulung|veranstaltung/.test(t) && !/identity|zugriff|berechtigung/.test(t)) {
+    const fm = /webinar/.test(t) ? 'Webinar' : /seminar/.test(t) ? 'Seminar' : /schulung/.test(t) ? 'Schulung' : 'Workshop';
+    const tm = raw.replace(/\s+/g, ' ').match(/(?:\bum|\bzu|\bzum|\bzur|\büber|\bmit dem thema)\s+(?:die|den|das|dem|der)?\s*(.+?)(?:\s+(?:geht|gehen soll|handelt|dreht))?\s*[.!]?$/i);
+    const dm = raw.match(/\b(\d{1,2}\.\s?(?:\d{1,2}\.|(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember))(?:\s?\d{4})?(?:,?\s*(?:um\s*)?\d{1,2}(?::\d{2})?\s*uhr)?)/i);
+    let topic = tm ? tm[1].trim() : ''; if (dm) topic = topic.replace(dm[1], ''); topic = topic.replace(/\s+(?:am|um|ab)\s*$/i, '').trim(); if (vendor) topic = topic.replace(new RegExp(vendor, 'i'), vendor); if (topic.length > 60) topic = '';
+    const gen = !topic || /\b(neu|neue|neuen|update|updates|neuerung|neuerungen|release|version)\b/i.test(topic);
+    if (vendor && !gen) topic = topic.replace(/^\w/, c => c.toUpperCase()); else if (vendor) topic = '';
+    const title = vendor && !topic ? 'Was ist neu bei ' + vendor + '?' : topic ? topic[0].toUpperCase() + topic.slice(1) : 'Unser nächster ' + fm;
+    const it = { id, kind:'event', by:'you', raw, ai:true, fmt:'Termin', why:'Als Termin-Karte mit Knopf, weil es eine Anmeldung gibt.', kick:fm + (vendor ? ' · ' + vendor : ''), title, cta:'Platz vormerken',
+      text:A((vendor && !topic ? 'Die Neuerungen bei ' + vendor + ' im Überblick: was sich ändert und was es für Ihren Alltag bedeutet.' : topic ? 'Ein ' + fm + ' zu ' + topic + '. Was sich ändert und was es für Ihren Alltag bedeutet.' : 'Inhalt und Zielgruppe folgen.'), (vendor && !topic ? 'Die Neuerungen bei ' + vendor + ' im Überblick: was sich ändert und was es für deinen Alltag bedeutet.' : topic ? 'Ein ' + fm + ' zu ' + topic + '. Was sich ändert und was es für deinen Alltag bedeutet.' : 'Inhalt und Zielgruppe folgen.')),
+      short:fm + (vendor && !topic ? ' zu den Neuerungen bei ' + vendor : topic ? ' zu ' + topic : '') + ', Anmeldung vorab.',
+      facts:[['Was', fm + (topic ? ' · ' + topic : vendor ? ' · ' + vendor : ''), 'eure Notiz']],
+      ask:{ q:'Wann findet der ' + fm + ' statt?', ph:'z. B. Donnerstag, 21. Januar, 10 Uhr', ex:'Donnerstag, 21. Januar, 10 Uhr (Beispiel)', event:true } };
+    if (dm) { it.ask = null; it.when = dm[1]; it.kick += ' · ' + dm[1]; it.facts.push(['Wann', dm[1], 'eure Notiz']); }
+    return it; }
+  if (/workshop|webinar|seminar/.test(t)) { const idn = true;
     return { id, kind:'event', by:'you', raw, fmt:'Termin', why:'Als Termin-Karte mit Knopf, weil es eine Anmeldung gibt.', kick:idn ? 'Live-Workshop in Teams' : 'Termin', title:idn ? 'Wer hat Zugriff worauf? In 60 Minuten wissen Sie es.' : 'Unser nächster Workshop', cta:'Platz vormerken',
       text:idn ? '60 Minuten live in Teams für Geschäftsführung, CISOs und IT-Leitung: versteckte Risiken in Ihren Berechtigungen finden und einen Maßnahmenplan mitnehmen.' : 'Inhalt, Zielgruppe und Anmeldung in zwei Sätzen.', short:idn ? 'Identity Security Workshop, 60 Minuten in Teams.' : 'Workshop, Anmeldung vorab.',
       facts:[['Was', idn ? 'Identity Security Workshop' : 'Workshop', 'eure Notiz'],['Wo','Microsoft Teams','megasoft.de'],['Für','Geschäftsführung, CISOs, IT-Leitung','megasoft.de']],
@@ -2011,7 +2026,7 @@ function nlRender(z, w, parts){ const m = w < 500, pad = m ? 20 : 32, ink = CI.i
   const txt = i => esc(z.shortOn[i.id] ? i.short : i.text), ed = (i, f) => `data-nle="${i.id}|${f === 'text' && z.shortOn[i.id] ? 'short' : f}"`;
   const block = (i, k) => { if (fmtOf(z, i) === 'Aufmacher') return `<div style="background:${CI.primary};padding:${m ? 26 : 34}px ${pad}px;display:flex;flex-direction:column;gap:12px">${lab(i.kick, '#B9C6FF')}<span ${ed(i,'title')} style="font:700 ${m ? 26 : 32}px/1.12 ${DISP};color:#fff">${esc(i.title)}</span><span ${ed(i,'text')} style="font:16px/1.55 ${BODY};color:#DDE3FF">${txt(i)}</span>${i.cta ? `<span style="display:inline-block;align-self:flex-start;padding:12px 20px;background:#fff;color:${CI.primary};font:700 15px ${BODY};border-radius:4px">${esc(i.cta)} →</span>` : ''}</div>`;
     if (fmtOf(z, i) === 'Termin') { const wn = i.when ? esc(i.when) : hi('Datum folgt'), st = i.stand ? 'Stand ' + esc(i.stand) : hi('Stand: bitte prüfen');
-      return `<div style="padding:24px ${pad}px 0"><div style="display:flex;${m ? 'flex-direction:column;' : ''}gap:18px;padding:22px;border:2px solid ${CI.primary};border-radius:6px"><div style="flex:none;${m ? '' : 'width:130px;'}display:flex;flex-direction:column;gap:4px;padding:14px;background:${CI.tint};border-radius:4px">${lab(i.kind === 'offer' ? 'Frist' : 'Termin')}<span style="font:700 18px/1.25 ${DISP};color:${CI.primary}">${wn}</span><span style="font:13px ${BODY};color:#3A4266">${i.kind === 'event' ? (/Teams/.test(i.kick || '') ? 'Live in Microsoft Teams<br>60 Minuten' : 'Online<br>kostenlos') : (i.name ? esc(i.name) : hi('Messe: bitte prüfen')) + '<br>' + st}</span></div><div style="display:flex;flex-direction:column;gap:10px">${lab(i.kick)}<span ${ed(i,'title')} style="font:700 21px/1.2 ${DISP};color:${CI.primary}">${esc(i.title)}</span><span ${ed(i,'text')} style="font:15px/1.55 ${BODY};color:${ink}">${txt(i)}</span>${btn(i.cta)}</div></div></div>`; }
+      return `<div style="padding:24px ${pad}px 0"><div style="display:flex;${m ? 'flex-direction:column;' : ''}gap:18px;padding:22px;border:2px solid ${CI.primary};border-radius:6px"><div style="flex:none;${m ? '' : 'width:130px;'}display:flex;flex-direction:column;gap:4px;padding:14px;background:${CI.tint};border-radius:4px">${lab(i.kind === 'offer' ? 'Frist' : 'Termin')}<span style="font:700 18px/1.25 ${DISP};color:${CI.primary}">${wn}</span><span style="font:13px ${BODY};color:#3A4266">${i.kind === 'event' ? (/Teams/.test(i.kick || '') ? 'Live in Microsoft Teams<br>60 Minuten' : i.ai ? 'Anmeldung vorab' : 'Online<br>kostenlos') : i.kind === 'offer' ? esc(i.name || '') : (i.name ? esc(i.name) : hi('Messe: bitte prüfen')) + '<br>' + st}</span></div><div style="display:flex;flex-direction:column;gap:10px">${lab(i.kick)}<span ${ed(i,'title')} style="font:700 21px/1.2 ${DISP};color:${CI.primary}">${esc(i.title)}</span><span ${ed(i,'text')} style="font:15px/1.55 ${BODY};color:${ink}">${txt(i)}</span>${btn(i.cta)}</div></div></div>`; }
     return `<div style="padding:22px ${pad}px 0"><div style="display:flex;flex-direction:column;gap:8px;padding-bottom:22px;border-bottom:1px solid ${CI.line}">${lab(i.kick)}<span ${ed(i,'title')} style="font:700 19px/1.25 ${DISP};color:${CI.primary}">${esc(i.title)}</span>${txt(i) ? `<span ${ed(i,'text')} style="font:15px/1.55 ${BODY};color:${ink}">${i.kind === 'link' ? hi(txt(i)) : txt(i)}</span>` : ''}${i.cta ? `<span style="font:700 15px ${BODY};color:${CI.secondary}">${esc(i.cta)} →</span>` : ''}</div></div>`; };
   const s = [nlSubjT(z)];
   if (parts) { const wrap = h => `<div style="width:${w}px;background:#fff;font:15px/1.5 ${BODY};color:${ink}">${h}</div>`;
@@ -2051,7 +2066,7 @@ V.newsletter = () => { const z = nlInit(), on = nlOn(z), flags = nlFlags(z), min
      <div class="edgrid"><div class="edmain nled" style="max-width:${W + 20}px">
      ${pend.map(i => nlCard(i, 0, z)).join('')}
      <div class="nlbar"><span class="subj"><span class="lbl">Betreff</span> ${esc(nlSubjT(z))}</span><button class="lk" data-nlsubj="${z.subj ? 0 : 1}">Anderer Vorschlag</button><span style="flex:1"></span><div class="vs">${[['desktop','Postfach'],['mobile','Handy']].map(([k,n]) => `<button data-nlview="${k}" aria-pressed="${z.view === k}">${n}</button>`).join('')}</div></div>
-     <div class="mail" id="nlmail" style="width:min(100%, ${W}px)">${sc(pr.head, W)}${pr.blocks.map((b,k) => `<div class="nbk">${sc(b.html, W)}${tools(b.i, k)}${b.i.by === 'eadem' ? '<span class="btag">selbst ergänzt</span>' : ''}</div>${ask(b.i)}`).join('')}${sc(pr.foot, W)}</div>
+     <div class="mail" id="nlmail" style="width:min(100%, ${W}px)">${sc(pr.head, W)}${pr.blocks.map((b,k) => `<div class="nbk${b.i.id === P.nlNew ? ' nbnew' : ''}" data-nid="${b.i.id}">${sc(b.html, W)}${tools(b.i, k)}${b.i.by === 'eadem' ? '<span class="btag">selbst ergänzt</span>' : ''}</div>${ask(b.i)}`).join('')}${sc(pr.foot, W)}</div>
      ${offs.length ? `<span class="lbl">Gelöscht: ${offs.map(i => `${esc(i.title)} <button class="lk" data-nloff="${i.id}">zurückholen</button>`).join(' · ')}</span>` : ''}
      ${nlShipCard(z)}<div class="nlfoot">${z.handed ? '' : `<span class="okline"><i>${open ? '!' : '✓'}</i><span>Geprüft: Marke, Links, Abmeldelink, Impressum${open ? ' · ' + (open === 1 ? 'eine Angabe' : open + ' Angaben') + ' noch offen' : ''}</span></span><span style="flex:1"></span>${(z.ship || {}).open ? '' : `<button class="bb sm" id="nlshipopen2">Versenden →</button>`}`}</div>
      ${z.handed ? nlMore(z) : ''}</div>${panel}</div></div>`; }
@@ -2073,11 +2088,13 @@ function nlMore(z){ const src = z.items.find(i => i.kind === 'messe' && !z.off[i
    ${opts.map(([k,n]) => `<div class="r" style="padding:8px 0"><span class="t"><b>${n}</b></span>${z.more[k] ? '<span class="pl rule">Entwurf liegt bereit</span>' : `<button class="bo sm" data-nlmore="${k}">Machen</button>`}</div>`).join('')}
    ${Object.keys(z.more).length ? '' : '<button class="bb sm" data-nlmore="all" style="align-self:flex-start">Alle drei machen</button>'}</div>`; }
 function nlAdd(raw, demo){ const z = nlInit(); raw = (raw || '').trim(); if (!raw) return; const it = nlParse(raw); it.pending = true; z.items.push(it); render();
-  const aiP = !demo && it.kind === 'note' && it.kick === 'Gut zu wissen' ? ai('nl', { text:raw }).then(o => { if (o && o.title) Object.assign(it, { kick:o.kick || it.kick, title:o.title, text:o.text || it.text, short:o.short || o.text || it.short, cta:o.cta || '', facts:[['Was', o.title, 'eure Notiz']] }); }) : Promise.resolve();
+  const aiP = !demo && it.kind === 'note' && it.kick === 'Gut zu wissen' ? ai('nl', { text:raw }).then(o => { if (o && o.title) Object.assign(it, { kick:o.kick || it.kick, title:o.title, text:o.text || it.text, short:o.short || o.text || it.short, cta:o.cta || '', facts:[['Was', o.title, 'eure Notiz']] }); })
+    : !demo && it.ai ? ai('nl', { text:raw, event:true }).then(o => { if (!o || !o.title) return; const w = it.when || o.when || ''; Object.assign(it, { kick:(o.kick || it.kick.split(' · ')[0]) + (w ? ' · ' + w : ''), title:o.title, text:o.text || it.text, short:o.short || it.short, cta:o.cta || it.cta, facts:[['Was', o.title, 'eure Notiz']].concat(w ? [['Wann', w, 'eure Notiz']] : []) }); if (w) { it.when = w; it.ask = null; } }) : Promise.resolve();
   const lis = [...document.querySelectorAll('#nlread div')]; let i = 0;
   const step = () => { if (i) { lis[i-1].classList.remove('on'); lis[i-1].classList.add('ok'); } if (i < lis.length){ lis[i++].classList.add('on'); setTimeout(step, 330); }
     else aiP.then(() => setTimeout(() => { it.pending = false; if (it.kind === 'messe' || it.kind === 'event'){ const wi = z.items.findIndex(x => x.id === it.id); z.items.splice(wi, 1); z.items.splice(1, 0, it); }
-      const wasC = z.phase === 'compose'; z.phase = 'compose'; flash(it.ask ? 'Verstanden und eingebaut · eine Frage dazu' : 'Verstanden und eingebaut'); render(!wasC); window.scrollTo(0, 0); }, 250)); };
+      const wasC = z.phase === 'compose'; z.phase = 'compose'; P.nlNew = it.id; flash('Eingebaut: «' + it.title + '»' + (it.ask ? ' · eine Frage dazu' : '')); render(!wasC);
+      setTimeout(() => { const el = document.querySelector('.nbk[data-nid="' + it.id + '"]'); if (el) el.scrollIntoView({ block:'center', behavior:'smooth' }); else window.scrollTo(0, 0); }, 80); setTimeout(() => { if (P.nlNew === it.id) P.nlNew = null; }, 2600); }, 250)); };
   step(); }
 
 /* ================= Kampagnen: Satz → Ziel → Leitgedanke → Seite → Freigabe → WordPress → alles drumherum ================= */
