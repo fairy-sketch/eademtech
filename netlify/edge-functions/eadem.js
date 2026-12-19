@@ -102,7 +102,7 @@ Felder:
 - cap: [erster Satz, zweiter Satz mit Handlung, 3 Hashtags inkl. #wirlebensoftware]
 Antworte nur mit JSON mit genau diesen Feldern.`,
     user: d => `Satz: «${d.text}»`,
-    check: o => ({ label: s(o.label, 40), chips: arr(o.chips, 5, 40), vi: [0,1,2].includes(o.vi) ? o.vi : 1, ckick: s(o.ckick, 40), num: s(o.num, 8) || 'Neu', s1: s(o.s1, 130), src: s(o.src, 70), ccta: s(o.ccta, 30), wkick: s(o.wkick, 40), wtitle: s(o.wtitle, 80), person: s(o.person, 40) || 'megasoft® IT', role: s(o.role, 70), quote: s(o.quote, 100),
+    check: (o, d) => ({ label: s(o.label, 40), chips: arr(o.chips, 5, 40), vi: [0,1,2].includes(o.vi) ? o.vi : 1, ckick: s(o.ckick, 40), num: s(o.num, 8) || 'Neu', s1: s(o.s1, 130), src: s(o.src, 70), ccta: s(o.ccta, 30), wkick: s(o.wkick, 40), wtitle: s(o.wtitle, 80), person: s(o.person, 40) || (d && d.gname ? s(d.gname, 40) : 'megasoft® IT'), role: s(o.role, 70), quote: s(o.quote, 100),
       hooks: Array.isArray(o.hooks) && o.hooks.length === 3 && o.hooks.every(Array.isArray) ? o.hooks.map(h => arr(h, 3, 80)) : null, cap: arr(o.cap, 3, 220) })
   },
   sig: {
@@ -466,7 +466,8 @@ export default async (req) => {
   let sysText = typeof T.sys === 'function' ? T.sys(d) : T.sys;
   const gb = TASKS[task] && typeof d.brand === 'string' && d.brand.trim() ? { name: s(d.gname, 60) || 'das Unternehmen', host: s(d.ghost, 80).replace(/[^\w.-]/g, '') || 'website' } : null;
   if (gb){ sysText = sysText.replace(MARKE, `Du schreibst für ${gb.name} (${gb.host}). Grundlage ist die Marken-Matrix, die Eadem von der Website gelesen hat:\n${String(d.brand).slice(0, 4500)}\nSCHREIBREGELN: Klingt wie die Marke laut Matrix. Kurze Sätze, Nutzen zuerst. Keine Gedankenstriche, stattdessen Punkt oder Doppelpunkt. Anrede laut Matrix.\nTABU: Keine erfundenen Zahlen, Preise, Daten, Personen oder Kundenzitate. Was nicht in der Eingabe, im Dokument oder in der Matrix steht, wird nicht behauptet.`)
-    .replace(/- person: wer spricht \(nur Rudi Plonka, "megasoft® IT" oder "megasoft® IT Vertrieb"\)/, '- person: wer spricht: "' + gb.name + '" oder eine Person, die in der Matrix namentlich steht, nie eine erfundene Person und keine Abteilung').replace(/3 Hashtags inkl\. #wirlebensoftware/g, '3 passende Hashtags').replace(/Rudi Plonka/g, 'eine Person aus der Matrix').replace(/megasoft-Newsletter/g, 'Newsletter von ' + gb.name).replace(/megasoft\.de\/[\w\/-]*/g, gb.host).replace(/megasoft\.de/g, gb.host).replace(/megasoft-Landingpage/g, 'Landingpage von ' + gb.name).replace(/\bmegasoft\b/g, gb.name); }
+    .replace(/- person: wer spricht \(nur Rudi Plonka, "megasoft® IT" oder "megasoft® IT Vertrieb"\)/, '- person: wer spricht: "' + gb.name + '" oder eine Person, die in der Matrix namentlich steht, nie eine erfundene Person und keine Abteilung').replace(/3 Hashtags inkl\. #wirlebensoftware/g, '3 passende Hashtags').replace(/Rudi Plonka/g, 'eine Person aus der Matrix').replace(/megasoft-Newsletter/g, 'Newsletter von ' + gb.name).replace(/megasoft\.de\/[\w\/-]*/g, gb.host).replace(/megasoft\.de/g, gb.host).replace(/megasoft-Landingpage/g, 'Landingpage von ' + gb.name).replace(/\bmegasoft\b/g, gb.name)
+    .replace(/\(z\. B\. "Veeam · Frühjahrs-Aktion"\)/g, '(z. B. "Frühjahrs-Aktion")').replace(/"auf Veeam Backup"/g, '"auf das Angebot"').replace(/\(z\. B\. "Hersteller-Aktion"\)/g, '(z. B. "Aktion")').replace(/eventuell mit Hersteller \(z\. B\. "Workshop · Adobe"\)/g, 'eventuell mit Thema (z. B. "Workshop · Beratung")').replace(/Hersteller oder Thema/g, 'Thema'); }
 
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), T.ms || (T.max > 2500 ? 30000 : 15000));
   try {
